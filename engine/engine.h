@@ -2,7 +2,9 @@
  * @file		engine.h
  * @brief	Graphics engine main include file
  *
- * @author	Achille Peternier (C) SUPSI [achille.peternier@supsi.ch] << change this to your group members
+ * @author	Dennis Brancaleoni (C) SUPSI [dennis.brancaleoni@supsi.ch]
+ * @author	Fabiana Gaglioti (C) SUPSI [fabiana.gaglioti@supsi.ch]
+ * @author	Matteo Dossi (C) SUPSI [matteo.dossi@supsi.ch]
  */
 #pragma once
 
@@ -14,6 +16,9 @@
 
    // C/C++:         
    #include <memory> 
+
+   // GLM:
+   #include <glm/glm.hpp>
 
 
 
@@ -73,7 +78,10 @@ class ENG_API Base final
 {
 //////////
 public: //
-//////////	      
+//////////	
+   
+   // Callback types:
+   using KeyboardCallback = void (*)(unsigned char key, int mouseX, int mouseY);
 
    // Const/dest:
    Base(Base const &) = delete;
@@ -86,8 +94,17 @@ public: //
    static Base &getInstance();
 
    // Init/free:
-   bool init();
+   bool init(const char *title, int width, int height);
    bool free();   
+
+   // Main loop:
+   bool isRunning();
+   void clearWindow();
+   void swapBuffers();
+
+   // Settings:
+   void setKeyboardCallback(KeyboardCallback callback);
+   void setBackgroundColor(const glm::vec3& color);
 
 
 ///////////

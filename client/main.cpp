@@ -19,6 +19,14 @@
 
 
 
+///////////////
+// CALLBACKS //
+///////////////
+
+void keyboardCallback(unsigned char key, int mouseX, int mouseY) {
+   std::cout << "[key pressed: " << key << "]" << std::endl;
+}
+
 //////////
 // MAIN //
 //////////
@@ -32,12 +40,21 @@
 int main(int argc, char *argv[])
 {
    // Credits:
-   std::cout << "Client application example, A. Peternier (C) SUPSI" << std::endl;
+   std::cout << "Client application project" << std::endl;
    std::cout << std::endl;
 
    // Init engine:
    Eng::Base &eng = Eng::Base::getInstance();
-   eng.init();
+   eng.init("OpenGL window", 640, 480);
+   eng.setKeyboardCallback(keyboardCallback);
+   eng.setBackgroundColor(glm::vec3(0.2f, 0.2f, 0.7f));
+
+   // Main loop:
+   while (eng.isRunning()) {
+      eng.clearWindow();
+      // Render stuff..
+      eng.swapBuffers();
+   }
 
    // Release engine:
    eng.free();
