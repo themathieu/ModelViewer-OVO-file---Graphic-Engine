@@ -61,7 +61,5 @@ Eng::node* Eng::node::find(const std::string& name)
 
 void Eng::node::render(const glm::mat4& C, const glm::mat4& M)
 {
-   glm::mat4 world = M * matrix;                 // M = matrice del genitore
-   for (node* c : children)
-      c->render(C, world);
+   // l'albero lo attraversa list::pass
 }
