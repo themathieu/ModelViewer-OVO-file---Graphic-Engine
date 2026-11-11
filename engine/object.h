@@ -33,12 +33,10 @@ namespace Eng {
       void setName(const std::string& name);
 
       // Rendering (pure virtual => classe astratta):
-      virtual void render(const glm::mat4& C, const glm::mat4& M) = 0;
+      virtual void render(glm::mat4 parentMatrix) = 0;
 
    private:
-      static unsigned int generateID();        // incrementa e ritorna il contatore
-
-      static unsigned int nextId;              // contatore globale statico (condiviso da tutti gli Object)
+      static unsigned int globalId;              // contatore globale statico (condiviso da tutti gli Object)
       unsigned int id;                         // id di QUESTO oggetto
       std::string name;
    };

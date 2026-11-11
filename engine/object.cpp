@@ -1,10 +1,8 @@
 #include "object.h"
 
-unsigned int Eng::object::nextId = 1;            // definizione del membro statico (solo qui!)
+unsigned int Eng::object::globalId = 0;           // definizione del membro statico (solo qui!)
 
-unsigned int Eng::object::generateID() { return nextId++; }
-
-Eng::object::object(const std::string& name) : id{ generateID() }, name{ name } {}
+Eng::object::object(const std::string& name) : id{ ++globalId }, name{ name } {}
 Eng::object::~object() {}
 
 unsigned int Eng::object::getId() const { return id; }
