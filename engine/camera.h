@@ -11,7 +11,7 @@ namespace Eng {
 /**
  * @brief Abstract camera: a Node (its matrix = position/orientation in the world) plus a projection.
  */
-class ENG_API Camera : public Node
+class ENG_API Camera : public node
 {
 public:
    Camera(const std::string &name, float nearPlane, float farPlane);
