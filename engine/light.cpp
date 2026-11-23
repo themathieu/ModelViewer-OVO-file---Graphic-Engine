@@ -1,0 +1,179 @@
+/**
+ * @file		light.cpp
+ * @brief	Light classes implementation
+ *
+ * @author	Dennis Brancaleoni (C) SUPSI [dennis.brancaleoni@supsi.ch]
+ * @author	Fabiana Gaglioti (C) SUPSI [fabiana.gaglioti@supsi.ch]
+ * @author	Matteo Dossi (C) SUPSI [matteo.dossi@supsi.ch]
+ */
+#include "light.h"
+#include <glm/gtc/type_ptr.hpp>
+#ifndef FREEGLUT_STATIC
+   #define FREEGLUT_STATIC
+#endif
+#include <GL/freeglut.h>
+#include <iostream>
+#include <source_location>
+
+ENG_API Eng::light::light(const std::string &name, int lightNumber)
+   : node(name),
+     ambient{ 0.0f, 0.0f, 0.0f, 1.0f },
+     diffuse{ 1.0f, 1.0f, 1.0f, 1.0f },
+     specular{ 1.0f, 1.0f, 1.0f, 1.0f },
+     lightNumber{ lightNumber },
+     enabled{ true }
+{
+#ifdef _DEBUG   
+   std::cout << "[+] " << std::source_location::current().function_name() << " (" << name << ", light " << lightNumber << ") invoked" << std::endl;
+#endif
+}
+
+ENG_API Eng::light::~light()
+{
+#ifdef _DEBUG   
+   std::cout << "[-] " << std::source_location::current().function_name() << " (" << getName() << ") invoked" << std::endl;
+#endif
+   if (lightNumber >= 0 && lightNumber < 8)
+      glDisable(GL_LIGHT0 + lightNumber);
+}
+
+void ENG_API Eng::light::setAmbient(const glm::vec4 &ambient) { this->ambient = ambient; }
+void ENG_API Eng::light::setDiffuse(const glm::vec4 &diffuse) { this->diffuse = diffuse; }
+void ENG_API Eng::light::setSpecular(const glm::vec4 &specular) { this->specular = specular; }
+void ENG_API Eng::light::setLightNumber(int number) { this->lightNumber = number; }
+void ENG_API Eng::light::setEnabled(bool enable) { this->enabled = enable; }
+
+const glm::vec4 ENG_API &Eng::light::getAmbient() const { return ambient; }
+const glm::vec4 ENG_API &Eng::light::getDiffuse() const { return diffuse; }
+const glm::vec4 ENG_API &Eng::light::getSpecular() const { return specular; }
+int ENG_API Eng::light::getLightNumber() const { return lightNumber; }
+bool ENG_API Eng::light::isEnabled() const { return enabled; }
+
+void ENG_API Eng::light::setupLight(const glm::mat4 &parentMatrix)
+{
+   if (lightNumber < 0 || lightNumber >= 8)
+      return;
+
+   GLenum glLightId = GL_LIGHT0 + lightNumber;
+
+   if (!enabled)
+   {
+      glDisable(glLightId);
+      return;
+   }
+
+   glEnable(glLightId);
+   glLightfv(glLightId, GL_AMBIENT, glm::value_ptr(ambient));
+   glLightfv(glLightId, GL_DIFFUSE, glm::value_ptr(diffuse));
+   glLightfv(glLightId, GL_SPECULAR, glm::value_ptr(specular));
+}
+
+bool ENG_API Eng::light::render(const glm::mat4 &parentMatrix)
+{
+   setupLight(parentMatrix);
+   return true;
+}
+
+ENG_API Eng::directional_light::directional_light(const std::string &name, int lightNumber)
+   : light(name, lightNumber), direction{ 0.0f, -1.0f, 0.0f }
+{
+}
+
+void ENG_API Eng::directional_light::setDirection(const glm::vec3 &direction) { this->direction = direction; }
+const glm::vec3 ENG_API &Eng::directional_light::getDirection() const { return direction; }
+
+void ENG_API Eng::directional_light::setupLight(const glm::mat4 &parentMatrix)
+{
+   light::setupLight(parentMatrix);
+
+   if (!enabled || lightNumber < 0 || lightNumber >= 8)
+      return;
+
+   GLenum glLightId = GL_LIGHT0 + lightNumber;
+   glm::vec4 dir(direction, 0.0f);
+   glLightfv(glLightId, GL_POSITION, glm::value_ptr(dir));
+}
+
+bool ENG_API Eng::directional_light::render(const glm::mat4 &parentMatrix)
+{
+   setupLight(parentMatrix);
+   return true;
+}
+
+ENG_API Eng::omni_light::omni_light(const std::string &name, int lightNumber)
+   : light(name, lightNumber), attenuation{ 1.0f, 0.0f, 0.0f }
+{
+}
+
+void ENG_API Eng::omni_light::setAttenuation(const glm::vec3 &attenuation) { this->attenuation = attenuation; }
+const glm::vec3 ENG_API &Eng::omni_light::getAttenuation() const { return attenuation; }
+
+void ENG_API Eng::omni_light::setupLight(const glm::mat4 &parentMatrix)
+{
+   light::setupLight(parentMatrix);
+
+   if (!enabled || lightNumber < 0 || lightNumber >= 8)
+      return;
+
+   GLenum glLightId = GL_LIGHT0 + lightNumber;
+
+   glMatrixMode(GL_MODELVIEW);
+   glPushMatrix();
+   glLoadMatrixf(glm::value_ptr(parentMatrix));
+
+   glm::vec4 pos(0.0f, 0.0f, 0.0f, 1.0f);
+   glLightfv(glLightId, GL_POSITION, glm::value_ptr(pos));
+   glLightf(glLightId, GL_SPOT_CUTOFF, 180.0f);
+   glLightf(glLightId, GL_CONSTANT_ATTENUATION, attenuation.x);
+   glLightf(glLightId, GL_LINEAR_ATTENUATION, attenuation.y);
+   glLightf(glLightId, GL_QUADRATIC_ATTENUATION, attenuation.z);
+
+   glPopMatrix();
+}
+
+bool ENG_API Eng::omni_light::render(const glm::mat4 &parentMatrix)
+{
+   setupLight(parentMatrix);
+   return true;
+}
+
+ENG_API Eng::spot_light::spot_light(const std::string &name, int lightNumber)
+   : light(name, lightNumber), direction{ 0.0f, 0.0f, -1.0f }, cutoff{ 45.0f }, exponent{ 0.0f }
+{
+}
+
+void ENG_API Eng::spot_light::setDirection(const glm::vec3 &direction) { this->direction = direction; }
+void ENG_API Eng::spot_light::setCutoff(float cutoff) { this->cutoff = cutoff; }
+void ENG_API Eng::spot_light::setExponent(float exponent) { this->exponent = exponent; }
+
+const glm::vec3 ENG_API &Eng::spot_light::getDirection() const { return direction; }
+float ENG_API Eng::spot_light::getCutoff() const { return cutoff; }
+float ENG_API Eng::spot_light::getExponent() const { return exponent; }
+
+void ENG_API Eng::spot_light::setupLight(const glm::mat4 &parentMatrix)
+{
+   light::setupLight(parentMatrix);
+
+   if (!enabled || lightNumber < 0 || lightNumber >= 8)
+      return;
+
+   GLenum glLightId = GL_LIGHT0 + lightNumber;
+
+   glMatrixMode(GL_MODELVIEW);
+   glPushMatrix();
+   glLoadMatrixf(glm::value_ptr(parentMatrix));
+
+   glm::vec4 pos(0.0f, 0.0f, 0.0f, 1.0f);
+   glLightfv(glLightId, GL_POSITION, glm::value_ptr(pos));
+   glLightfv(glLightId, GL_SPOT_DIRECTION, glm::value_ptr(direction));
+   glLightf(glLightId, GL_SPOT_CUTOFF, cutoff);
+   glLightf(glLightId, GL_SPOT_EXPONENT, exponent);
+
+   glPopMatrix();
+}
+
+bool ENG_API Eng::spot_light::render(const glm::mat4 &parentMatrix)
+{
+   setupLight(parentMatrix);
+   return true;
+}
