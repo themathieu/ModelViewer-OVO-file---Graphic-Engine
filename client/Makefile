@@ -3,12 +3,12 @@ AR = ar
 LD = g++
 WINDRES = windres
 
-INC = -I../engine
+INC = -I../engine -I../dependencies/glm/include
 CFLAGS = -Wall -std=c++20 -fexceptions
 RCFLAGS = 
 RESINC = 
 LIBDIR = 
-LIB = -lengine
+LIB = -lengine -lGL -lglut
 LDFLAGS = 
 
 INC_DEBUG = $(INC)

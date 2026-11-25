@@ -17,7 +17,8 @@ namespace Eng {
 class ENG_API texture : public object
 {
 public:
-   texture(const std::string &name = "Unnamed_Texture");
+   texture();
+   texture(const std::string &name);
    virtual ~texture();
 
    texture(const texture &) = delete;
@@ -31,8 +32,9 @@ public:
 
    bool loadFromFile(const std::string &path);
 
+   using object::render;
    bool render();
-   bool render(const glm::mat4 &parentMatrix) override;
+   bool render(const glm::mat4 &C, const glm::mat4 &M) override;
 
    static void unbind();
 
@@ -40,5 +42,7 @@ private:
    unsigned int textureId;
    std::string filename;
 };
+
+using Texture = texture;
 
 } // end of namespace Eng::

@@ -19,11 +19,11 @@ namespace Eng {
 
 struct ENG_API instance
 {
-   node *nodePtr;
-   glm::mat4 nodeWorldMatrix;
+   node *nodePtr{ nullptr };
+   glm::mat4 nodeWorldMatrix{ 1.0f };
 };
 
-class ENG_API list : public object
+class ENG_API list
 {
 public:
    list(const std::string &name = "Unnamed_List");
@@ -35,10 +35,13 @@ public:
    const std::vector<instance> &getInstances() const;
    size_t size() const;
 
-   bool render(const glm::mat4 &C = glm::mat4(1.0f)) override;
+   bool render(const glm::mat4 &C = glm::mat4(1.0f));
 
 private:
    std::vector<instance> instances;
 };
+
+using Instance = instance;
+using List = list;
 
 } // end of namespace Eng::

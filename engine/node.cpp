@@ -83,6 +83,11 @@ glm::mat4 ENG_API Eng::node::getWorldMatrix() const
    return matrix;
 }
 
+glm::mat4 ENG_API Eng::node::getFinalMatrix() const
+{
+   return getWorldMatrix();
+}
+
 Eng::node ENG_API *Eng::node::getParent() const
 {
    return parent;
@@ -117,12 +122,39 @@ bool ENG_API Eng::node::removeChild(node *child)
    return false;
 }
 
+unsigned int ENG_API Eng::node::getNumberOfChildren() const
+{
+   return static_cast<unsigned int>(children.size());
+}
+
+Eng::node ENG_API *Eng::node::getChild(unsigned int i) const
+{
+   return (i < children.size()) ? children[i] : nullptr;
+}
+
 const std::vector<Eng::node *> ENG_API &Eng::node::getChildren() const
 {
    return children;
 }
 
-bool ENG_API Eng::node::render(const glm::mat4 &parentMatrix)
+Eng::node ENG_API *Eng::node::find(const std::string &name)
+{
+   if (getName() == name)
+      return this;
+
+   for (auto *child : children)
+   {
+      if (child)
+      {
+         node *found = child->find(name);
+         if (found)
+            return found;
+      }
+   }
+   return nullptr;
+}
+
+bool ENG_API Eng::node::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    return true;
 }

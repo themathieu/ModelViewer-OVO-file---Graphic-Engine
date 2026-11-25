@@ -30,12 +30,15 @@ public:
    const std::string &getName() const;
    void setName(const std::string &name);
 
-   virtual bool render(const glm::mat4 &parentMatrix = glm::mat4(1.0f)) = 0;
+   virtual bool render(const glm::mat4 &C, const glm::mat4 &M) = 0;
+   virtual bool render(const glm::mat4 &parentMatrix) { return render(parentMatrix, glm::mat4(1.0f)); }
 
 private:
    static unsigned int globalId;
    unsigned int id;
    std::string name;
 };
+
+using Object = object;
 
 } // end of namespace Eng::

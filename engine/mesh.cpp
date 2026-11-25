@@ -84,10 +84,11 @@ void ENG_API Eng::mesh::makeCube(float size)
    };
 }
 
-bool ENG_API Eng::mesh::render(const glm::mat4 &parentMatrix)
+bool ENG_API Eng::mesh::render(const glm::mat4 &C, const glm::mat4 &M)
 {
+   glm::mat4 modelview = C * M;
    glMatrixMode(GL_MODELVIEW);
-   glLoadMatrixf(glm::value_ptr(parentMatrix));
+   glLoadMatrixf(glm::value_ptr(modelview));
 
    if (mat)
       mat->render();

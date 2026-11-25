@@ -22,10 +22,13 @@ public:
    virtual ~camera() = default;
 
    const glm::mat4 &getProjection() const;
+   glm::mat4 getProjectionMatrix() const { return getProjection(); }
    void setProjection(const glm::mat4 &projection);
    virtual glm::mat4 getViewMatrix() const;
+   glm::mat4 getInverseMatrix() const { return getViewMatrix(); }
 
-   bool render(const glm::mat4 &parentMatrix = glm::mat4(1.0f)) override;
+   using node::render;
+   bool render(const glm::mat4 &C, const glm::mat4 &M) override;
 
 protected:
    glm::mat4 projection;
@@ -36,14 +39,18 @@ class ENG_API perspective_camera : public camera
 public:
    perspective_camera(const std::string &name = "Unnamed_PerspectiveCamera");
    perspective_camera(float fov, float aspect, float nearVal, float farVal, const std::string &name = "Unnamed_PerspectiveCamera");
+   perspective_camera(const std::string &name, float fov, float aspect, float nearVal, float farVal);
    virtual ~perspective_camera() = default;
 
    void setPerspective(float fov, float aspect, float nearVal, float farVal);
 
    float getFov() const;
    float getAspect() const;
+   float getAspectRatio() const { return getAspect(); }
+   void setAspectRatio(float aspectRatio);
 
-   bool render(const glm::mat4 &parentMatrix = glm::mat4(1.0f)) override;
+   using node::render;
+   bool render(const glm::mat4 &C, const glm::mat4 &M) override;
 
 private:
    float fov;
@@ -55,6 +62,7 @@ class ENG_API orthographic_camera : public camera
 public:
    orthographic_camera(const std::string &name = "Unnamed_OrthographicCamera");
    orthographic_camera(float left, float right, float bottom, float top, float nearVal, float farVal, const std::string &name = "Unnamed_OrthographicCamera");
+   orthographic_camera(const std::string &name, float left, float right, float bottom, float top, float nearVal, float farVal);
    virtual ~orthographic_camera() = default;
 
    void setOrtho(float left, float right, float bottom, float top, float nearVal, float farVal);
@@ -64,7 +72,8 @@ public:
    float getBottom() const;
    float getTop() const;
 
-   bool render(const glm::mat4 &parentMatrix = glm::mat4(1.0f)) override;
+   using node::render;
+   bool render(const glm::mat4 &C, const glm::mat4 &M) override;
 
 private:
    float left;
@@ -72,5 +81,9 @@ private:
    float bottom;
    float top;
 };
+
+using Camera = camera;
+using PerspectiveCamera = perspective_camera;
+using OrthographicCamera = orthographic_camera;
 
 } // end of namespace Eng::

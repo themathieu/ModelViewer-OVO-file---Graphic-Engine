@@ -31,19 +31,27 @@ public:
    const glm::mat4 &getMatrix() const;
    void setMatrix(const glm::mat4 &matrix);
    glm::mat4 getWorldMatrix() const;
+   glm::mat4 getFinalMatrix() const;
 
    node *getParent() const;
    void setParent(node *parent);
    void addChild(node *child);
    bool removeChild(node *child);
+   unsigned int getNumberOfChildren() const;
+   node *getChild(unsigned int i) const;
    const std::vector<node *> &getChildren() const;
 
-   bool render(const glm::mat4 &parentMatrix = glm::mat4(1.0f)) override;
+   node *find(const std::string &name);
+
+   using object::render;
+   bool render(const glm::mat4 &C, const glm::mat4 &M) override;
 
 protected:
    glm::mat4 matrix;
    node *parent;
    std::vector<node *> children;
 };
+
+using Node = node;
 
 } // end of namespace Eng::

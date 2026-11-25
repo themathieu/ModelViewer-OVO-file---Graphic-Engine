@@ -33,7 +33,8 @@ public:
    int getLightNumber() const;
    bool isEnabled() const;
 
-   bool render(const glm::mat4 &parentMatrix = glm::mat4(1.0f)) override;
+   using node::render;
+   bool render(const glm::mat4 &C, const glm::mat4 &M) override;
    virtual void setupLight(const glm::mat4 &parentMatrix);
 
 protected:
@@ -53,7 +54,8 @@ public:
    void setDirection(const glm::vec3 &direction);
    const glm::vec3 &getDirection() const;
 
-   bool render(const glm::mat4 &parentMatrix = glm::mat4(1.0f)) override;
+   using node::render;
+   bool render(const glm::mat4 &C, const glm::mat4 &M) override;
    void setupLight(const glm::mat4 &parentMatrix) override;
 
 private:
@@ -69,7 +71,8 @@ public:
    void setAttenuation(const glm::vec3 &attenuation);
    const glm::vec3 &getAttenuation() const;
 
-   bool render(const glm::mat4 &parentMatrix = glm::mat4(1.0f)) override;
+   using node::render;
+   bool render(const glm::mat4 &C, const glm::mat4 &M) override;
    void setupLight(const glm::mat4 &parentMatrix) override;
 
 private:
@@ -90,7 +93,8 @@ public:
    float getCutoff() const;
    float getExponent() const;
 
-   bool render(const glm::mat4 &parentMatrix = glm::mat4(1.0f)) override;
+   using node::render;
+   bool render(const glm::mat4 &C, const glm::mat4 &M) override;
    void setupLight(const glm::mat4 &parentMatrix) override;
 
 private:
@@ -98,5 +102,10 @@ private:
    float cutoff;
    float exponent;
 };
+
+using Light = light;
+using DirectionalLight = directional_light;
+using OmniLight = omni_light;
+using SpotLight = spot_light;
 
 } // end of namespace Eng::

@@ -68,9 +68,9 @@ void ENG_API Eng::light::setupLight(const glm::mat4 &parentMatrix)
    glLightfv(glLightId, GL_SPECULAR, glm::value_ptr(specular));
 }
 
-bool ENG_API Eng::light::render(const glm::mat4 &parentMatrix)
+bool ENG_API Eng::light::render(const glm::mat4 &C, const glm::mat4 &M)
 {
-   setupLight(parentMatrix);
+   setupLight(C * M);
    return true;
 }
 
@@ -94,9 +94,9 @@ void ENG_API Eng::directional_light::setupLight(const glm::mat4 &parentMatrix)
    glLightfv(glLightId, GL_POSITION, glm::value_ptr(dir));
 }
 
-bool ENG_API Eng::directional_light::render(const glm::mat4 &parentMatrix)
+bool ENG_API Eng::directional_light::render(const glm::mat4 &C, const glm::mat4 &M)
 {
-   setupLight(parentMatrix);
+   setupLight(C * M);
    return true;
 }
 
@@ -131,9 +131,9 @@ void ENG_API Eng::omni_light::setupLight(const glm::mat4 &parentMatrix)
    glPopMatrix();
 }
 
-bool ENG_API Eng::omni_light::render(const glm::mat4 &parentMatrix)
+bool ENG_API Eng::omni_light::render(const glm::mat4 &C, const glm::mat4 &M)
 {
-   setupLight(parentMatrix);
+   setupLight(C * M);
    return true;
 }
 
@@ -172,8 +172,8 @@ void ENG_API Eng::spot_light::setupLight(const glm::mat4 &parentMatrix)
    glPopMatrix();
 }
 
-bool ENG_API Eng::spot_light::render(const glm::mat4 &parentMatrix)
+bool ENG_API Eng::spot_light::render(const glm::mat4 &C, const glm::mat4 &M)
 {
-   setupLight(parentMatrix);
+   setupLight(C * M);
    return true;
 }

@@ -39,12 +39,15 @@ public:
 
    void makeCube(float size = 1.0f);
 
-   bool render(const glm::mat4 &parentMatrix = glm::mat4(1.0f)) override;
+   using node::render;
+   bool render(const glm::mat4 &C, const glm::mat4 &M) override;
 
 private:
    std::vector<glm::vec3> vertices;
    std::vector<unsigned int> faces;
    material *mat;
 };
+
+using Mesh = mesh;
 
 } // end of namespace Eng::

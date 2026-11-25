@@ -42,8 +42,9 @@ public:
    float getShininess() const;
    texture *getTexture() const;
 
+   using object::render;
    bool render();
-   bool render(const glm::mat4 &parentMatrix) override;
+   bool render(const glm::mat4 &C, const glm::mat4 &M) override;
 
 private:
    glm::vec4 emission;
@@ -53,5 +54,7 @@ private:
    float shininess;
    texture *tex;
 };
+
+using Material = material;
 
 } // end of namespace Eng::

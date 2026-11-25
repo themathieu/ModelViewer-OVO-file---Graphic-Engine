@@ -10,8 +10,7 @@
 #include <iostream>
 #include <source_location>
 
-ENG_API Eng::list::list(const std::string &name) 
-   : object(name)
+ENG_API Eng::list::list(const std::string &name)
 {
 #ifdef _DEBUG   
    std::cout << "[+] " << std::source_location::current().function_name() << " (" << name << ") invoked" << std::endl;
@@ -58,8 +57,7 @@ bool ENG_API Eng::list::render(const glm::mat4 &C)
    {
       if (inst.nodePtr)
       {
-         glm::mat4 modelview = C * inst.nodeWorldMatrix;
-         inst.nodePtr->render(modelview);
+         inst.nodePtr->render(C, inst.nodeWorldMatrix);
       }
    }
 

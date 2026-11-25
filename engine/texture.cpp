@@ -16,6 +16,10 @@
 #include <vector>
 #include <source_location>
 
+ENG_API Eng::texture::texture() 
+   : texture("Unnamed_Texture")
+{}
+
 ENG_API Eng::texture::texture(const std::string &name) 
    : object(name), textureId{ 0 }, filename{ "" }
 {
@@ -148,6 +152,7 @@ bool ENG_API Eng::texture::loadFromFile(const std::string &path)
    glBindTexture(GL_TEXTURE_2D, 0);
 
    filename = path;
+   std::cout << "[>] texture loaded: " << path << " (" << width << "x" << height << ", " << bpp << " bpp)" << std::endl;
    return true;
 }
 
@@ -164,7 +169,7 @@ bool ENG_API Eng::texture::render()
    return true;
 }
 
-bool ENG_API Eng::texture::render(const glm::mat4 &parentMatrix)
+bool ENG_API Eng::texture::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    return render();
 }

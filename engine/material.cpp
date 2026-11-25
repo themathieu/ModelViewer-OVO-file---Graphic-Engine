@@ -95,7 +95,7 @@ bool ENG_API Eng::material::render()
    return true;
 }
 
-bool ENG_API Eng::material::render(const glm::mat4 &parentMatrix)
+bool ENG_API Eng::material::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    return render();
 }

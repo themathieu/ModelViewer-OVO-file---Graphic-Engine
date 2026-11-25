@@ -34,7 +34,7 @@ glm::mat4 ENG_API Eng::camera::getViewMatrix() const
    return glm::inverse(getWorldMatrix());
 }
 
-bool ENG_API Eng::camera::render(const glm::mat4 &parentMatrix)
+bool ENG_API Eng::camera::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    return true;
 }
@@ -51,6 +51,12 @@ ENG_API Eng::perspective_camera::perspective_camera(float fov, float aspect, flo
    setPerspective(fov, aspect, nearVal, farVal);
 }
 
+ENG_API Eng::perspective_camera::perspective_camera(const std::string &name, float fov, float aspect, float nearVal, float farVal)
+   : camera(name), fov{ fov }, aspect{ aspect }
+{
+   setPerspective(fov, aspect, nearVal, farVal);
+}
+
 void ENG_API Eng::perspective_camera::setPerspective(float fov, float aspect, float nearVal, float farVal)
 {
    this->fov = fov;
@@ -58,10 +64,16 @@ void ENG_API Eng::perspective_camera::setPerspective(float fov, float aspect, fl
    this->projection = glm::perspective(glm::radians(fov), aspect, nearVal, farVal);
 }
 
+void ENG_API Eng::perspective_camera::setAspectRatio(float aspectRatio)
+{
+   this->aspect = aspectRatio;
+   this->projection = glm::perspective(glm::radians(fov), aspect, 0.1f, 100.0f);
+}
+
 float ENG_API Eng::perspective_camera::getFov() const { return fov; }
 float ENG_API Eng::perspective_camera::getAspect() const { return aspect; }
 
-bool ENG_API Eng::perspective_camera::render(const glm::mat4 &parentMatrix)
+bool ENG_API Eng::perspective_camera::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    return true;
 }
@@ -73,6 +85,12 @@ ENG_API Eng::orthographic_camera::orthographic_camera(const std::string &name)
 }
 
 ENG_API Eng::orthographic_camera::orthographic_camera(float left, float right, float bottom, float top, float nearVal, float farVal, const std::string &name)
+   : camera(name), left{ left }, right{ right }, bottom{ bottom }, top{ top }
+{
+   setOrtho(left, right, bottom, top, nearVal, farVal);
+}
+
+ENG_API Eng::orthographic_camera::orthographic_camera(const std::string &name, float left, float right, float bottom, float top, float nearVal, float farVal)
    : camera(name), left{ left }, right{ right }, bottom{ bottom }, top{ top }
 {
    setOrtho(left, right, bottom, top, nearVal, farVal);
@@ -92,7 +110,7 @@ float ENG_API Eng::orthographic_camera::getRight() const { return right; }
 float ENG_API Eng::orthographic_camera::getBottom() const { return bottom; }
 float ENG_API Eng::orthographic_camera::getTop() const { return top; }
 
-bool ENG_API Eng::orthographic_camera::render(const glm::mat4 &parentMatrix)
+bool ENG_API Eng::orthographic_camera::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    return true;
 }
