@@ -30,8 +30,7 @@ namespace Eng {
       bool loadFromFile(const std::string& path);
 
       bool render();
-      bool render(glm::mat4 parentMatrix) override;
-
+      void render(const glm::mat4& C, const glm::mat4& M) override;
       static void unbind();
 
 

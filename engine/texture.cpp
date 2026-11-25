@@ -45,8 +45,7 @@ ENG_API Eng::texture::~texture()
 
 
 ENG_API Eng::texture::texture(texture&& other) noexcept
-   : object(std::move(other)), textureId{ other.textureId }, filename{ std::move(other.filename) }
-{
+    : object(other.getName()), textureId{ other.textureId }, filename{ std::move(other.filename) } {
    other.textureId = 0;
 }
 
@@ -206,9 +205,9 @@ bool ENG_API Eng::texture::render()
 }
 
 
-bool ENG_API Eng::texture::render(glm::mat4 parentMatrix)
+void ENG_API Eng::texture::render(const glm::mat4& C, const glm::mat4& M)
 {
-   return render();
+    render();
 }
 
 

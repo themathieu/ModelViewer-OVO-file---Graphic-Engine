@@ -20,8 +20,7 @@ namespace Eng {
       std::string getName() const;
       void setName(const std::string& name);
 
-      virtual bool render(glm::mat4 parentMatrix) = 0;
-
+      virtual void render(const glm::mat4& C, const glm::mat4& M) = 0;
    private:
       static unsigned int globalId;           
       unsigned int id;                         

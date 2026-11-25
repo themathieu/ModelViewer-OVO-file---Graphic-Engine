@@ -8,7 +8,7 @@
 /////////////////////////////// Camera ///////////////////////////////
 
 Eng::Camera::Camera(const std::string &name, float nearPlane, float farPlane)
-   : Node(name), nearPlane{ nearPlane }, farPlane{ farPlane }, projectionMatrix{ 1.0f }
+   : node(name), nearPlane{ nearPlane }, farPlane{ farPlane }, projectionMatrix{ 1.0f }
 {}
 
 Eng::Camera::~Camera() {}
@@ -20,7 +20,7 @@ glm::mat4 Eng::Camera::getInverseMatrix() const
 
 void Eng::Camera::render(const glm::mat4 &C, const glm::mat4 &M)
 {
-   Node::render(C, M);                                  // a camera draws nothing: it only passes the matrix on
+   node::render(C, M);                                  // a camera draws nothing: it only passes the matrix on
 }
 
 float Eng::Camera::getNearPlane() const { return nearPlane; }
