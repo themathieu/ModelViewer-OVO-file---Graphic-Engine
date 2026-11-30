@@ -39,6 +39,7 @@ public:
 
 private:
    std::vector<instance> instances;
+   size_t numLights{ 0 }; // how many lights are in the list
 };
 
 using Instance = instance;

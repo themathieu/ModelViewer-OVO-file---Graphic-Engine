@@ -33,8 +33,6 @@ ENG_API Eng::light::~light()
 #ifdef _DEBUG   
    std::cout << "[-] " << std::source_location::current().function_name() << " (" << getName() << ") invoked" << std::endl;
 #endif
-   if (lightNumber >= 0 && lightNumber < 8)
-      glDisable(GL_LIGHT0 + lightNumber);
 }
 
 void ENG_API Eng::light::setAmbient(const glm::vec4 &ambient) { this->ambient = ambient; }
@@ -51,7 +49,7 @@ bool ENG_API Eng::light::isEnabled() const { return enabled; }
 
 void ENG_API Eng::light::setupLight(const glm::mat4 &parentMatrix)
 {
-   if (lightNumber < 0 || lightNumber >= 8)
+   if (lightNumber < 0 || lightNumber >= MAX_LIGHTS)
       return;
 
    GLenum glLightId = GL_LIGHT0 + lightNumber;
@@ -86,12 +84,20 @@ void ENG_API Eng::directional_light::setupLight(const glm::mat4 &parentMatrix)
 {
    light::setupLight(parentMatrix);
 
-   if (!enabled || lightNumber < 0 || lightNumber >= 8)
+   if (!enabled || lightNumber < 0 || lightNumber >= MAX_LIGHTS)
       return;
 
    GLenum glLightId = GL_LIGHT0 + lightNumber;
-   glm::vec4 dir(direction, 0.0f);
-   glLightfv(glLightId, GL_POSITION, glm::value_ptr(dir));
+
+   glMatrixMode(GL_MODELVIEW);
+   glPushMatrix();
+   glLoadMatrixf(glm::value_ptr(parentMatrix));
+
+   // w = 0 -> light at infinity: GL_POSITION holds the vector L (surface -> light),
+   // i.e. the opposite of the direction in which the light shines
+   glm::vec4 toLight(-direction, 0.0f);
+   glLightfv(glLightId, GL_POSITION, glm::value_ptr(toLight));
+   glPopMatrix();
 }
 
 bool ENG_API Eng::directional_light::render(const glm::mat4 &C, const glm::mat4 &M)
@@ -112,7 +118,7 @@ void ENG_API Eng::omni_light::setupLight(const glm::mat4 &parentMatrix)
 {
    light::setupLight(parentMatrix);
 
-   if (!enabled || lightNumber < 0 || lightNumber >= 8)
+   if (!enabled || lightNumber < 0 || lightNumber >= MAX_LIGHTS)
       return;
 
    GLenum glLightId = GL_LIGHT0 + lightNumber;
@@ -154,7 +160,7 @@ void ENG_API Eng::spot_light::setupLight(const glm::mat4 &parentMatrix)
 {
    light::setupLight(parentMatrix);
 
-   if (!enabled || lightNumber < 0 || lightNumber >= 8)
+   if (!enabled || lightNumber < 0 || lightNumber >= MAX_LIGHTS)
       return;
 
    GLenum glLightId = GL_LIGHT0 + lightNumber;
@@ -176,4 +182,13 @@ bool ENG_API Eng::spot_light::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    setupLight(C * M);
    return true;
+}
+
+/**
+ * Turns off all the OpenGL lights (GL_LIGHT0 .. GL_LIGHT7).
+ */
+void ENG_API Eng::light::disableAll()
+{
+   for (int i = 0; i < MAX_LIGHTS; ++i)
+      glDisable(GL_LIGHT0 + i);
 }

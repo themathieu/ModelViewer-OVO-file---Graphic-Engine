@@ -32,7 +32,9 @@ public:
    const glm::vec4 &getSpecular() const;
    int getLightNumber() const;
    bool isEnabled() const;
+   static void disableAll();
 
+   static constexpr int MAX_LIGHTS = 8;
    using node::render;
    bool render(const glm::mat4 &C, const glm::mat4 &M) override;
    virtual void setupLight(const glm::mat4 &parentMatrix);
@@ -108,4 +110,4 @@ using DirectionalLight = directional_light;
 using OmniLight = omni_light;
 using SpotLight = spot_light;
 
-} // end of namespace Eng::
+} 

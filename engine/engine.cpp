@@ -109,6 +109,16 @@ bool ENG_API Eng::Base::init(const char *title, int width, int height)
    glutCloseFunc(Reserved::closeCallback);
 
    glEnable(GL_DEPTH_TEST);
+   glEnable(GL_LIGHTING);
+   glEnable(GL_NORMALIZE);
+   glLightModelf(GL_LIGHT_MODEL_LOCAL_VIEWER, 1.0f);
+   glShadeModel(GL_SMOOTH);
+
+   // Face culling always on
+   glFrontFace(GL_CCW);
+   glCullFace(GL_BACK);
+   glEnable(GL_CULL_FACE);
+
    Reserved::reshapeCallback(width, height);
 
    std::cout << "OpenGL context" << std::endl;
