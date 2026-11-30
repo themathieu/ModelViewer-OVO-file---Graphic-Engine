@@ -27,6 +27,13 @@ public:
    virtual glm::mat4 getViewMatrix() const;
    glm::mat4 getInverseMatrix() const { return getViewMatrix(); }
 
+   /**
+    * Adapts the projection to the aspect ratio (width / height) of the viewport.
+    * The default implementation does nothing.
+    * @param aspectRatio viewport width divided by viewport height
+    */
+   virtual void setViewportAspect(float aspectRatio);
+
    using node::render;
    bool render(const glm::mat4 &C, const glm::mat4 &M) override;
 
@@ -47,7 +54,10 @@ public:
    float getFov() const;
    float getAspect() const;
    float getAspectRatio() const { return getAspect(); }
+   float getNear() const;
+   float getFar() const;
    void setAspectRatio(float aspectRatio);
+   void setViewportAspect(float aspectRatio) override;
 
    using node::render;
    bool render(const glm::mat4 &C, const glm::mat4 &M) override;
@@ -55,6 +65,8 @@ public:
 private:
    float fov;
    float aspect;
+   float nearPlane;
+   float farPlane;
 };
 
 class ENG_API orthographic_camera : public camera
@@ -71,6 +83,9 @@ public:
    float getRight() const;
    float getBottom() const;
    float getTop() const;
+   float getNear() const;
+   float getFar() const;
+   void setViewportAspect(float aspectRatio) override;
 
    using node::render;
    bool render(const glm::mat4 &C, const glm::mat4 &M) override;
@@ -80,6 +95,8 @@ private:
    float right;
    float bottom;
    float top;
+   float nearPlane;
+   float farPlane;
 };
 
 using Camera = camera;

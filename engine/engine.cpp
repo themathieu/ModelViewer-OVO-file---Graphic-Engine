@@ -21,11 +21,13 @@ struct Eng::Base::Reserved
    bool initFlag;
    bool running;
    int windowId;
+   int width;
+   int height;
    glm::vec3 backgroundColor;
    Eng::Base::KeyboardCallback keyboardFunc;
 
-   Reserved() 
-      : initFlag{ false }, running{ false }, windowId{ 0 }, 
+   Reserved()
+      : initFlag{ false }, running{ false }, windowId{ 0 }, width{ 1 }, height{ 1 },
         backgroundColor{ 0.0f, 0.0f, 0.0f }, keyboardFunc{ nullptr }
    {}
 
@@ -36,11 +38,12 @@ struct Eng::Base::Reserved
       if (height == 0)
          height = 1;
 
+      // Remember the window size: the camera projection is adapted to it at render time
+      Eng::Base &eng = Eng::Base::getInstance();
+      eng.reserved->width = width;
+      eng.reserved->height = height;
+
       glViewport(0, 0, width, height);
-      glMatrixMode(GL_PROJECTION);
-      glm::mat4 projection = glm::perspective(glm::radians(45.0f), (float)width / (float)height, 1.0f, 100.0f);
-      glLoadMatrixf(glm::value_ptr(projection));
-      glMatrixMode(GL_MODELVIEW);
    }
 
    static void keyboardCallback(unsigned char key, int mouseX, int mouseY) 
@@ -179,6 +182,9 @@ void ENG_API Eng::Base::setBackgroundColor(const glm::vec3 &color)
 
 bool ENG_API Eng::Base::render(camera &cam, list &lst)
 {
+   // Keep the projection aspect ratio in sync with the window size
+   cam.setViewportAspect((float)reserved->width / (float)reserved->height);
+
    glMatrixMode(GL_PROJECTION);
    glLoadMatrixf(glm::value_ptr(cam.getProjection()));
 
