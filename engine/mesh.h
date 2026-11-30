@@ -37,6 +37,18 @@ public:
    const std::vector<glm::vec3> &getVertices() const;
    const std::vector<unsigned int> &getFaces() const;
 
+   /** Sets the per-vertex normals (one per vertex, same order as the vertices) */
+   void setNormals(const std::vector<glm::vec3>& normals); 
+
+   /** Sets the per-vertex texture coordinates (one per vertex, same order as the vertices) */
+   void setTexCoords(const std::vector<glm::vec2>& texCoords);
+
+   const std::vector<glm::vec3>& getNormals() const;
+   const std::vector<glm::vec2>& getTexCoords() const; 
+
+   /** Computes smooth per-vertex normals, used when the mesh provides none */
+   void computeNormals();
+
    void makeCube(float size = 1.0f);
 
    using node::render;
@@ -45,6 +57,8 @@ public:
 private:
    std::vector<glm::vec3> vertices;
    std::vector<unsigned int> faces;
+   std::vector<glm::vec3> normals;
+   std::vector<glm::vec2> texCoords;
    material *mat;
 };
 
