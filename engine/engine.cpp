@@ -6,16 +6,114 @@
  * @author	Fabiana Gaglioti (C) SUPSI [fabiana.gaglioti@supsi.ch]
  * @author	Matteo Dossi (C) SUPSI [matteo.dossi@supsi.ch]
  */
+
+#define _CRT_SECURE_NO_WARNINGS // for fopen/strcpy
+
 #include "engine.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <glm/gtc/packing.hpp>
 #ifndef FREEGLUT_STATIC
-   #define FREEGLUT_STATIC
-#endif 
+#define FREEGLUT_STATIC
+#endif
 #include <GL/freeglut.h>
-#include <iostream>   
+#include <cstdio>
+#include <cstring>
+#include <iostream>
+#include <map>
 #include <source_location>
+#include <vector>
 
+ // OVO
+namespace {
+
+   /** Chunk ids of the OVO file format */
+   class OvObject
+   {
+   public:
+      enum class Type : int
+      {
+         // Foundation types:
+         OBJECT = 0,
+         NODE,
+         OBJECT2D,
+         OBJECT3D,
+         LIST,
+
+         // Derived classes:
+         BUFFER,
+         SHADER,
+         TEXTURE,
+         FILTER,
+         MATERIAL,
+         FBO,
+         QUAD,
+         BOX,
+         SKYBOX,
+         FONT,
+         CAMERA,
+         LIGHT,
+         BONE,
+         MESH,
+         SKINNED,
+         INSTANCED,
+         PIPELINE,
+         EMITTER,
+
+         // Animation type:
+         ANIM,
+
+         // Physics related:
+         PHYSICS,
+
+         // Terminator:
+         LAST,
+      };
+   };
+
+   /** Light subtypes of  the OVO file format */
+   class OvLight
+   {
+   public:
+      enum class Subtype : int
+      {
+         // Foundation types:
+         OMNI = 0,
+         DIRECTIONAL,
+         SPOT,
+
+         // Terminator:
+         LAST,
+      };
+   };
+
+   /** Mesh physics properties, as stored in the file */
+   struct PhysProps
+   {
+      unsigned char type;
+      unsigned char contCollisionDetection;
+      unsigned char collideWithRBodies;
+      unsigned char hullType;
+
+      // Vector data
+      glm::vec3 massCenter;
+
+      // Mesh properties
+      float mass;
+      float staticFriction;
+      float dynamicFriction;
+      float bounciness;
+      float linearDamping;
+      float angularDamping;
+      unsigned int nrOfHulls;
+      unsigned int _pad;
+
+      void *physObj;
+      void *hull;
+   };
+} // end of anonymous namespace
+
+// RESERVED
 struct Eng::Base::Reserved
 {
    bool initFlag;
@@ -26,19 +124,25 @@ struct Eng::Base::Reserved
    glm::vec3 backgroundColor;
    Eng::Base::KeyboardCallback keyboardFunc;
 
+   // Created by load(), released by free()
+   std::vector<std::unique_ptr<Eng::node>> loadedNodes;
+   std::vector<std::unique_ptr<Eng::material>> loadedMaterials;
+   std::map<std::string, Eng::material *> materialsByName;
+
    Reserved()
       : initFlag{ false }, running{ false }, windowId{ 0 }, width{ 1 }, height{ 1 },
-        backgroundColor{ 0.0f, 0.0f, 0.0f }, keyboardFunc{ nullptr }
-   {}
+      backgroundColor{ 0.0f, 0.0f, 0.0f }, keyboardFunc{ nullptr }
+   {
+   }
 
    static void displayCallback() {}
 
-   static void reshapeCallback(int width, int height) 
+   static void reshapeCallback(int width, int height)
    {
       if (height == 0)
          height = 1;
 
-      // Remember the window size: the camera projection is adapted to it at render time
+      // Remember the window size
       Eng::Base &eng = Eng::Base::getInstance();
       eng.reserved->width = width;
       eng.reserved->height = height;
@@ -46,24 +150,370 @@ struct Eng::Base::Reserved
       glViewport(0, 0, width, height);
    }
 
-   static void keyboardCallback(unsigned char key, int mouseX, int mouseY) 
+   static void keyboardCallback(unsigned char key, int mouseX, int mouseY)
    {
       Eng::Base &eng = Eng::Base::getInstance();
       if (eng.reserved->keyboardFunc)
          eng.reserved->keyboardFunc(key, mouseX, mouseY);
    }
 
-   static void closeCallback() 
+   static void closeCallback()
    {
       Eng::Base &eng = Eng::Base::getInstance();
       eng.reserved->running = false;
       eng.reserved->windowId = 0;
    }
+
+   Eng::node *recursiveLoad(const char *buffer, unsigned int size, unsigned int &position);
+   void loadMaterial(const char *data);
+   Eng::node *loadNode(unsigned int chenkId, const char *data, unsigned int &children);
 };
 
+/** Parses the chunk at the current position and, if it is a node, recursively loads its children */
+Eng::node *Eng::Base::Reserved::recursiveLoad(const char *buffer, unsigned int size, unsigned int &position)
+{
+   if (position + sizeof(unsigned int) * 2 > size)
+   {
+      position = size;
+      return nullptr;
+   }
+
+   unsigned int chunkId, chunkSize;
+   memcpy(&chunkId, buffer + position, sizeof(unsigned int));
+   position += sizeof(unsigned int);
+   memcpy(&chunkSize, buffer + position, sizeof(unsigned int));
+   position += sizeof(unsigned int);
+
+   if (position + chunkSize > size)
+   {
+      position = size;
+      return nullptr;
+   }
+
+   // Extract chunk inforamtion:
+   unsigned int nrOfChildern = 0;
+   Eng::node *thisNode = nullptr;
+
+   if ((OvObject::Type)chunkId == OvObject::Type::MATERIAL)
+      loadMaterial(buffer + position);
+   else
+      thisNode = loadNode(chunkId, buffer + position, nrOfChildern);
+
+   position += chunkSize;
+
+   // Recursive when child nodes are available
+   if (thisNode && nrOfChildern)
+      while (thisNode->getNumberOfChildren() < nrOfChildern && position < size)
+      {
+         Eng::node *childNode = recursiveLoad(buffer, size, position);
+         if (childNode)
+            thisNode->addChild(childNode);
+      }
+
+   return thisNode;
+}
+
+/** Creates an engine material from a materail chunk, converting its PBR properties to the fixed-function model */
+void Eng::Base::Reserved::loadMaterial(const char *data)
+{
+   unsigned int position = 0;
+
+   // Material name
+   char materialName[FILENAME_MAX];
+   strcpy(materialName, data + position);
+   position += (unsigned int)strlen(materialName) + 1;
+
+   // Emission and albedo colors
+   glm::vec3 emission, albedo;
+   memcpy(&emission, data + position, sizeof(glm::vec3));
+   position += sizeof(glm::vec3);
+   memcpy(&albedo, data + position, sizeof(glm::vec3));
+   position += sizeof(glm::vec3);
+
+   // Roughness facotr
+   float roughness;
+   memcpy(&roughness, data + position, sizeof(float));
+   position += sizeof(float);
+
+   // Metalness factor (not used)
+   position += sizeof(float);
+
+   // Transparency factor
+   float alpha;
+   memcpy(&alpha, data + position, sizeof(float));
+   position += sizeof(float);
+
+   // Texture file names
+
+   // PBR properties approximation using Blinn-Phong model
+   auto mat = std::make_unique<Eng::material>(materialName);
+   mat->setEmission(glm::vec4(emission, 1.0f));
+   mat->setAmbient(glm::vec4(albedo * 0.2f, 1.0f));
+   mat->setDiffuse(glm::vec4(albedo * 0.6f, alpha));
+   mat->setSpecular(glm::vec4(albedo * 0.4f, 1.0f));
+   mat->setShininess((1.0f - glm::sqrt(roughness)) * 128.0f);
+
+   materialsByName[materialName] = mat.get();
+   loadedMaterials.push_back(std::move(mat));
+}
+
+/** Created an engine node from a chunk of the scene graph */
+Eng::node *Eng::Base::Reserved::loadNode(unsigned int chunkId, const char *data, unsigned int &children)
+{
+   unsigned int position = 0;
+   children = 0;
+
+   switch ((OvObject::Type)chunkId)
+   {
+   case OvObject::Type::NODE:
+   case OvObject::Type::BONE:
+   {
+      // Node name
+      char nodeName[FILENAME_MAX];
+      strcpy(nodeName, data + position);
+      position += (unsigned int)strlen(nodeName) + 1;
+
+      // Node matrix
+      glm::mat4 matrix;
+      memcpy(&matrix, data + position, sizeof(glm::mat4));
+      position += sizeof(glm::mat4);
+
+      // Nr. of children nodes
+      memcpy(&children, data + position, sizeof(unsigned int));
+      position += sizeof(unsigned int);
+
+      auto n = std::make_unique<Eng::node>(nodeName);
+      n->setMatrix(matrix);
+      Eng::node *result = n.get();
+      loadedNodes.push_back(std::move(n));
+      return result;
+   }
+
+   case OvObject::Type::MESH:
+   case OvObject::Type::SKINNED:
+   {
+      // Mesh name
+      char meshName[FILENAME_MAX];
+      strcpy(meshName, data + position);
+      position += (unsigned int)strlen(meshName) + 1;
+
+      // Mesh matrix
+      glm::mat4 matrix;
+      memcpy(&matrix, data + position, sizeof(glm::mat4));
+      position += sizeof(glm::mat4);
+
+      // Mesh nr. of children nodes
+      memcpy(&children, data + position, sizeof(unsigned int));
+      position += sizeof(unsigned int);
+
+      // Optional target node (not used)
+      position += (unsigned int)strlen(data + position) + 1;
+
+      // Mesh subtype (not used)
+      position += sizeof(unsigned char);
+
+      // Material name
+      char materialName[FILENAME_MAX];
+      strcpy(materialName, data + position);
+      position += (unsigned int)strlen(materialName) + 1;
+
+      // Bounding sphere radius and bounding box (not used)
+      position += sizeof(float) + sizeof(glm::vec3) * 2;
+
+      // Optional physics properties (skipped)
+      unsigned char hasPhysics;
+      memcpy(&hasPhysics, data + position, sizeof(unsigned char));
+      position += sizeof(unsigned char);
+      if (hasPhysics)
+      {
+         PhysProps mp;
+         memcpy(&mp, data + position, sizeof(PhysProps));
+         position += sizeof(PhysProps);
+
+         // Custom hulls
+         for (unsigned int c = 0; c < mp.nrOfHulls; c++)
+         {
+            unsigned int nrOfVertices, nrOfFaces;
+            memcpy(&nrOfVertices, data + position, sizeof(unsigned int));
+            position += sizeof(unsigned int);
+            memcpy(&nrOfFaces, data + position, sizeof(unsigned int));
+            position += sizeof(unsigned int);
+
+            // Centroid, vertices and faces
+            position += sizeof(glm::vec3);
+            position += nrOfVertices * sizeof(glm::vec3);
+            position += nrOfFaces * sizeof(unsigned int) * 3;
+         }
+      }
+
+      // Number of LODs
+      unsigned int LODs;
+      memcpy(&LODs, data + position, sizeof(unsigned int));
+      position += sizeof(unsigned int);
+
+      std::vector<glm::vec3> vertices, normals;
+      std::vector<glm::vec2> texCoords;
+      std::vector<unsigned int> faces;
+      if (LODs > 0)
+      {
+         // Number of vertices and faces
+         unsigned int nrOfVertices, nrOfFaces;
+         memcpy(&nrOfVertices, data + position, sizeof(unsigned int));
+         position += sizeof(unsigned int);
+         memcpy(&nrOfFaces, data + position, sizeof(unsigned int));
+         position += sizeof(unsigned int);
+
+         for (unsigned int c = 0; c < nrOfVertices; c++)
+         {
+            // Vertex coords
+            glm::vec3 vertex;
+            memcpy(&vertex, data + position, sizeof(glm::vec3));
+            position += sizeof(glm::vec3);
+            vertices.push_back(vertex);
+
+            // Vertex normal
+            unsigned int normalData;
+            memcpy(&normalData, data + position, sizeof(unsigned int));
+            position += sizeof(unsigned int);
+            normals.push_back(glm::vec3(glm::unpackSnorm3x10_1x2(normalData)));
+
+            // Texture coordinates
+            unsigned int textureData;
+            memcpy(&textureData, data + position, sizeof(unsigned int));
+            position += sizeof(unsigned int);
+            texCoords.push_back(glm::unpackHalf2x16(textureData));
+
+            // Tangent vector (not used)
+            position += sizeof(unsigned int);
+         }
+
+         // Faces
+         for (unsigned int c = 0; c < nrOfFaces; c++)
+         {
+            unsigned int face[3];
+            memcpy(face, data + position, sizeof(unsigned int) * 3);
+            position += sizeof(unsigned int) * 3;
+            faces.push_back(face[0]);
+            faces.push_back(face[1]);
+            faces.push_back(face[2]);
+         }
+      }
+
+      auto m = std::make_unique<Eng::mesh>(meshName);
+      m->setMatrix(matrix);
+      m->setVertices(vertices);
+      m->setNormals(normals);
+      m->setTexCoords(texCoords);
+      m->setFaces(faces);
+
+      auto it = materialsByName.find(materialName);
+      if (it != materialsByName.end())
+         m->setMaterial(it->second);
+
+      Eng::node *result = m.get();
+      loadedNodes.push_back(std::move(m));
+      return result;
+   }
+
+   case OvObject::Type::LIGHT:
+   {
+      // Light name
+      char lightName[FILENAME_MAX];
+      strcpy(lightName, data + position);
+      position += (unsigned int)strlen(lightName) + 1;
+
+      // Light matrix
+      glm::mat4 matrix;
+      memcpy(&matrix, data + position, sizeof(glm::mat4));
+      position += sizeof(glm::mat4);
+
+      // Number of children nodes
+      memcpy(&children, data + position, sizeof(unsigned int));
+      position += sizeof(unsigned int);
+
+      // Optional target node name (not used)
+      position += (unsigned int)strlen(data + position) + 1;
+
+      // Light subtype
+      unsigned char subtype;
+      memcpy(&subtype, data + position, sizeof(unsigned char));
+      position += sizeof(unsigned char);
+
+      // Light color
+      glm::vec3 color;
+      memcpy(&color, data + position, sizeof(glm::vec3));
+      position += sizeof(glm::vec3);
+
+      // Influence radius (not used)
+      position += sizeof(float);
+
+      // Direction
+      glm::vec3 direction;
+      memcpy(&direction, data + position, sizeof(glm::vec3));
+      position += sizeof(glm::vec3);
+
+      // Cutoff
+      float cutoff;
+      memcpy(&cutoff, data + position, sizeof(float));
+      position += sizeof(float);
+
+      // Exponent
+      float spotExponent;
+      memcpy(&spotExponent, data + position, sizeof(float));
+      position += sizeof(float);
+
+      // Cast shadow and volumetric flags follow (not used)
+
+      std::unique_ptr<Eng::light> l;
+      switch ((OvLight::Subtype)subtype)
+      {
+      case OvLight::Subtype::DIRECTIONAL:
+      {
+         auto d = std::make_unique<Eng::directional_light>(lightName);
+         d->setDirection(direction);
+         l = std::move(d);
+         break;
+      }
+
+      case OvLight::Subtype::SPOT:
+      {
+         auto s = std::make_unique<Eng::spot_light>(lightName);
+         s->setDirection(direction);
+         s->setCutoff(cutoff > 90.0f ? 90.0f : cutoff); // cutoff must be in [0, 90]
+         s->setExponent(spotExponent);
+         l = std::move(s);
+         break;
+      }
+
+      case OvLight::Subtype::OMNI:
+         l = std::make_unique<Eng::omni_light>(lightName);
+         break;
+
+      default:
+         // fall back to an omni light
+         std::cout << "WARNING: unknown light type for '" << lightName << "', using an omni light" << std::endl;
+         l = std::make_unique<Eng::omni_light>(lightName);
+         break;
+      }
+
+      l->setMatrix(matrix);
+      l->setDiffuse(glm::vec4(color, 1.0f));
+      l->setSpecular(glm::vec4(color, 1.0f));
+
+      Eng::node *result = l.get();
+      loadedNodes.push_back(std::move(l));
+      return result;
+   }
+
+   default:
+      return nullptr;
+   }
+}
+
+// BASE
 ENG_API Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
-{  
-#ifdef _DEBUG   
+{
+#ifdef _DEBUG
    std::cout << "[+] " << std::source_location::current().function_name() << " invoked" << std::endl;
 #endif
 }
@@ -143,6 +593,11 @@ bool ENG_API Eng::Base::free()
       return false;
    }
 
+   // Release the loaded scene
+   reserved->loadedNodes.clear();
+   reserved->loadedMaterials.clear();
+   reserved->materialsByName.clear();
+
    if (reserved->windowId != 0)
       glutDestroyWindow(reserved->windowId);
    reserved->windowId = 0;
@@ -197,4 +652,61 @@ bool ENG_API Eng::Base::render(camera *cam, list *lst)
    if (!cam || !lst)
       return false;
    return render(*cam, *lst);
+}
+
+Eng::node ENG_API *Eng::Base::load(const std::string &filename)
+{
+   FILE *dat = fopen(filename.c_str(), "rb");
+
+   if (dat == nullptr)
+   {
+      std::cout << "ERROR: unable to open file '" << filename << "'" << std::endl;
+      return nullptr;
+   }
+
+   // copy the whole file content into memory
+   fseek(dat, 0, SEEK_END);
+   unsigned int size = (unsigned int)ftell(dat);
+   fseek(dat, 0, SEEK_SET);
+   char *buffer = new char[size];
+
+   if (fread(buffer, sizeof(char), size, dat) != size)
+   {
+      std::cout << "ERROR: unable to read from file '" << filename << "'" << std::endl;
+      fclose(dat);
+      delete[] buffer;
+      return nullptr;
+   }
+
+   fclose(dat);
+
+   // Parse chunks and build the scene graph
+   reserved->materialsByName.clear(); // to prevent multiple filenames in the map
+   Eng::node *root = nullptr;
+   unsigned int position = 0;
+
+   while (position < size)
+   {
+      Eng::node *n = reserved->recursiveLoad(buffer, size, position);
+
+      if (n == nullptr)
+         continue;
+
+      if (root == nullptr)
+         root = n;
+      else
+         root->addChild(n);
+   }
+
+   delete[] buffer;
+
+   if (root == nullptr)
+   {
+      std::cout << "ERROR: no scene graph found in file '" << filename << "'" << std::endl;
+      return nullptr;
+   }
+
+   std::cout << "[>] scene loaded: " << filename << std::endl;
+   return root;
+
 }

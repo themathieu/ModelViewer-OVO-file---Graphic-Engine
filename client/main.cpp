@@ -13,55 +13,54 @@
 
 void keyboardCallback(unsigned char key, int mouseX, int mouseY)
 {
-   std::cout << "[key: " << key << "]" << std::endl;
+	std::cout << "[key: " << key << "]" << std::endl;
 }
 
 int main(int argc, char *argv[])
 {
-   Eng::Base &eng = Eng::Base::getInstance();
-   eng.init("OpenGL Scenegraph Engine - Group 3", 800, 600);
-   eng.setKeyboardCallback(keyboardCallback);
-   eng.setBackgroundColor(glm::vec3(0.1f, 0.1f, 0.15f));
+	if (argc < 2)
+	{
+		std::cout << "Usage: client <scene.ovo>" << std::endl;
+		return 1;
+	}
 
-   Eng::perspective_camera cam(45.0f, 800.0f / 600.0f, 0.1f, 100.0f, "MainCamera");
-   cam.setMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 2.0f, 10.0f)));
+	Eng::Base &eng = Eng::Base::getInstance();
+	eng.init("OpenGL Scenegraph Engine - Group 3", 800, 600); 
+	eng.setKeyboardCallback(keyboardCallback);
+	eng.setBackgroundColor(glm::vec3(0.1f, 0.1f, 0.15f));
 
-   Eng::node root("Root");
+	// Load the scene passed on the command line
+	Eng::node *root = eng.load(argv[1]); 
 
-   Eng::omni_light light("PointLight", 0);
-   light.setMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(3.0f, 4.0f, 2.0f)));
-   light.setDiffuse(glm::vec4(1.0f, 0.9f, 0.8f, 1.0f));
-   light.setSpecular(glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
-   root.addChild(&light);
+	if (root == nullptr)
+	{
+		eng.free(); 
+		return 1; 
+	}
 
-   Eng::material redMat("RedMaterial");
-   redMat.setAmbient(glm::vec4(0.2f, 0.05f, 0.05f, 1.0f));
-   redMat.setDiffuse(glm::vec4(0.8f, 0.1f, 0.1f, 1.0f));
-   redMat.setSpecular(glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
-   redMat.setShininess(32.0f);
+	// Camera placed above and in front of the scene
+	Eng::perspective_camera cam(45.0f, 800.f / 600.f, 1.0f, 2000.0f, "MainCamera");
+	glm::mat4 translation = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 150.0f, 400.0f));
+	glm::mat4 rotation = glm::rotate(glm::mat4(1.0f), glm::radians(-20.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+	cam.setMatrix(translation * rotation);
 
-   Eng::mesh cube("TestCube");
-   cube.makeCube(2.0f);
-   cube.setMaterial(&redMat);
-   root.addChild(&cube);
+	Eng::list renderList("FrameList"); 
+	float rotationAngle = 0.0f;
 
-   Eng::list renderList("FrameList");
-   float rotationAngle = 0.0f;
+	while (eng.isRunning())
+	{
+		eng.clearWindow();
 
-   while (eng.isRunning())
-   {
-      eng.clearWindow();
+		rotationAngle += 0.2f;
+		root->setMatrix(glm::rotate(glm::mat4(1.0), glm::radians(rotationAngle), glm::vec3(0.0f, 1.0f, 0.0f))); 
 
-      rotationAngle += 0.5f;
-      cube.setMatrix(glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle), glm::vec3(0.0f, 1.0f, 0.5f)));
+		renderList.clear();
+		renderList.pass(root);
+		eng.render(cam, renderList); 
 
-      renderList.clear();
-      renderList.pass(&root);
-      eng.render(cam, renderList);
+		eng.swapBuffers();
+	}
 
-      eng.swapBuffers();
-   }
-
-   eng.free();
-   return 0;
+	eng.free();
+	return 0; 
 }
