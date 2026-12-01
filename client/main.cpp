@@ -41,6 +41,7 @@ int main(int argc, char *argv[])
    redMat.setShininess(32.0f);
 
    Eng::mesh cube("TestCube");
+   cube.makeCube(2.0f);
    cube.setMaterial(&redMat);
    root.addChild(&cube);
 

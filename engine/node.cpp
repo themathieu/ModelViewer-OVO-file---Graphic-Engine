@@ -21,50 +21,22 @@ ENG_API Eng::node::node(const std::string &name)
 
 ENG_API Eng::node::~node()
 {
-#ifdef _DEBUG   
-   std::cout << "[-] " << std::source_location::current().function_name() << " (" << getName() << ") invoked" << std::endl;
+#ifdef _DEBUG
+    std::cout << "[-] " << std::source_location::current().function_name() << " (" << getName() << ") invoked" << std::endl;
 #endif
 
-   if (parent)
-      parent->removeChild(this);
+    
+    if (parent)
+        parent->removeChild(this);
+
+    
+    for (auto* child : children)
+    {
+        if (child)
+            child->parent = nullptr;
+    }
 }
 
-ENG_API Eng::node::node(node &&other) noexcept
-   : object(std::move(other)), 
-     matrix{ other.matrix }, 
-     parent{ other.parent }, 
-     children{ std::move(other.children) }
-{
-   other.matrix = glm::mat4(1.0f);
-   other.parent = nullptr;
-
-   for (auto *child : children)
-   {
-      if (child)
-         child->parent = this;
-   }
-}
-
-Eng::node ENG_API &Eng::node::operator=(node &&other) noexcept
-{
-   if (this != &other)
-   {
-      object::operator=(std::move(other));
-      matrix = other.matrix;
-      parent = other.parent;
-      children = std::move(other.children);
-
-      other.matrix = glm::mat4(1.0f);
-      other.parent = nullptr;
-
-      for (auto *child : children)
-      {
-         if (child)
-            child->parent = this;
-      }
-   }
-   return *this;
-}
 
 const glm::mat4 ENG_API &Eng::node::getMatrix() const
 {
@@ -93,10 +65,6 @@ Eng::node ENG_API *Eng::node::getParent() const
    return parent;
 }
 
-void ENG_API Eng::node::setParent(node *parent)
-{
-   this->parent = parent;
-}
 
 void ENG_API Eng::node::addChild(node *child)
 {

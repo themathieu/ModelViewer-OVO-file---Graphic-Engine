@@ -30,32 +30,6 @@ ENG_API Eng::mesh::~mesh()
 #endif
 }
 
-ENG_API Eng::mesh::mesh(mesh &&other) noexcept
-   : node(std::move(other)),
-     vertices{ std::move(other.vertices) },
-     faces{ std::move(other.faces) },
-     normals { std::move(other.normals) }, 
-     texCoords{ std::move(other.texCoords) },
-     mat{ other.mat }
-{
-   other.mat = nullptr;
-}
-
-Eng::mesh ENG_API &Eng::mesh::operator=(mesh &&other) noexcept
-{
-   if (this != &other)
-   {
-      node::operator=(std::move(other));
-      vertices = std::move(other.vertices);
-      faces = std::move(other.faces);
-      normals = std::move(other.normals);
-      texCoords = std::move(other.texCoords); 
-      mat = other.mat;
-
-      other.mat = nullptr;
-   }
-   return *this;
-}
 
 void ENG_API Eng::mesh::setMaterial(material *mat) { this->mat = mat; }
 Eng::material ENG_API *Eng::mesh::getMaterial() const { return mat; }
@@ -73,23 +47,25 @@ void ENG_API Eng::mesh::computeNormals()
 {
     normals.assign(vertices.size(), glm::vec3(0.0f));
 
-    for (size_t i = 0; i + 2 < faces.size(); i += 3)
-    {
-        unsigned int i0 = faces[i], i1 = faces[i + 1], i2 = faces[i + 2];
-        if (i0 >= vertices.size() || i1 >= vertices.size() || i2 >= vertices.size())
-            continue;
+    // Each vertex accumulates the normals of the faces that share it
+    for (size_t i = 0; i + 2 < faces.size(); i += 3) {
+        unsigned int i0 = faces[i], i1 = faces[i + 1], i2 = faces[i + 2]; 
 
-        // The cross product length is proportional to the face area: larger faces weigh more
-        glm::vec3 n = glm::cross(vertices[i1] - vertices[i0], vertices[i2] - vertices[i0]);
+        if (i0 >= vertices.size() || i1 >= vertices.size() || i2 >= vertices.size())
+            continue; 
+
+        glm::vec3 v1 = vertices[i1] - vertices[i0]; 
+        glm::vec3 v2 = vertices[i2] - vertices[i0]; 
+        glm::vec3 n = glm::normalize(glm::cross(v1, v2));
+
         normals[i0] += n;
-        normals[i1] += n;
-        normals[i2] += n;
+        normals[i1] += n; 
+        normals[i2] += n; 
     }
 
-    for (glm::vec3& n : normals)
-    {
+    for (glm::vec3& n : normals) {
         float len = glm::length(n);
-        n = (len > 0.0f) ? n / len : glm::vec3(0.0f, 1.0f, 0.0f);
+        n = (len > 0.0f) ? n / len : glm::vec3(0.0f, 1.0f, 0.0f); 
     }
 }
 
@@ -121,8 +97,9 @@ void ENG_API Eng::mesh::makeCube(float size)
       { 0,  0,  1 },{ 0,  0, -1 },{ 0,  1,  0 },
       { 0, -1,  0 },{ 1,  0,  0 },{ -1,  0,  0 }
    };
+   
    for (const glm::vec3& n : faceNormals)
-       normals.insert(normals.end(), 4, n);
+        normals.insert(normals.end(), 4, n);
 
    // Each face maps the whole texture
    texCoords = {
@@ -137,38 +114,43 @@ void ENG_API Eng::mesh::makeCube(float size)
 
 bool ENG_API Eng::mesh::render(const glm::mat4 &C, const glm::mat4 &M)
 {
-   glm::mat4 modelview = C * M;
-   glMatrixMode(GL_MODELVIEW);
-   glLoadMatrixf(glm::value_ptr(modelview));
+   
+    if (vertices.empty() || faces.empty())
+        return true;
 
-   if (mat)
-      mat->render();
+    glm::mat4 modelview = C * M;
+    glMatrixMode(GL_MODELVIEW);
+    glLoadMatrixf(glm::value_ptr(modelview));
 
-   if (vertices.empty())
-      makeCube(2.0f);
+    if (mat)
+        mat->render();
 
-   if (normals.size() != vertices.size())
-       computeNormals();
+    if (normals.size() != vertices.size())
+        computeNormals();
 
-   glEnableClientState(GL_VERTEX_ARRAY);
-   glVertexPointer(3, GL_FLOAT, 0, vertices.data());
+    bool hasUV = texCoords.size() == vertices.size(); 
 
-   glEnableClientState(GL_NORMAL_ARRAY);
-   glNormalPointer(GL_FLOAT, 0, normals.data());
+    glBegin(GL_TRIANGLES);
 
-   bool hasUV = texCoords.size() == vertices.size();
-   if (hasUV)
-   {
-       glEnableClientState(GL_TEXTURE_COORD_ARRAY);
-       glTexCoordPointer(2, GL_FLOAT, 0, texCoords.data());
-   }
+    for (size_t i = 0; i + 2 < faces.size(); i += 3) {
+        
+        // Skip the whole triangle if one of its indices is out of range
+        if (faces[i] >= vertices.size() || faces[i + 1] >= vertices.size() || faces[i + 2] >= vertices.size())
+            continue; 
 
-   glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(faces.size() - faces.size() % 3), GL_UNSIGNED_INT, faces.data());
+        for (size_t k = 0; k < 3; k++) {
+            unsigned int idx = faces[i + k]; 
 
-   if (hasUV)
-       glDisableClientState(GL_TEXTURE_COORD_ARRAY);
-   glDisableClientState(GL_NORMAL_ARRAY);
-   glDisableClientState(GL_VERTEX_ARRAY);
+            glNormal3fv(glm::value_ptr(normals[idx]));
+
+            if (hasUV)
+                glTexCoord2fv(glm::value_ptr(texCoords[idx]));
+
+            glVertex3fv(glm::value_ptr(vertices[idx]));
+        }
+    }
+
+    glEnd();
 
    return true;
 }

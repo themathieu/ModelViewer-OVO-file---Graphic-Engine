@@ -26,8 +26,8 @@ public:
    mesh(const mesh &) = delete;
    mesh &operator=(const mesh &) = delete;
 
-   mesh(mesh &&other) noexcept;
-   mesh &operator=(mesh &&other) noexcept;
+   mesh(mesh&&) = delete;
+   mesh& operator=(mesh&&) = delete;
 
    void setMaterial(material *mat);
    material *getMaterial() const;
@@ -37,14 +37,10 @@ public:
    const std::vector<glm::vec3> &getVertices() const;
    const std::vector<unsigned int> &getFaces() const;
 
-   /** Sets the per-vertex normals (one per vertex, same order as the vertices) */
-   void setNormals(const std::vector<glm::vec3>& normals); 
-
-   /** Sets the per-vertex texture coordinates (one per vertex, same order as the vertices) */
-   void setTexCoords(const std::vector<glm::vec2>& texCoords);
-
-   const std::vector<glm::vec3>& getNormals() const;
-   const std::vector<glm::vec2>& getTexCoords() const; 
+   void setNormals(const std::vector<glm::vec3> &normals);
+   void setTexCoords(const std::vector<glm::vec2> &texCoords);
+   const std::vector<glm::vec3> &getNormals() const;
+   const std::vector<glm::vec2> &getTexCoords() const; 
 
    /** Computes smooth per-vertex normals, used when the mesh provides none */
    void computeNormals();

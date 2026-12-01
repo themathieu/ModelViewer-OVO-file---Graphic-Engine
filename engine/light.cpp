@@ -64,6 +64,12 @@ void ENG_API Eng::light::setupLight(const glm::mat4 &parentMatrix)
    glLightfv(glLightId, GL_AMBIENT, glm::value_ptr(ambient));
    glLightfv(glLightId, GL_DIFFUSE, glm::value_ptr(diffuse));
    glLightfv(glLightId, GL_SPECULAR, glm::value_ptr(specular));
+
+   // restore the default cone and attenuation
+   glLightf(glLightId, GL_SPOT_CUTOFF, 180.0f);
+   glLightf(glLightId, GL_CONSTANT_ATTENUATION, 1.0f);
+   glLightf(glLightId, GL_LINEAR_ATTENUATION, 0.0f);
+   glLightf(glLightId, GL_QUADRATIC_ATTENUATION, 0.0f);
 }
 
 bool ENG_API Eng::light::render(const glm::mat4 &C, const glm::mat4 &M)

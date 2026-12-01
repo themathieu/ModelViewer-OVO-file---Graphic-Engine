@@ -25,8 +25,8 @@ public:
    node(const node &) = delete;
    node &operator=(const node &) = delete;
 
-   node(node &&other) noexcept;
-   node &operator=(node &&other) noexcept;
+   node(node&&) = delete;
+   node& operator=(node&&) = delete;
 
    const glm::mat4 &getMatrix() const;
    void setMatrix(const glm::mat4 &matrix);
@@ -34,7 +34,6 @@ public:
    glm::mat4 getFinalMatrix() const;
 
    node *getParent() const;
-   void setParent(node *parent);
    void addChild(node *child);
    bool removeChild(node *child);
    unsigned int getNumberOfChildren() const;
