@@ -11,19 +11,45 @@
    #define FREEGLUT_STATIC
 #endif
 #include <GL/freeglut.h>
+#include <FreeImage.h>
+#include <cstring>
 #include <iostream>
-#include <fstream>
-#include <vector>
 #include <source_location>
 
-ENG_API Eng::texture::texture() 
-   : texture("Unnamed_Texture")
-{}
+// Anisotropic filtering extension constants:
+#ifndef GL_TEXTURE_MAX_ANISOTROPY_EXT
+#define GL_TEXTURE_MAX_ANISOTROPY_EXT        0x84FE
+#endif
+#ifndef GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT
+#define GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT    0x84FF
+#endif
 
-ENG_API Eng::texture::texture(const std::string &name) 
-   : object(name), textureId{ 0 }, filename{ "" }
+namespace {
+
+   int maxAnisotropy = 0; // when is unsupported
+   bool anisotropyChecked = false;
+
+   void checkAnisotropy()
+   {
+      if (anisotropyChecked)
+         return;
+      anisotropyChecked = true;
+
+      const char *extensions = (const char *)glGetString(GL_EXTENSIONS);
+      if (extensions && strstr(extensions, "GL_EXT_texture_filter_anisotropic"))
+         glGetIntegerv(GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &maxAnisotropy);
+   }
+} // end of anonymous namespace
+
+ENG_API Eng::texture::texture()
+   : texture("Unnamed_Texture")
 {
-#ifdef _DEBUG   
+}
+
+ENG_API Eng::texture::texture(const std::string &name)
+   : object(name), textureId{ 0 }, filename{ "" }, filter{ Filter::TRILINEAR_MIPMAP }, anisotropic{ false }
+{
+#ifdef _DEBUG
    std::cout << "[+] " << std::source_location::current().function_name() << " (" << name << ") invoked" << std::endl;
 #endif
 }
@@ -41,7 +67,8 @@ ENG_API Eng::texture::~texture()
 }
 
 ENG_API Eng::texture::texture(texture &&other) noexcept
-   : object(std::move(other)), textureId{ other.textureId }, filename{ std::move(other.filename) }
+   : object(std::move(other)), textureId{ other.textureId }, filename{ std::move(other.filename) },
+   filter{ other.filter }, anisotropic{ other.anisotropic }
 {
    other.textureId = 0;
 }
@@ -57,6 +84,8 @@ Eng::texture ENG_API &Eng::texture::operator=(texture &&other) noexcept
 
       textureId = other.textureId;
       filename = std::move(other.filename);
+      filter = other.filter;
+      anisotropic = other.anisotropic;
 
       other.textureId = 0;
    }
@@ -73,87 +102,152 @@ const std::string ENG_API &Eng::texture::getFilename() const
    return filename;
 }
 
+/** Loads a 2D image from file and uploads it, with all its mipmap levels, as an OpenGL texture */
 bool ENG_API Eng::texture::loadFromFile(const std::string &path)
 {
-   std::ifstream file(path, std::ios::binary);
-   if (!file.is_open())
-      return false;
+   FREE_IMAGE_FORMAT format = FreeImage_GetFileType(path.c_str(), 0);
 
-   unsigned char fileHeader[14];
-   file.read(reinterpret_cast<char *>(fileHeader), 14);
-   if (!file || fileHeader[0] != 'B' || fileHeader[1] != 'M')
-      return false;
-
-   unsigned int dataOffset = *reinterpret_cast<unsigned int *>(&fileHeader[10]);
-
-   unsigned char infoHeader[40];
-   file.read(reinterpret_cast<char *>(infoHeader), 40);
-   if (!file)
-      return false;
-
-   int width = *reinterpret_cast<int *>(&infoHeader[4]);
-   int height = *reinterpret_cast<int *>(&infoHeader[8]);
-   unsigned short bpp = *reinterpret_cast<unsigned short *>(&infoHeader[14]);
-   unsigned int compression = *reinterpret_cast<unsigned int *>(&infoHeader[16]);
-
-   if (compression != 0 || (bpp != 24 && bpp != 32))
-      return false;
-
-   bool flipY = false;
-   if (height < 0)
+   if (format == FIF_UNKNOWN)
+      format = FreeImage_GetFIFFromFilename(path.c_str());
+   if (format == FIF_UNKNOWN || !FreeImage_FIFSupportsReading(format))
    {
-      height = -height;
-      flipY = true;
+      std::cout << "ERROR: unsupported image format '" << path << "'" << std::endl;
+      return false;
    }
 
-   int bytesPerPixel = bpp / 8;
-   int rowStride = ((width * bytesPerPixel + 3) / 4) * 4;
-
-   file.seekg(dataOffset, std::ios::beg);
-   std::vector<unsigned char> rawData(rowStride * height);
-   file.read(reinterpret_cast<char *>(rawData.data()), rawData.size());
-   if (!file)
-      return false;
-
-   std::vector<unsigned char> glPixels(width * height * bytesPerPixel);
-
-   for (int y = 0; y < height; ++y)
+   FIBITMAP *bitmap = FreeImage_Load(format, path.c_str());
+   if (bitmap == nullptr)
    {
-      int srcY = flipY ? (height - 1 - y) : y;
-      const unsigned char *srcRow = &rawData[srcY * rowStride];
-      unsigned char *dstRow = &glPixels[y * width * bytesPerPixel];
+      std::cout << "ERROR: unable to load image '" << path << "'" << std::endl;
+      return false;
+   }
 
-      for (int x = 0; x < width; ++x)
+   unsigned int bpp = FreeImage_GetBPP(bitmap);
+   if (bpp != 24 && bpp != 32)
+   {
+      FIBITMAP *converted = FreeImage_ConvertTo32Bits(bitmap);
+      FreeImage_Unload(bitmap);
+      if (converted == nullptr)
       {
-         dstRow[x * bytesPerPixel + 0] = srcRow[x * bytesPerPixel + 2]; // R
-         dstRow[x * bytesPerPixel + 1] = srcRow[x * bytesPerPixel + 1]; // G
-         dstRow[x * bytesPerPixel + 2] = srcRow[x * bytesPerPixel + 0]; // B
-         if (bytesPerPixel == 4)
-            dstRow[x * bytesPerPixel + 3] = srcRow[x * bytesPerPixel + 3]; // A
+         std::cout << "ERROR: unable to convert image '" << path << "'" << std::endl;
+         return false;
       }
+      bitmap = converted;
+      bpp = 32;
    }
+
+   // DDS images are stored upside down
+   if (format == FIF_DDS)
+      FreeImage_FlipVertical(bitmap);
+
+   checkAnisotropy();
 
    if (textureId != 0)
-   {
       glDeleteTextures(1, &textureId);
-      textureId = 0;
-   }
-
    glGenTextures(1, &textureId);
    glBindTexture(GL_TEXTURE_2D, textureId);
 
    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+   applyFiltering();
 
-   GLenum format = (bytesPerPixel == 4) ? GL_RGBA : GL_RGB;
-   glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, glPixels.data());
+   // mipmap build
+   unsigned int width = FreeImage_GetWidth(bitmap);
+   unsigned int height = FreeImage_GetHeight(bitmap);
+   int error = gluBuild2DMipmaps(GL_TEXTURE_2D, bpp == 32 ? GL_RGBA : GL_RGB, width, height,
+      bpp == 32 ? GL_BGRA_EXT : GL_BGR_EXT, GL_UNSIGNED_BYTE, (void *)FreeImage_GetBits(bitmap));
+
    glBindTexture(GL_TEXTURE_2D, 0);
+   FreeImage_Unload(bitmap);
 
-   filename = path;
+   if (error != 0)
+   {
+      std::cout << "ERROR: unable to build mipmaps for '" << path << "': " << gluErrorString(error) << std::endl;
+      glDeleteTextures(1, &textureId);
+      textureId = 0;
+      return false;
+   }
+
+
    std::cout << "[>] texture loaded: " << path << " (" << width << "x" << height << ", " << bpp << " bpp)" << std::endl;
+   filename = path;
    return true;
+}
+
+/** Sets the minification/magnification filter */
+void ENG_API Eng::texture::setFiltering(Filter filter)
+{
+   this->filter = filter;
+   if (textureId == 0)
+      return;
+
+   glBindTexture(GL_TEXTURE_2D, textureId);
+   applyFiltering();
+   glBindTexture(GL_TEXTURE_2D, 0);
+}
+
+Eng::texture::Filter ENG_API Eng::texture::getFiltering() const
+{
+   return filter;
+}
+
+/** Enables or disables anisotropic filtering */
+void ENG_API Eng::texture::setAnisotropic(bool enabled)
+{
+   anisotropic = enabled;
+   if (textureId == 0)
+      return;
+
+   glBindTexture(GL_TEXTURE_2D, textureId);
+   applyFiltering();
+   glBindTexture(GL_TEXTURE_2D, 0);
+}
+
+bool ENG_API Eng::texture::isAnisotropic() const
+{
+   return anisotropic;
+}
+
+/** Tells whether the GPU supports aniosotropic filtering */
+bool ENG_API Eng::texture::isAnisotropicSupported()
+{
+   checkAnisotropy();
+   return maxAnisotropy > 0;
+}
+
+/** Applies the current filter settings to the texture bound to GL_TEXTURE_2D */
+void Eng::texture::applyFiltering()
+{
+   switch (filter)
+   {
+   case Filter::NEAREST:
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+      break;
+
+   case Filter::NEAREST_MIPMAP:
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST);
+      break;
+
+   case Filter::LINEAR:
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+      break;
+
+   case Filter::BILINEAR_MIPMAP:
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
+      break;
+
+   case Filter::TRILINEAR_MIPMAP:
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+      break;
+   }
+
+   if (maxAnisotropy > 0)
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, anisotropic ? maxAnisotropy : 1);
 }
 
 bool ENG_API Eng::texture::render()

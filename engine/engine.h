@@ -37,42 +37,45 @@
 
 namespace Eng {
 
-    class camera;
-    class list;
+   class camera;
+   class list;
 
-    class ENG_API Base final
-    {
-    public:
-        using KeyboardCallback = void (*)(unsigned char key, int mouseX, int mouseY);
+   class ENG_API Base final
+   {
+   public:
+      using KeyboardCallback = void (*)(unsigned char key, int mouseX, int mouseY);
 
-        Base(Base const&) = delete;
-        ~Base();
+      Base(Base const &) = delete;
+      ~Base();
 
-        void operator=(Base const&) = delete;
+      void operator=(Base const &) = delete;
 
-        static Base& getInstance();
+      static Base &getInstance();
 
-        bool init(const char* title, int width, int height);
-        bool free();
+      bool init(const char *title, int width, int height);
+      bool free();
 
-        bool isRunning();
-        void clearWindow();
-        void swapBuffers();
+      bool isRunning();
+      void clearWindow();
+      void swapBuffers();
 
-        void setKeyboardCallback(KeyboardCallback callback);
-        void setBackgroundColor(const glm::vec3& color);
+      void setKeyboardCallback(KeyboardCallback callback);
+      void setBackgroundColor(const glm::vec3 &color);
 
-        bool render(camera& cam, list& lst);
-        bool render(camera* cam, list* lst);
+      void setTextureFiltering(texture::Filter filter);
+      void setAnisotropicFiltering(bool enabled);
 
-        /** Loads a whole scene from an OVO file */
-        node* load(const std::string& filename);
+      bool render(camera &cam, list &lst);
+      bool render(camera *cam, list *lst);
 
-    private:
-        struct Reserved;
-        std::unique_ptr<Reserved> reserved;
+      /** Loads a whole scene from an OVO file */
+      node *load(const std::string &filename);
 
-        Base();
-    };
+   private:
+      struct Reserved;
+      std::unique_ptr<Reserved> reserved;
+
+      Base();
+   };
 
 };

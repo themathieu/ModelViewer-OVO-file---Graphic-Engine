@@ -13,7 +13,23 @@
 
 void keyboardCallback(unsigned char key, int mouseX, int mouseY)
 {
-	std::cout << "[key: " << key << "]" << std::endl;
+	static int filtering = (int)Eng::texture::Filter::TRILINEAR_MIPMAP;
+	static bool anisotropic = false; 
+	Eng::Base &eng = Eng::Base::getInstance();
+
+	switch (key)
+	{
+	case 'f': 
+		filtering = (filtering + 1) % 5; 
+		eng.setTextureFiltering((Eng::texture::Filter)filtering);
+		std::cout << "[filtering: " << filtering << "]" << std::endl;
+		break;
+	case 'a': 
+		anisotropic = !anisotropic; 
+		eng.setAnisotropicFiltering(anisotropic); 
+		std::cout << "[anisotropic: " << (anisotropic ? "on" : "off") << "]" << std::endl;
+		break;
+	}
 }
 
 int main(int argc, char *argv[])

@@ -17,6 +17,8 @@
 #define FREEGLUT_STATIC
 #endif
 #include <GL/freeglut.h>
+#include <FreeImage.h>
+#include <filesystem>
 #include <cstdio>
 #include <cstring>
 #include <iostream>
@@ -129,6 +131,10 @@ struct Eng::Base::Reserved
    std::vector<std::unique_ptr<Eng::material>> loadedMaterials;
    std::map<std::string, Eng::material *> materialsByName;
 
+   std::vector<std::unique_ptr<Eng::texture>> loadedTextures;
+   std::map<std::string, Eng::texture *> texturesByName;
+   std::string scenePath; // folder of OVO file, with textures
+
    Reserved()
       : initFlag{ false }, running{ false }, windowId{ 0 }, width{ 1 }, height{ 1 },
       backgroundColor{ 0.0f, 0.0f, 0.0f }, keyboardFunc{ nullptr }
@@ -160,6 +166,10 @@ struct Eng::Base::Reserved
    static void closeCallback()
    {
       Eng::Base &eng = Eng::Base::getInstance();
+
+      // release OpenGL resources
+      eng.reserved->releaseTextures();
+
       eng.reserved->running = false;
       eng.reserved->windowId = 0;
    }
@@ -167,6 +177,8 @@ struct Eng::Base::Reserved
    Eng::node *recursiveLoad(const char *buffer, unsigned int size, unsigned int &position);
    void loadMaterial(const char *data);
    Eng::node *loadNode(unsigned int chenkId, const char *data, unsigned int &children);
+   Eng::texture *loadTexture(const std::string &textureName);
+   void releaseTextures();
 };
 
 /** Parses the chunk at the current position and, if it is a node, recursively loads its children */
@@ -243,7 +255,10 @@ void Eng::Base::Reserved::loadMaterial(const char *data)
    memcpy(&alpha, data + position, sizeof(float));
    position += sizeof(float);
 
-   // Texture file names
+   // Texture file name
+   char textureName[FILENAME_MAX];
+   strcpy(textureName, data + position);
+   position += (unsigned int)strlen(textureName) + 1;
 
    // PBR properties approximation using Blinn-Phong model
    auto mat = std::make_unique<Eng::material>(materialName);
@@ -253,8 +268,43 @@ void Eng::Base::Reserved::loadMaterial(const char *data)
    mat->setSpecular(glm::vec4(albedo * 0.4f, 1.0f));
    mat->setShininess((1.0f - glm::sqrt(roughness)) * 128.0f);
 
+   if (strcmp(textureName, "[none]") != 0)
+      mat->setTexture(loadTexture(textureName));
+
    materialsByName[materialName] = mat.get();
    loadedMaterials.push_back(std::move(mat));
+}
+
+/** Loads a texture from the scene folder */
+Eng::texture *Eng::Base::Reserved::loadTexture(const std::string &textureName)
+{
+   auto it = texturesByName.find(textureName);
+   if (it != texturesByName.end())
+      return it->second;
+
+   std::string fullPath = (std::filesystem::path(scenePath) / textureName).string();
+   auto tex = std::make_unique<Eng::texture>(textureName);
+
+   if (!tex->loadFromFile(fullPath))
+   {
+      std::cout << "WARNING: texture '" << fullPath << "' not loaded" << std::endl;
+      return nullptr;
+   }
+
+   Eng::texture *result = tex.get();
+   texturesByName[textureName] = result;
+   loadedTextures.push_back(std::move(tex));
+   return result;
+}
+
+/** Detaches the textures from the materials and deletes them */
+void Eng::Base::Reserved::releaseTextures()
+{
+   for (auto &mat : loadedMaterials)
+      mat->setTexture(nullptr);
+
+   texturesByName.clear();
+   loadedTextures.clear();
 }
 
 /** Created an engine node from a chunk of the scene graph */
@@ -580,6 +630,8 @@ bool ENG_API Eng::Base::init(const char *title, int width, int height)
    std::cout << "   renderer . . : " << glGetString(GL_RENDERER) << std::endl;
    std::cout << "[>] " << LIB_NAME << " initialized" << std::endl;
 
+   FreeImage_Initialise();
+
    reserved->initFlag = true;
    reserved->running = true;
    return true;
@@ -594,6 +646,7 @@ bool ENG_API Eng::Base::free()
    }
 
    // Release the loaded scene
+   reserved->releaseTextures();
    reserved->loadedNodes.clear();
    reserved->loadedMaterials.clear();
    reserved->materialsByName.clear();
@@ -601,6 +654,8 @@ bool ENG_API Eng::Base::free()
    if (reserved->windowId != 0)
       glutDestroyWindow(reserved->windowId);
    reserved->windowId = 0;
+
+   FreeImage_DeInitialise();;
 
    std::cout << "[<] " << LIB_NAME << " deinitialized" << std::endl;
    reserved->initFlag = false;
@@ -633,6 +688,18 @@ void ENG_API Eng::Base::setKeyboardCallback(KeyboardCallback callback)
 void ENG_API Eng::Base::setBackgroundColor(const glm::vec3 &color)
 {
    reserved->backgroundColor = color;
+}
+
+void ENG_API Eng::Base::setTextureFiltering(texture::Filter filter)
+{
+   for (auto &tex : reserved->loadedTextures)
+      tex->setFiltering(filter);
+}
+
+void ENG_API Eng::Base::setAnisotropicFiltering(bool enabled)
+{
+   for (auto &tex : reserved->loadedTextures)
+      tex->setAnisotropic(enabled);
 }
 
 bool ENG_API Eng::Base::render(camera &cam, list &lst)
@@ -682,6 +749,8 @@ Eng::node ENG_API *Eng::Base::load(const std::string &filename)
 
    // Parse chunks and build the scene graph
    reserved->materialsByName.clear(); // to prevent multiple filenames in the map
+   reserved->texturesByName.clear();
+   reserved->scenePath = std::filesystem::path(filename).parent_path().string();
    Eng::node *root = nullptr;
    unsigned int position = 0;
 

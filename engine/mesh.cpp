@@ -124,6 +124,11 @@ bool ENG_API Eng::mesh::render(const glm::mat4 &C, const glm::mat4 &M)
 
     if (mat)
         mat->render();
+    else
+    {
+        static material defaultMaterial("Default_Material");
+        defaultMaterial.render(); 
+    }
 
     if (normals.size() != vertices.size())
         computeNormals();

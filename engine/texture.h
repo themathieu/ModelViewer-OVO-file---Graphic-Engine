@@ -14,9 +14,20 @@
 
 namespace Eng {
 
+/** 2D texture loaded from an image file through FreeImage */
 class ENG_API texture : public object
 {
 public:
+   /** Minification/magnification filters available for a texture */
+   enum class Filter : int
+   {
+      NEAREST = 0,
+      NEAREST_MIPMAP,
+      LINEAR,
+      BILINEAR_MIPMAP,
+      TRILINEAR_MIPMAP,
+   };
+
    texture();
    texture(const std::string &name);
    virtual ~texture();
@@ -32,6 +43,13 @@ public:
 
    bool loadFromFile(const std::string &path);
 
+   void setFiltering(Filter filter);
+   Filter getFiltering() const;
+   void setAnisotropic(bool enabled);
+   bool isAnisotropic() const;
+
+   static bool isAnisotropicSupported();
+
    using object::render;
    bool render();
    bool render(const glm::mat4 &C, const glm::mat4 &M) override;
@@ -41,6 +59,10 @@ public:
 private:
    unsigned int textureId;
    std::string filename;
+   Filter filter;
+   bool anisotropic;
+
+   void applyFiltering();
 };
 
 using Texture = texture;
