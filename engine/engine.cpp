@@ -26,6 +26,12 @@
 #include <source_location>
 #include <vector>
 
+// key and mouse codes control
+static_assert(Eng::KEY_F1 == GLUT_KEY_F1 && Eng::KEY_F12 == GLUT_KEY_F12, "function key codes differ from FreeGLUT");
+static_assert(Eng::KEY_LEFT == GLUT_KEY_LEFT && Eng::KEY_INSERT == GLUT_KEY_INSERT, "special key codes differ from FreeGLUT");
+static_assert(Eng::MOUSE_LEFT_BUTTON == GLUT_LEFT_BUTTON && Eng::MOUSE_RIGHT_BUTTON == GLUT_RIGHT_BUTTON, "mouse button codes differ from FreeGLUT");
+static_assert(Eng::MOUSE_DOWN == GLUT_DOWN && Eng::MOUSE_UP == GLUT_UP, "mouse state codes differ from FreeGLUT");
+
  // OVO
 namespace {
 
@@ -125,6 +131,9 @@ struct Eng::Base::Reserved
    int height;
    glm::vec3 backgroundColor;
    Eng::Base::KeyboardCallback keyboardFunc;
+   Eng::Base::SpecialCallback specialFunc;
+   Eng::Base::MouseCallback mouseFunc;
+   Eng::Base::MotionCallback motionFunc;
 
    // Created by load(), released by free()
    std::vector<std::unique_ptr<Eng::node>> loadedNodes;
@@ -137,7 +146,8 @@ struct Eng::Base::Reserved
 
    Reserved()
       : initFlag{ false }, running{ false }, windowId{ 0 }, width{ 1 }, height{ 1 },
-      backgroundColor{ 0.0f, 0.0f, 0.0f }, keyboardFunc{ nullptr }
+      backgroundColor{ 0.0f, 0.0f, 0.0f }, keyboardFunc{ nullptr },
+      specialFunc{ nullptr }, mouseFunc{ nullptr }, motionFunc{ nullptr }
    {
    }
 
@@ -161,6 +171,27 @@ struct Eng::Base::Reserved
       Eng::Base &eng = Eng::Base::getInstance();
       if (eng.reserved->keyboardFunc)
          eng.reserved->keyboardFunc(key, mouseX, mouseY);
+   }
+
+   static void specialCallback(int key, int mouseX, int mouseY)
+   {
+      Eng::Base &eng = Eng::Base::getInstance();
+      if (eng.reserved->specialFunc)
+         eng.reserved->specialFunc(key, mouseX, mouseY);
+   }
+
+   static void mouseCallback(int button, int state, int mouseX, int mouseY)
+   {
+      Eng::Base &eng = Eng::Base::getInstance();
+      if (eng.reserved->mouseFunc)
+         eng.reserved->mouseFunc(button, state, mouseX, mouseY);
+   }
+
+   static void motionCallback(int mouseX, int mouseY)
+   {
+      Eng::Base &eng = Eng::Base::getInstance();
+      if (eng.reserved->motionFunc)
+         eng.reserved->motionFunc(mouseX, mouseY);
    }
 
    static void closeCallback()
@@ -609,6 +640,9 @@ bool ENG_API Eng::Base::init(const char *title, int width, int height)
    glutDisplayFunc(Reserved::displayCallback);
    glutReshapeFunc(Reserved::reshapeCallback);
    glutKeyboardFunc(Reserved::keyboardCallback);
+   glutSpecialFunc(Reserved::specialCallback);
+   glutMouseFunc(Reserved::mouseCallback);
+   glutMotionFunc(Reserved::motionCallback);
    glutCloseFunc(Reserved::closeCallback);
 
    glEnable(GL_DEPTH_TEST);
@@ -683,6 +717,21 @@ void ENG_API Eng::Base::swapBuffers()
 void ENG_API Eng::Base::setKeyboardCallback(KeyboardCallback callback)
 {
    reserved->keyboardFunc = callback;
+}
+
+void ENG_API Eng::Base::setSpecialCallback(SpecialCallback callback)
+{
+   reserved->specialFunc = callback;
+}
+
+void ENG_API Eng::Base::setMouseCallback(MouseCallback callback)
+{
+   reserved->mouseFunc = callback;
+}
+
+void ENG_API Eng::Base::setMotionCallback(MotionCallback callback)
+{
+   reserved->motionFunc = callback;
 }
 
 void ENG_API Eng::Base::setBackgroundColor(const glm::vec3 &color)

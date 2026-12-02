@@ -11,72 +11,306 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <iostream>
 
+namespace {
+   /** Camera modes the user can cycle trough */
+   enum CameraMode : int
+   {
+      FREE = 0,
+      ORBIT,
+      TOP,
+      FRONT,
+      LEFT,
+      NR_OF_MODES,
+   };
+
+   const char *modeNames[NR_OF_MODES] = { "free", "orbit", "top", "front", "left" };
+
+   // Settings
+   const float moveSpeed = 5.0f; // step for free camera
+   const float rotationSpeed = 1.0f; // for arrow press
+   const float mouseSensitivity = 0.2f; // degrees per pixel mouse
+   const float zoomStep = 10.0f; // zoom step key press
+   const float fixedDistance = 1000.0f; // distance cameras from the origin
+
+   // Cameras
+   Eng::camera *cameras[NR_OF_MODES] = {};
+   Eng::orthographic_camera *fixedCameras[3] = {};
+   int currentMode = FREE;
+
+   // Free camera
+   glm::vec3 freePosition;
+   float freeYaw, freePitch;
+
+   // Orbit camera
+   float angleX, angleY, distance;
+
+   // Fixed cameras state
+   float fixedHalfSize;
+
+   // Mouse dragging
+   bool dragging = false;
+   int lastMouseX = 0, lastMouseY = 0;
+
+   /** Rebuilds cameras from position and orientation */
+   void updateFreeCamera()
+   {
+      glm::mat4 translation = glm::translate(glm::mat4(1.0f), freePosition);
+      glm::mat4 rotation = glm::rotate(glm::mat4(1.0f), glm::radians(freeYaw), glm::vec3(0.0f, 1.0f, 0.0f));
+      rotation = glm::rotate(rotation, glm::radians(freePitch), glm::vec3(1.0f, 0.0f, 0.0f));
+      cameras[FREE]->setMatrix(translation * rotation);
+   }
+
+   void updateOrbitCamera()
+   {
+      glm::mat4 translation = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -distance));
+      glm::mat4 rotation = glm::rotate(glm::mat4(1.0f), glm::radians(angleX), glm::vec3(1.0f, 0.0f, 0.0f));
+      rotation = glm::rotate(rotation, glm::radians(angleY), glm::vec3(0.0f, 1.0f, 0.0f));
+      cameras[ORBIT]->setMatrix(glm::inverse(translation * rotation));
+   }
+
+   void updateFixedCameras()
+   {
+      const glm::vec3 origin(0.0f);
+
+      cameras[TOP]->setMatrix(glm::inverse(glm::lookAt(glm::vec3(0.0f, fixedDistance, 0.0f), origin, glm::vec3(0.0f, 0.0f, -1.0f))));
+      cameras[FRONT]->setMatrix(glm::inverse(glm::lookAt(glm::vec3(0.0f, 0.0f, fixedDistance), origin, glm::vec3(0.0f, 1.0f, 0.0f))));
+      cameras[LEFT]->setMatrix(glm::inverse(glm::lookAt(glm::vec3(-fixedDistance, 0.0f, 0.0f), origin, glm::vec3(0.0f, 1.0f, 0.0f))));
+
+      // adapted width for the window aspect ratio
+      for (auto *cam : fixedCameras)
+         cam->setOrtho(-fixedHalfSize, fixedHalfSize, -fixedHalfSize, fixedHalfSize, 1.0f, fixedDistance * 2.0f);
+   }
+
+   /** Bring all cameras to their initial viewport */
+   void resetCameras()
+   {
+      freePosition = glm::vec3(0.0f, 150.0f, 400.0f);
+      freeYaw = 0.0f;
+      freePitch = -20.0f;
+      updateFreeCamera();
+
+      angleX = 20.0f;
+      angleY = 0.0f;
+      distance = 450.0f;
+      updateOrbitCamera();
+
+      fixedHalfSize = 250.0f;
+      updateFixedCameras();
+   }
+
+   /** Moves the free camera to the current orientatin */
+   void moveFreeCamera(float forward, float right, float up)
+   {
+      const glm::mat4 &m = cameras[FREE]->getMatrix();
+      glm::vec3 forwardAxis = glm::vec3(m * glm::vec4(0.0f, 0.0f, -1.0f, 0.0f));
+      glm::vec3 rightAxis = glm::vec3(m * glm::vec4(1.0f, 0.0f, 0.0f, 0.0f));
+
+      freePosition += forwardAxis * forward + rightAxis * right + glm::vec3(0.0f, up, 0.0f);
+      updateFreeCamera();
+   }
+
+   /** Rotate the current camera */
+   void rotateCamera(float yaw, float pitch)
+   {
+      if (currentMode == FREE)
+      {
+         freeYaw += yaw;
+         freePitch = glm::clamp(freePitch + pitch, -89.0f, 89.0f);
+         updateFreeCamera();
+      }
+      else if (currentMode == ORBIT)
+      {
+         angleX -= yaw;
+         angleX = glm::clamp(angleX - pitch, -89.0f, 89.0f);
+         updateOrbitCamera();
+      }
+   }
+
+   /** Zooms the current camera in or out */
+   void zoomCamera(float amount)
+   {
+      switch (currentMode)
+      {
+      case FREE:
+         moveFreeCamera(amount, 0.0f, 0.0f);
+         break;
+
+      case ORBIT:
+         distance = glm::max(distance - amount, 10.0f);
+         updateOrbitCamera();
+         break;
+
+      default:
+         fixedHalfSize = glm::max(fixedHalfSize - amount, 10.0f);
+         updateFixedCameras();
+         break;
+      }
+   }
+
+   void printHelp()
+   {
+      std::cout << "Key bindings:" << std::endl;
+      std::cout << "   [c]           next camera (free, orbit, top, front, left)" << std::endl;
+      std::cout << "   [r]           reset viewpoint" << std::endl;
+      std::cout << "   [w/a/s/d]     move the free camera, [q/e] down/up" << std::endl;
+      std::cout << "   [mouse drag]  look around (free) / rotate (orbit)" << std::endl;
+      std::cout << "   [arrows]      rotate (free, orbit)" << std::endl;
+      std::cout << "   [pg up/down], [+/-], [wheel]  zoom" << std::endl;
+      std::cout << "   [f]           texture filtering, [i] anisotropic filtering" << std::endl;
+   }
+} // end of anonymous namespace
+
 void keyboardCallback(unsigned char key, int mouseX, int mouseY)
 {
-	static int filtering = (int)Eng::texture::Filter::TRILINEAR_MIPMAP;
-	static bool anisotropic = false; 
-	Eng::Base &eng = Eng::Base::getInstance();
+   static int filtering = (int)Eng::texture::Filter::TRILINEAR_MIPMAP;
+   static bool anisotropic = false;
+   Eng::Base &eng = Eng::Base::getInstance();
 
-	switch (key)
-	{
-	case 'f': 
-		filtering = (filtering + 1) % 5; 
-		eng.setTextureFiltering((Eng::texture::Filter)filtering);
-		std::cout << "[filtering: " << filtering << "]" << std::endl;
-		break;
-	case 'a': 
-		anisotropic = !anisotropic; 
-		eng.setAnisotropicFiltering(anisotropic); 
-		std::cout << "[anisotropic: " << (anisotropic ? "on" : "off") << "]" << std::endl;
-		break;
-	}
+   switch (key)
+   {
+   case 'c':
+      currentMode = (currentMode + 1) % NR_OF_MODES;
+      std::cout << "[camera: " << modeNames[currentMode] << "]" << std::endl;
+      break;
+
+   case 'r':
+      resetCameras();
+      break;
+
+   case 'w': if (currentMode == FREE) moveFreeCamera(moveSpeed, 0.0f, 0.0f); break;
+   case 's': if (currentMode == FREE) moveFreeCamera(-moveSpeed, 0.0f, 0.0f); break;
+   case 'a': if (currentMode == FREE) moveFreeCamera(0.0f, -moveSpeed, 0.0f); break;
+   case 'd': if (currentMode == FREE) moveFreeCamera(0.0f, moveSpeed, 0.0f); break;
+   case 'q': if (currentMode == FREE) moveFreeCamera(0.0f, 0.0f, -moveSpeed); break;
+   case 'e': if (currentMode == FREE) moveFreeCamera(0.0f, 0.0f, moveSpeed); break;
+
+   case '+':
+      zoomCamera(zoomStep);
+      break;
+
+   case '-':
+      zoomCamera(-zoomStep);
+      break;
+
+   case 'f':
+      filtering = (filtering + 1) % 5;
+      eng.setTextureFiltering((Eng::texture::Filter)filtering);
+      std::cout << "[filtering: " << filtering << "]" << std::endl;
+      break;
+
+   case 'i':
+      anisotropic = !anisotropic;
+      eng.setAnisotropicFiltering(anisotropic);
+      std::cout << "[anisotropic: " << (anisotropic ? "on" : "off") << "]" << std::endl;
+      break;
+   }
+}
+
+/** Special keys callback: arrows rotate camera, up/down zoom */
+void specialCallback(int key, int mouseX, int mouseY)
+{
+   switch (key)
+   {
+   case Eng::KEY_UP:        rotateCamera(0.0f, rotationSpeed); break;
+   case Eng::KEY_DOWN:      rotateCamera(0.0f, -rotationSpeed); break;
+   case Eng::KEY_LEFT:      rotateCamera(rotationSpeed, 0.0f); break;
+   case Eng::KEY_RIGHT:     rotateCamera(-rotationSpeed, 0.0f); break;
+   case Eng::KEY_PAGE_UP:   zoomCamera(zoomStep); break;
+   case Eng::KEY_PAGE_DOWN: zoomCamera(-zoomStep); break;
+   }
+}
+
+/** Mouse callback: left botton on/off dragging, wheel zooms */
+void mouseCallback(int button, int state, int mouseX, int mouseY)
+{
+   switch (button)
+   {
+   case Eng::MOUSE_LEFT_BUTTON:
+      dragging = (state == Eng::MOUSE_DOWN);
+      lastMouseX = mouseX;
+      lastMouseY = mouseY;
+      break;
+
+   case Eng::MOUSE_WHEEL_UP:
+      if (state == Eng::MOUSE_DOWN)
+         zoomCamera(zoomStep);
+      break;
+
+   case Eng::MOUSE_WHEEL_DOWN:
+      if (state == Eng::MOUSE_DOWN)
+         zoomCamera(-zoomStep);
+      break;
+   }
+}
+
+/** Motion callback -> while dragging mouse rotates the camera */
+void motionCallback(int mouseX, int mouseY)
+{
+   if (!dragging)
+      return;
+
+   rotateCamera(-(mouseX - lastMouseX) * mouseSensitivity, -(mouseY - lastMouseY) * mouseSensitivity);
+   lastMouseX = mouseX;
+   lastMouseY = mouseY;
 }
 
 int main(int argc, char *argv[])
 {
-	if (argc < 2)
-	{
-		std::cout << "Usage: client <scene.ovo>" << std::endl;
-		return 1;
-	}
+   if (argc < 2)
+   {
+      std::cout << "Usage: client <scene.ovo>" << std::endl;
+      return 1;
+   }
 
-	Eng::Base &eng = Eng::Base::getInstance();
-	eng.init("OpenGL Scenegraph Engine - Group 3", 800, 600); 
-	eng.setKeyboardCallback(keyboardCallback);
-	eng.setBackgroundColor(glm::vec3(0.1f, 0.1f, 0.15f));
+   Eng::Base &eng = Eng::Base::getInstance();
+   eng.init("OpenGL Scenegraph Engine - Group 3", 800, 600);
+   eng.setKeyboardCallback(keyboardCallback);
+   eng.setSpecialCallback(specialCallback);
+   eng.setMouseCallback(mouseCallback);
+   eng.setMotionCallback(motionCallback);
+   eng.setBackgroundColor(glm::vec3(0.1f, 0.1f, 0.15f));
 
-	// Load the scene passed on the command line
-	Eng::node *root = eng.load(argv[1]); 
+   // Load the scene passed on the command line
+   Eng::node *root = eng.load(argv[1]);
 
-	if (root == nullptr)
-	{
-		eng.free(); 
-		return 1; 
-	}
+   if (root == nullptr)
+   {
+      eng.free();
+      return 1;
+   }
 
-	// Camera placed above and in front of the scene
-	Eng::perspective_camera cam(45.0f, 800.f / 600.f, 1.0f, 2000.0f, "MainCamera");
-	glm::mat4 translation = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 150.0f, 400.0f));
-	glm::mat4 rotation = glm::rotate(glm::mat4(1.0f), glm::radians(-20.0f), glm::vec3(1.0f, 0.0f, 0.0f));
-	cam.setMatrix(translation * rotation);
+   // Cameras
+   Eng::perspective_camera freeCamera(45.0f, 800.0f / 600.0f, 1.0f, 3000.0f, "FreeCamera");
+   Eng::perspective_camera orbitCamera(45.0f, 800.0f / 600.0f, 1.0f, 3000.0f, "OrbitCamera");
+   Eng::orthographic_camera topCamera("TopCamera");
+   Eng::orthographic_camera frontCamera("FrontCamera");
+   Eng::orthographic_camera leftCamera("LeftCamera");
 
-	Eng::list renderList("FrameList"); 
-	float rotationAngle = 0.0f;
+   cameras[FREE] = &freeCamera;
+   cameras[ORBIT] = &orbitCamera;
+   cameras[TOP] = &topCamera;
+   cameras[FRONT] = &frontCamera;
+   cameras[LEFT] = &leftCamera;
+   fixedCameras[0] = &topCamera;
+   fixedCameras[1] = &frontCamera;
+   fixedCameras[2] = &leftCamera;
+   resetCameras();
+   printHelp();
 
-	while (eng.isRunning())
-	{
-		eng.clearWindow();
+   Eng::list renderList("FrameList");
 
-		rotationAngle += 0.2f;
-		root->setMatrix(glm::rotate(glm::mat4(1.0), glm::radians(rotationAngle), glm::vec3(0.0f, 1.0f, 0.0f))); 
 
-		renderList.clear();
-		renderList.pass(root);
-		eng.render(cam, renderList); 
+   while (eng.isRunning())
+   {
+      eng.clearWindow();
 
-		eng.swapBuffers();
-	}
+      renderList.clear();
+      renderList.pass(root);
+      eng.render(*cameras[currentMode], renderList);
 
-	eng.free();
-	return 0; 
+      eng.swapBuffers();
+   }
+
+   eng.free();
+   return 0;
 }

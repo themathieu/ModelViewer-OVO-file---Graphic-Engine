@@ -37,6 +37,31 @@
 
 namespace Eng {
 
+   /** Speicla key codes passed to the special callback */
+   enum Key : int
+   {
+      KEY_F1 = 1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6,
+      KEY_F7, KEY_F8, KEY_F9, KEY_F10, KEY_F11, KEY_F12,
+      KEY_LEFT = 100, KEY_UP, KEY_RIGHT, KEY_DOWN, KEY_PAGE_UP, KEY_PAGE_DOWN, KEY_HOME, KEY_END, KEY_INSERT,
+   };
+
+   /** Mouse buttons passed to the mouse callback */
+   enum MouseButton : int
+   {
+      MOUSE_LEFT_BUTTON = 0,
+      MOUSE_MIDDLE_BUTTON,
+      MOUSE_RIGHT_BUTTON,
+      MOUSE_WHEEL_UP,
+      MOUSE_WHEEL_DOWN
+   };
+
+   /** Mouse button states passed to the mouse callback */
+   enum MouseState : int
+   {
+      MOUSE_DOWN = 0,
+      MOUSE_UP,
+   };
+
    class camera;
    class list;
 
@@ -44,6 +69,9 @@ namespace Eng {
    {
    public:
       using KeyboardCallback = void (*)(unsigned char key, int mouseX, int mouseY);
+      using SpecialCallback = void (*)(int key, int mouseX, int mouseY);
+      using MouseCallback = void (*)(int button, int state, int mouseX, int mouseY);
+      using MotionCallback = void (*)(int mouseX, int mouseY);
 
       Base(Base const &) = delete;
       ~Base();
@@ -60,6 +88,9 @@ namespace Eng {
       void swapBuffers();
 
       void setKeyboardCallback(KeyboardCallback callback);
+      void setSpecialCallback(SpecialCallback callback);
+      void setMouseCallback(MouseCallback callback);
+      void setMotionCallback(MotionCallback callback);
       void setBackgroundColor(const glm::vec3 &color);
 
       void setTextureFiltering(texture::Filter filter);
