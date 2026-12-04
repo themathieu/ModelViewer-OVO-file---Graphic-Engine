@@ -130,6 +130,9 @@ struct Eng::Base::Reserved
    int width;
    int height;
    glm::vec3 backgroundColor;
+   glm::mat4 ortho; // used for text
+   int fps;
+   int frames;
    Eng::Base::KeyboardCallback keyboardFunc;
    Eng::Base::SpecialCallback specialFunc;
    Eng::Base::MouseCallback mouseFunc;
@@ -146,8 +149,8 @@ struct Eng::Base::Reserved
 
    Reserved()
       : initFlag{ false }, running{ false }, windowId{ 0 }, width{ 1 }, height{ 1 },
-      backgroundColor{ 0.0f, 0.0f, 0.0f }, keyboardFunc{ nullptr },
-      specialFunc{ nullptr }, mouseFunc{ nullptr }, motionFunc{ nullptr }
+      backgroundColor{ 0.0f, 0.0f, 0.0f }, ortho{ 1.0f }, fps{ 0 }, frames{ 0 },
+      keyboardFunc{ nullptr }, specialFunc{ nullptr }, mouseFunc{ nullptr }, motionFunc{ nullptr }
    {
    }
 
@@ -164,6 +167,8 @@ struct Eng::Base::Reserved
       eng.reserved->height = height;
 
       glViewport(0, 0, width, height);
+
+      eng.reserved->ortho = glm::ortho(0.0f, (float)width, 0.0f, (float)height, -1.0f, 1.0f); // origin in the bottom-left corner
    }
 
    static void keyboardCallback(unsigned char key, int mouseX, int mouseY)
@@ -192,6 +197,15 @@ struct Eng::Base::Reserved
       Eng::Base &eng = Eng::Base::getInstance();
       if (eng.reserved->motionFunc)
          eng.reserved->motionFunc(mouseX, mouseY);
+   }
+
+   static void timerCallback(int value)
+   {
+      Eng::Base &eng = Eng::Base::getInstance();
+      eng.reserved->fps = eng.reserved->frames;
+      eng.reserved->frames = 0;
+
+      glutTimerFunc(1000, timerCallback, 0);
    }
 
    static void closeCallback()
@@ -644,6 +658,7 @@ bool ENG_API Eng::Base::init(const char *title, int width, int height)
    glutMouseFunc(Reserved::mouseCallback);
    glutMotionFunc(Reserved::motionCallback);
    glutCloseFunc(Reserved::closeCallback);
+   glutTimerFunc(1000, Reserved::timerCallback, 0);
 
    glEnable(GL_DEPTH_TEST);
    glEnable(GL_LIGHTING);
@@ -710,6 +725,7 @@ void ENG_API Eng::Base::clearWindow()
 
 void ENG_API Eng::Base::swapBuffers()
 {
+   reserved->frames++;
    glutSwapBuffers();
    glutMainLoopEvent();
 }
@@ -749,6 +765,46 @@ void ENG_API Eng::Base::setAnisotropicFiltering(bool enabled)
 {
    for (auto &tex : reserved->loadedTextures)
       tex->setAnisotropic(enabled);
+}
+
+void ENG_API Eng::Base::setWireframe(bool enabled)
+{
+   glPolygonMode(GL_FRONT_AND_BACK, enabled ? GL_LINE : GL_FILL);
+}
+
+void ENG_API Eng::Base::setFlatShading(bool enabled)
+{
+   glShadeModel(enabled ? GL_FLAT : GL_SMOOTH);
+}
+
+void ENG_API Eng::Base::setFaceCulling(bool enabled)
+{
+   enabled ? glEnable(GL_CULL_FACE) : glDisable(GL_CULL_FACE);
+}
+
+int ENG_API Eng::Base::getFps() const
+{
+   return reserved->fps;
+}
+
+void ENG_API Eng::Base::renderText(float x, float y, const std::string &text, const glm::vec3 &color)
+{
+   // Set orthographic projection
+   glMatrixMode(GL_PROJECTION);
+   glLoadMatrixf(glm::value_ptr(reserved->ortho));
+
+   glMatrixMode(GL_MODELVIEW);
+   glLoadMatrixf(glm::value_ptr(glm::mat4(1.0f)));
+
+   glDisable(GL_LIGHTING);
+   glDisable(GL_DEPTH_TEST);
+
+   glColor3f(color.r, color.g, color.b);
+   glRasterPos2f(x, y);
+   glutBitmapString(GLUT_BITMAP_8_BY_13, (const unsigned char *)text.c_str());
+
+   glEnable(GL_LIGHTING);
+   glEnable(GL_DEPTH_TEST);
 }
 
 bool ENG_API Eng::Base::render(camera &cam, list &lst)

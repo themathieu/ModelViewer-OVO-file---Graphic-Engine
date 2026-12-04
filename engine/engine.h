@@ -96,6 +96,28 @@ namespace Eng {
       void setTextureFiltering(texture::Filter filter);
       void setAnisotropicFiltering(bool enabled);
 
+      /** Enables or disables wireframe rendering (polygons drawn as lines) */
+      void setWireframe(bool enabled);
+
+      /** Switches between flat shading (true) and Gouraud shading (false) */
+      void setFlatShading(bool enabled);
+
+      /** Enables or disables back-face culling */
+      void setFaceCulling(bool enabled);
+
+      /** Returns the number of frames rendered during the last second */
+      int getFps() const;
+
+      /**
+       * Writes a line of 2D text on top of the rendered scene.
+       * Must be called after render() and before swapBuffers().
+       * @param x horizontal position in pixels (from the left border)
+       * @param y vertical position in pixels (from the bottom border)
+       * @param text text to write
+       * @param color text color
+       */
+      void renderText(float x, float y, const std::string &text, const glm::vec3 &color = glm::vec3(1.0f));
+
       bool render(camera &cam, list &lst);
       bool render(camera *cam, list *lst);
 

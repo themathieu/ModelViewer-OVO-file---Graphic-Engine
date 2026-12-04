@@ -10,6 +10,8 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <iostream>
+#include <string>
+#include <vector>
 
 namespace {
    /** Camera modes the user can cycle trough */
@@ -50,6 +52,18 @@ namespace {
    // Mouse dragging
    bool dragging = false;
    int lastMouseX = 0, lastMouseY = 0;
+
+   // Rendering options
+   bool wireframe = false;
+   bool flatShading = false;
+   bool culling = true;
+   bool showHelp = true;
+   int filtering = (int)Eng::texture::Filter::TRILINEAR_MIPMAP;
+   bool anisotropic = false;
+
+   const char *filterNames[] = { "nearest", "nearest + mipmap", "linear", "bilinear + mipmap", "trilinear + mipmap" };
+
+   Eng::light *defaultLight = nullptr;
 
    /** Rebuilds cameras from position and orientation */
    void updateFreeCamera()
@@ -147,23 +161,41 @@ namespace {
       }
    }
 
-   void printHelp()
+   /** Writes FPS and key bindings */
+   void renderGui()
    {
-      std::cout << "Key bindings:" << std::endl;
-      std::cout << "   [c]           next camera (free, orbit, top, front, left)" << std::endl;
-      std::cout << "   [r]           reset viewpoint" << std::endl;
-      std::cout << "   [w/a/s/d]     move the free camera, [q/e] down/up" << std::endl;
-      std::cout << "   [mouse drag]  look around (free) / rotate (orbit)" << std::endl;
-      std::cout << "   [arrows]      rotate (free, orbit)" << std::endl;
-      std::cout << "   [pg up/down], [+/-], [wheel]  zoom" << std::endl;
-      std::cout << "   [f]           texture filtering, [i] anisotropic filtering" << std::endl;
+      Eng::Base &eng = Eng::Base::getInstance();
+      std::vector<std::string> lines;
+
+      lines.push_back("FPS: " + std::to_string(eng.getFps()));
+      lines.push_back(std::string("[c] camera: ") + modeNames[currentMode]);
+
+      if (showHelp)
+      {
+         lines.push_back("[r] reset viewpoint");
+         lines.push_back("[w/a/s/d] move, [q/e] down/up (free camera)");
+         lines.push_back("[mouse drag/arrows] rotate, [wheel/+/-/pg up/pg down] zoom");
+         lines.push_back(std::string("[l] wireframe ") + (wireframe ? "on" : "off"));
+         lines.push_back(std::string("[g] shading: ") + (flatShading ? "flat" : "Gouraud"));
+         lines.push_back(std::string("[b] face culling ") + (culling ? "on" : "off"));
+         lines.push_back(std::string("[k] default light ") + (defaultLight->isEnabled() ? "on" : "off"));
+         lines.push_back(std::string("[f] texture filtering: ") + filterNames[filtering]);
+         lines.push_back(std::string("[i] anisotropic filtering ") + (anisotropic ? "on" : "off"));
+      }
+
+      lines.push_back(std::string("[h]") + (showHelp ? "hide" : "show") + "help");
+
+      float y = 5.0f;
+
+      for (auto it = lines.rbegin(); it != lines.rend(); ++it, y += 15.0f)
+         eng.renderText(1.0f, y, *it);
+
    }
 } // end of anonymous namespace
 
 void keyboardCallback(unsigned char key, int mouseX, int mouseY)
 {
-   static int filtering = (int)Eng::texture::Filter::TRILINEAR_MIPMAP;
-   static bool anisotropic = false;
+
    Eng::Base &eng = Eng::Base::getInstance();
 
    switch (key)
@@ -202,6 +234,29 @@ void keyboardCallback(unsigned char key, int mouseX, int mouseY)
       anisotropic = !anisotropic;
       eng.setAnisotropicFiltering(anisotropic);
       std::cout << "[anisotropic: " << (anisotropic ? "on" : "off") << "]" << std::endl;
+      break;
+
+   case 'l':
+      wireframe = !wireframe;
+      eng.setWireframe(wireframe);
+      break;
+
+   case 'g':
+      flatShading = !flatShading;
+      eng.setFlatShading(flatShading);
+      break;
+
+   case 'b':
+      culling = !culling;
+      eng.setFaceCulling(culling);
+      break;
+
+   case 'k':
+      defaultLight->setEnabled(!defaultLight->isEnabled());
+      break;
+
+   case 'h':
+      showHelp = !showHelp;
       break;
    }
 }
@@ -295,7 +350,13 @@ int main(int argc, char *argv[])
    fixedCameras[1] = &frontCamera;
    fixedCameras[2] = &leftCamera;
    resetCameras();
-   printHelp();
+
+   // Default light
+   Eng::omni_light headLight("DefaultLight");
+   headLight.setAmbient(glm::vec4(0.2f, 0.2f, 0.2f, 1.0f));
+   headLight.setDiffuse(glm::vec4(0.8f, 0.8f, 0.8f, 1.0f));
+   headLight.setSpecular(glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
+   defaultLight = &headLight;
 
    Eng::list renderList("FrameList");
 
@@ -305,9 +366,11 @@ int main(int argc, char *argv[])
       eng.clearWindow();
 
       renderList.clear();
+      renderList.pass(defaultLight, cameras[currentMode]->getMatrix());
       renderList.pass(root);
       eng.render(*cameras[currentMode], renderList);
 
+      renderGui();
       eng.swapBuffers();
    }
 
