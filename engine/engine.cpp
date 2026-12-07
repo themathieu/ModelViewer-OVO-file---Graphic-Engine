@@ -253,7 +253,6 @@ struct Eng::Base::Reserved
       }
 
       glEnable(GL_LIGHTING);
-
    }
 
    static void closeCallback()
@@ -269,7 +268,7 @@ struct Eng::Base::Reserved
 
    Eng::node *recursiveLoad(const char *buffer, unsigned int size, unsigned int &position);
    void loadMaterial(const char *data);
-   Eng::node *loadNode(unsigned int chenkId, const char *data, unsigned int &children);
+   Eng::node *loadNode(unsigned int chunkId, const char *data, unsigned int &children);
    Eng::texture *loadTexture(const std::string &textureName);
    void releaseTextures();
 };
@@ -295,20 +294,20 @@ Eng::node *Eng::Base::Reserved::recursiveLoad(const char *buffer, unsigned int s
       return nullptr;
    }
 
-   // Extract chunk inforamtion:
-   unsigned int nrOfChildern = 0;
+   // Extract chunk information:
+   unsigned int nrOfChildren = 0;
    Eng::node *thisNode = nullptr;
 
    if ((OvObject::Type)chunkId == OvObject::Type::MATERIAL)
       loadMaterial(buffer + position);
    else
-      thisNode = loadNode(chunkId, buffer + position, nrOfChildern);
+      thisNode = loadNode(chunkId, buffer + position, nrOfChildren);
 
    position += chunkSize;
 
    // Recursive when child nodes are available
-   if (thisNode && nrOfChildern)
-      while (thisNode->getNumberOfChildren() < nrOfChildern && position < size)
+   if (thisNode && nrOfChildren)
+      while (thisNode->getNumberOfChildren() < nrOfChildren && position < size)
       {
          Eng::node *childNode = recursiveLoad(buffer, size, position);
          if (childNode)
@@ -335,7 +334,7 @@ void Eng::Base::Reserved::loadMaterial(const char *data)
    memcpy(&albedo, data + position, sizeof(glm::vec3));
    position += sizeof(glm::vec3);
 
-   // Roughness facotr
+   // Roughness factor
    float roughness;
    memcpy(&roughness, data + position, sizeof(float));
    position += sizeof(float);

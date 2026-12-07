@@ -14,7 +14,7 @@
 #include <vector>
 
 namespace {
-   /** Camera modes the user can cycle trough */
+   /** Camera modes the user can cycle through */
    enum CameraMode : int
    {
       FREE = 0,
@@ -113,7 +113,7 @@ namespace {
       updateFixedCameras();
    }
 
-   /** Moves the free camera to the current orientatin */
+   /** Moves the free camera to the current orientation */
    void moveFreeCamera(float forward, float right, float up)
    {
       const glm::mat4 &m = cameras[FREE]->getMatrix();
@@ -191,13 +191,11 @@ namespace {
 
       for (auto it = lines.rbegin(); it != lines.rend(); ++it, y += 15.0f)
          eng.renderText(1.0f, y, *it);
-
    }
 } // end of anonymous namespace
 
 void keyboardCallback(unsigned char key, int mouseX, int mouseY)
 {
-
    Eng::Base &eng = Eng::Base::getInstance();
 
    switch (key)
@@ -282,7 +280,7 @@ void specialCallback(int key, int mouseX, int mouseY)
    }
 }
 
-/** Mouse callback: left botton on/off dragging, wheel zooms */
+/** Mouse callback: left button on/off dragging, wheel zooms */
 void mouseCallback(int button, int state, int mouseX, int mouseY)
 {
    switch (button)
@@ -367,7 +365,6 @@ int main(int argc, char *argv[])
    defaultLight = &headLight;
 
    Eng::list renderList("FrameList");
-
 
    while (eng.isRunning())
    {
