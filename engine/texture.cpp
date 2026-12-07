@@ -26,7 +26,7 @@
 
 namespace {
 
-   int maxAnisotropy = 0; // when is unsupported
+   int maxAnisotropy = 0; // 0 when unsupported
    bool anisotropyChecked = false;
 
    void checkAnisotropy()
