@@ -105,6 +105,12 @@ namespace Eng {
       /** Enables or disables back-face culling */
       void setFaceCulling(bool enabled);
 
+      /** Enables or disables the planar shadows cast by the meshes onto the shadow plane */
+      void setShadows(bool enabled);
+
+      /** Sets the height (y) of the horizontal plane that receives the shadows (default 0) */
+      void setShadowPlaneHeight(float height);
+
       /** Returns the number of frames rendered during the last second */
       int getFps() const;
 

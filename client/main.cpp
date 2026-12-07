@@ -57,6 +57,7 @@ namespace {
    bool wireframe = false;
    bool flatShading = false;
    bool culling = true;
+   bool shadows = true;
    bool showHelp = true;
    int filtering = (int)Eng::texture::Filter::TRILINEAR_MIPMAP;
    bool anisotropic = false;
@@ -178,6 +179,7 @@ namespace {
          lines.push_back(std::string("[l] wireframe ") + (wireframe ? "on" : "off"));
          lines.push_back(std::string("[g] shading: ") + (flatShading ? "flat" : "Gouraud"));
          lines.push_back(std::string("[b] face culling ") + (culling ? "on" : "off"));
+         lines.push_back(std::string("[o] shadows ") + (shadows ? "on" : "off"));
          lines.push_back(std::string("[k] default light ") + (defaultLight->isEnabled() ? "on" : "off"));
          lines.push_back(std::string("[f] texture filtering: ") + filterNames[filtering]);
          lines.push_back(std::string("[i] anisotropic filtering ") + (anisotropic ? "on" : "off"));
@@ -258,6 +260,11 @@ void keyboardCallback(unsigned char key, int mouseX, int mouseY)
    case 'h':
       showHelp = !showHelp;
       break;
+
+   case 'o':
+      shadows = !shadows;
+      eng.setShadows(shadows);
+      break;
    }
 }
 
@@ -324,6 +331,7 @@ int main(int argc, char *argv[])
    eng.setMouseCallback(mouseCallback);
    eng.setMotionCallback(motionCallback);
    eng.setBackgroundColor(glm::vec3(0.1f, 0.1f, 0.15f));
+   eng.setShadows(shadows);
 
    // Load the scene passed on the command line
    Eng::node *root = eng.load(argv[1]);

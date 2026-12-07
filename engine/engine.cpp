@@ -133,6 +133,11 @@ struct Eng::Base::Reserved
    glm::mat4 ortho; // used for text
    int fps;
    int frames;
+   bool shadows;
+   float shadowHeight;
+
+   static constexpr float SHADOW_OFFSET = 0.5f; // shadows are lifted above the plane to avoid z-fighting
+
    Eng::Base::KeyboardCallback keyboardFunc;
    Eng::Base::SpecialCallback specialFunc;
    Eng::Base::MouseCallback mouseFunc;
@@ -150,7 +155,7 @@ struct Eng::Base::Reserved
    Reserved()
       : initFlag{ false }, running{ false }, windowId{ 0 }, width{ 1 }, height{ 1 },
       backgroundColor{ 0.0f, 0.0f, 0.0f }, ortho{ 1.0f }, fps{ 0 }, frames{ 0 },
-      keyboardFunc{ nullptr }, specialFunc{ nullptr }, mouseFunc{ nullptr }, motionFunc{ nullptr }
+      shadows{ false }, shadowHeight{ 0.0f }, keyboardFunc{ nullptr }, specialFunc{ nullptr }, mouseFunc{ nullptr }, motionFunc{ nullptr }
    {
    }
 
@@ -206,6 +211,49 @@ struct Eng::Base::Reserved
       eng.reserved->frames = 0;
 
       glutTimerFunc(1000, timerCallback, 0);
+   }
+
+   /** Tells whether a mesh has a height in world space */
+   static bool castsShadow(const Eng::mesh &m, const glm::mat4 &M)
+   {
+      const glm::vec3 &bMin = m.getBoundingBoxMin();
+      const glm::vec3 &bMax = m.getBoundingBoxMax();
+
+      float minY = (M * glm::vec4(bMin, 1.0f)).y;
+      float maxY = minY;
+
+      for (int c = 1; c < 8; c++)
+      {
+         glm::vec3 corner((c & 1) ? bMax.x : bMin.x, (c & 2) ? bMax.y : bMin.y, (c & 4) ? bMax.z : bMin.z);
+
+         float y = (M * glm::vec4(corner, 1.0f)).y;
+         minY = glm::min(minY, y);
+         maxY = glm::max(maxY, y);
+      }
+
+      return maxY - minY > 0.01f;
+   }
+
+   void renderShadows(const glm::mat4 &view, const Eng::list &lst)
+   {
+      // y is set to zero, then the result is moved onto the shadow plane
+      glm::mat4 flatten = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, shadowHeight + SHADOW_OFFSET, 0.0f));
+
+      flatten = glm::scale(flatten, glm::vec3(1.0f, 0.0f, 1.0f));
+
+      glDisable(GL_LIGHTING);
+      glDisable(GL_TEXTURE_2D);
+      glColor3f(0.05f, 0.05f, 0.05f);
+
+      for (const auto &inst : lst.getInstances())
+      {
+         auto *m = dynamic_cast<Eng::mesh *>(inst.nodePtr);
+         if (m && castsShadow(*m, inst.nodeWorldMatrix))
+            m->renderGeometry(view * flatten * inst.nodeWorldMatrix);
+      }
+
+      glEnable(GL_LIGHTING);
+
    }
 
    static void closeCallback()
@@ -782,6 +830,16 @@ void ENG_API Eng::Base::setFaceCulling(bool enabled)
    enabled ? glEnable(GL_CULL_FACE) : glDisable(GL_CULL_FACE);
 }
 
+void ENG_API Eng::Base::setShadows(bool enabled)
+{
+   reserved->shadows = enabled;
+}
+
+void ENG_API Eng::Base::setShadowPlaneHeight(float height)
+{
+   reserved->shadowHeight = height;
+}
+
 int ENG_API Eng::Base::getFps() const
 {
    return reserved->fps;
@@ -798,6 +856,7 @@ void ENG_API Eng::Base::renderText(float x, float y, const std::string &text, co
 
    glDisable(GL_LIGHTING);
    glDisable(GL_DEPTH_TEST);
+   glDisable(GL_TEXTURE_2D);
 
    glColor3f(color.r, color.g, color.b);
    glRasterPos2f(x, y);
@@ -816,7 +875,14 @@ bool ENG_API Eng::Base::render(camera &cam, list &lst)
    glLoadMatrixf(glm::value_ptr(cam.getProjection()));
 
    glMatrixMode(GL_MODELVIEW);
-   return lst.render(cam.getViewMatrix());
+   glm::mat4 view = cam.getViewMatrix();
+   bool result = lst.render(view);
+
+   if (reserved->shadows)
+      reserved->renderShadows(view, lst);
+
+   return result;
+
 }
 
 bool ENG_API Eng::Base::render(camera *cam, list *lst)

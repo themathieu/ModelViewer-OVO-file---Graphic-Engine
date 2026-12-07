@@ -34,7 +34,7 @@ ENG_API Eng::mesh::~mesh()
 void ENG_API Eng::mesh::setMaterial(material *mat) { this->mat = mat; }
 Eng::material ENG_API *Eng::mesh::getMaterial() const { return mat; }
 
-void ENG_API Eng::mesh::setVertices(const std::vector<glm::vec3> &vertices) { this->vertices = vertices; }
+void ENG_API Eng::mesh::setVertices(const std::vector<glm::vec3> &vertices) { this->vertices = vertices; updateBoundingBox(); }
 void ENG_API Eng::mesh::setFaces(const std::vector<unsigned int> &faces) { this->faces = faces; }
 const std::vector<glm::vec3> ENG_API &Eng::mesh::getVertices() const { return vertices; }
 const std::vector<unsigned int> ENG_API &Eng::mesh::getFaces() const { return faces; }
@@ -42,6 +42,9 @@ void ENG_API Eng::mesh::setNormals(const std::vector<glm::vec3>& normals) { this
 void ENG_API Eng::mesh::setTexCoords(const std::vector<glm::vec2>& texCoords) { this->texCoords = texCoords; }
 const std::vector<glm::vec3> ENG_API& Eng::mesh::getNormals() const { return normals; }
 const std::vector<glm::vec2> ENG_API& Eng::mesh::getTexCoords() const { return texCoords; }
+
+const glm::vec3 ENG_API &Eng::mesh::getBoundingBoxMin() const { return bboxMin; }
+const glm::vec3 ENG_API &Eng::mesh::getBoundingBoxMax() const { return bboxMax; }
 
 void ENG_API Eng::mesh::computeNormals()
 {
@@ -110,6 +113,8 @@ void ENG_API Eng::mesh::makeCube(float size)
       { 1, 0 },{ 1, 1 },{ 0, 1 },{ 0, 0 },
       { 0, 0 },{ 1, 0 },{ 1, 1 },{ 0, 1 }
    };
+
+   updateBoundingBox();
 }
 
 bool ENG_API Eng::mesh::render(const glm::mat4 &C, const glm::mat4 &M)
@@ -158,4 +163,43 @@ bool ENG_API Eng::mesh::render(const glm::mat4 &C, const glm::mat4 &M)
     glEnd();
 
    return true;
+}
+
+void ENG_API Eng::mesh::renderGeometry(const glm::mat4 &modelview) const
+{
+   if (vertices.empty() || faces.empty())
+      return;
+
+   glMatrixMode(GL_MODELVIEW);
+   glLoadMatrixf(glm::value_ptr(modelview));
+
+   glBegin(GL_TRIANGLES);
+   for (size_t i = 0; i + 2 < faces.size(); i += 3)
+   {
+      // Skip if one its indices is out of range
+      if (faces[i] >= vertices.size() || faces[i + 1] >= vertices.size() || faces[i + 2] >= vertices.size())
+         continue;
+
+      for (size_t k = 0; k < 3; k++)
+         glVertex3fv(glm::value_ptr(vertices[faces[i + k]]));
+   }
+
+   glEnd();
+}
+
+void ENG_API Eng::mesh::updateBoundingBox()
+{
+   if (vertices.empty())
+   {
+      bboxMin = bboxMax = glm::vec3(0.0f);
+      return;
+   }
+
+   bboxMin = bboxMax = vertices[0];
+
+   for (const glm::vec3 &v : vertices)
+   {
+      bboxMin = glm::min(bboxMin, v);
+      bboxMax = glm::max(bboxMax, v);
+   }
 }

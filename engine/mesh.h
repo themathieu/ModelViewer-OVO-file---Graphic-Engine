@@ -50,12 +50,29 @@ public:
    using node::render;
    bool render(const glm::mat4 &C, const glm::mat4 &M) override;
 
+   /**
+    * Draws only the triangles of the mesh (no material, normals or texture coordinates).
+    * @param modelview modelview matrix to use
+    */
+   void renderGeometry(const glm::mat4 &modelview) const;
+
+   /** Returns the minimum corner of the axis-aligned bounding box of the vertices (local coordinates) */
+   const glm::vec3 &getBoundingBoxMin() const;
+
+   /** Returns the maximum corner of the axis-aligned bounding box of the vertices (local coordinates) */
+   const glm::vec3 &getBoundingBoxMax() const;
+
 private:
+   /** Recomputes the axis-aligned bounding box of the vertices */
+   void updateBoundingBox();
+
    std::vector<glm::vec3> vertices;
    std::vector<unsigned int> faces;
    std::vector<glm::vec3> normals;
    std::vector<glm::vec2> texCoords;
    material *mat;
+   glm::vec3 bboxMin{ 0.0f };
+   glm::vec3 bboxMax{ 0.0f };
 };
 
 using Mesh = mesh;
