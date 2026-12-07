@@ -15,7 +15,7 @@
 #include <iostream>
 #include <source_location>
 
-ENG_API Eng::material::material(const std::string &name) 
+ENG_API Eng::material::material(const std::string &name)
    : object(name),
      emission{ 0.0f, 0.0f, 0.0f, 1.0f },
      ambient{ 0.2f, 0.2f, 0.2f, 1.0f },
@@ -24,14 +24,14 @@ ENG_API Eng::material::material(const std::string &name)
      shininess{ 0.0f },
      tex{ nullptr }
 {
-#ifdef _DEBUG   
+#ifdef _DEBUG
    std::cout << "[+] " << std::source_location::current().function_name() << " (" << name << ") invoked" << std::endl;
 #endif
 }
 
 ENG_API Eng::material::~material()
 {
-#ifdef _DEBUG   
+#ifdef _DEBUG
    std::cout << "[-] " << std::source_location::current().function_name() << " (" << getName() << ") invoked" << std::endl;
 #endif
 }

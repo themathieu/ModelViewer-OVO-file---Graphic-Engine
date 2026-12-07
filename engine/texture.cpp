@@ -102,7 +102,6 @@ const std::string ENG_API &Eng::texture::getFilename() const
    return filename;
 }
 
-/** Loads a 2D image from file and uploads it, with all its mipmap levels, as an OpenGL texture */
 bool ENG_API Eng::texture::loadFromFile(const std::string &path)
 {
    FREE_IMAGE_FORMAT format = FreeImage_GetFileType(path.c_str(), 0);
@@ -168,13 +167,11 @@ bool ENG_API Eng::texture::loadFromFile(const std::string &path)
       return false;
    }
 
-
    std::cout << "[>] texture loaded: " << path << " (" << width << "x" << height << ", " << bpp << " bpp)" << std::endl;
    filename = path;
    return true;
 }
 
-/** Sets the minification/magnification filter */
 void ENG_API Eng::texture::setFiltering(Filter filter)
 {
    this->filter = filter;
@@ -191,7 +188,6 @@ Eng::texture::Filter ENG_API Eng::texture::getFiltering() const
    return filter;
 }
 
-/** Enables or disables anisotropic filtering */
 void ENG_API Eng::texture::setAnisotropic(bool enabled)
 {
    anisotropic = enabled;
@@ -208,14 +204,12 @@ bool ENG_API Eng::texture::isAnisotropic() const
    return anisotropic;
 }
 
-/** Tells whether the GPU supports aniosotropic filtering */
 bool ENG_API Eng::texture::isAnisotropicSupported()
 {
    checkAnisotropy();
    return maxAnisotropy > 0;
 }
 
-/** Applies the current filter settings to the texture bound to GL_TEXTURE_2D */
 void Eng::texture::applyFiltering()
 {
    switch (filter)

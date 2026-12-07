@@ -11,10 +11,10 @@
 #include <algorithm>
 #include <source_location>
 
-ENG_API Eng::node::node(const std::string &name) 
+ENG_API Eng::node::node(const std::string &name)
    : object(name), matrix{ glm::mat4(1.0f) }, parent{ nullptr }
 {
-#ifdef _DEBUG   
+#ifdef _DEBUG
    std::cout << "[+] " << std::source_location::current().function_name() << " (" << name << ") invoked" << std::endl;
 #endif
 }
@@ -22,21 +22,20 @@ ENG_API Eng::node::node(const std::string &name)
 ENG_API Eng::node::~node()
 {
 #ifdef _DEBUG
-    std::cout << "[-] " << std::source_location::current().function_name() << " (" << getName() << ") invoked" << std::endl;
+   std::cout << "[-] " << std::source_location::current().function_name() << " (" << getName() << ") invoked" << std::endl;
 #endif
 
-    
-    if (parent)
-        parent->removeChild(this);
+   // Detach from the parent, so it does not keep a dangling pointer
+   if (parent)
+      parent->removeChild(this);
 
-    
-    for (auto* child : children)
-    {
-        if (child)
-            child->parent = nullptr;
-    }
+   // Children are not deleted: they just become roots
+   for (auto *child : children)
+   {
+      if (child)
+         child->parent = nullptr;
+   }
 }
-
 
 const glm::mat4 ENG_API &Eng::node::getMatrix() const
 {
@@ -64,7 +63,6 @@ Eng::node ENG_API *Eng::node::getParent() const
 {
    return parent;
 }
-
 
 void ENG_API Eng::node::addChild(node *child)
 {

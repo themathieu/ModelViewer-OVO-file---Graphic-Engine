@@ -79,7 +79,7 @@ namespace {
       };
    };
 
-   /** Light subtypes of  the OVO file format */
+   /** Light subtypes of the OVO file format */
    class OvLight
    {
    public:
@@ -318,7 +318,7 @@ Eng::node *Eng::Base::Reserved::recursiveLoad(const char *buffer, unsigned int s
    return thisNode;
 }
 
-/** Creates an engine material from a materail chunk, converting its PBR properties to the fixed-function model */
+/** Creates an engine material from a material chunk, converting its PBR properties to the fixed-function model */
 void Eng::Base::Reserved::loadMaterial(const char *data)
 {
    unsigned int position = 0;
@@ -400,7 +400,7 @@ void Eng::Base::Reserved::releaseTextures()
    loadedTextures.clear();
 }
 
-/** Created an engine node from a chunk of the scene graph */
+/** Creates an engine node from a chunk of the scene graph */
 Eng::node *Eng::Base::Reserved::loadNode(unsigned int chunkId, const char *data, unsigned int &children)
 {
    unsigned int position = 0;
@@ -714,7 +714,7 @@ bool ENG_API Eng::Base::init(const char *title, int width, int height)
    glLightModelf(GL_LIGHT_MODEL_LOCAL_VIEWER, 1.0f);
    glShadeModel(GL_SMOOTH);
 
-   // Face culling always on
+   // Back-face culling on by default
    glFrontFace(GL_CCW);
    glCullFace(GL_BACK);
    glEnable(GL_CULL_FACE);
@@ -752,7 +752,7 @@ bool ENG_API Eng::Base::free()
       glutDestroyWindow(reserved->windowId);
    reserved->windowId = 0;
 
-   FreeImage_DeInitialise();;
+   FreeImage_DeInitialise();
 
    std::cout << "[<] " << LIB_NAME << " deinitialized" << std::endl;
    reserved->initFlag = false;
@@ -948,5 +948,4 @@ Eng::node ENG_API *Eng::Base::load(const std::string &filename)
 
    std::cout << "[>] scene loaded: " << filename << std::endl;
    return root;
-
 }

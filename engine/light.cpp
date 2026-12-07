@@ -23,14 +23,14 @@ ENG_API Eng::light::light(const std::string &name, int lightNumber)
      lightNumber{ lightNumber },
      enabled{ true }
 {
-#ifdef _DEBUG   
+#ifdef _DEBUG
    std::cout << "[+] " << std::source_location::current().function_name() << " (" << name << ", light " << lightNumber << ") invoked" << std::endl;
 #endif
 }
 
 ENG_API Eng::light::~light()
 {
-#ifdef _DEBUG   
+#ifdef _DEBUG
    std::cout << "[-] " << std::source_location::current().function_name() << " (" << getName() << ") invoked" << std::endl;
 #endif
 }
@@ -39,7 +39,7 @@ void ENG_API Eng::light::setAmbient(const glm::vec4 &ambient) { this->ambient = 
 void ENG_API Eng::light::setDiffuse(const glm::vec4 &diffuse) { this->diffuse = diffuse; }
 void ENG_API Eng::light::setSpecular(const glm::vec4 &specular) { this->specular = specular; }
 void ENG_API Eng::light::setLightNumber(int number) { this->lightNumber = number; }
-void ENG_API Eng::light::setEnabled(bool enable) { this->enabled = enable; }
+void ENG_API Eng::light::setEnabled(bool enabled) { this->enabled = enabled; }
 
 const glm::vec4 ENG_API &Eng::light::getAmbient() const { return ambient; }
 const glm::vec4 ENG_API &Eng::light::getDiffuse() const { return diffuse; }
@@ -190,9 +190,6 @@ bool ENG_API Eng::spot_light::render(const glm::mat4 &C, const glm::mat4 &M)
    return true;
 }
 
-/**
- * Turns off all the OpenGL lights (GL_LIGHT0 .. GL_LIGHT7).
- */
 void ENG_API Eng::light::disableAll()
 {
    for (int i = 0; i < MAX_LIGHTS; ++i)

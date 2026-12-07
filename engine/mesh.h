@@ -17,9 +17,17 @@
 
 namespace Eng {
 
+/**
+ * Triangle mesh: a node with vertices, triangle indices, per-vertex normals and texture coordinates,
+ * and a material. Rendered with the OpenGL fixed pipeline.
+ */
 class ENG_API mesh : public node
 {
 public:
+   /**
+    * Creates an empty mesh without material.
+    * @param name name of the mesh
+    */
    mesh(const std::string &name = "Unnamed_Mesh");
    virtual ~mesh();
 
@@ -29,25 +37,55 @@ public:
    mesh(mesh&&) = delete;
    mesh& operator=(mesh&&) = delete;
 
+   /** Sets the material of the mesh (nullptr for a default material); the material is not owned */
    void setMaterial(material *mat);
+
+   /** Returns the material of the mesh, or nullptr if there is none */
    material *getMaterial() const;
 
+   /** Sets the vertex positions (local coordinates) and updates the bounding box */
    void setVertices(const std::vector<glm::vec3> &vertices);
+
+   /** Sets the triangles: three vertex indices for each triangle */
    void setFaces(const std::vector<unsigned int> &faces);
+
+   /** Returns the vertex positions (local coordinates) */
    const std::vector<glm::vec3> &getVertices() const;
+
+   /** Returns the triangle indices (three per triangle) */
    const std::vector<unsigned int> &getFaces() const;
 
+   /** Sets the normals, one for each vertex */
    void setNormals(const std::vector<glm::vec3> &normals);
+
+   /** Sets the texture coordinates, one pair for each vertex */
    void setTexCoords(const std::vector<glm::vec2> &texCoords);
+
+   /** Returns the per-vertex normals */
    const std::vector<glm::vec3> &getNormals() const;
-   const std::vector<glm::vec2> &getTexCoords() const; 
+
+   /** Returns the per-vertex texture coordinates */
+   const std::vector<glm::vec2> &getTexCoords() const;
 
    /** Computes smooth per-vertex normals, used when the mesh provides none */
    void computeNormals();
 
+   /**
+    * Replaces the geometry with a cube centered at the origin. Each face has its own 4 vertices,
+    * normal and texture coordinates, so the edges stay sharp and every face maps the whole texture.
+    * @param size edge length of the cube
+    */
    void makeCube(float size = 1.0f);
 
    using node::render;
+
+   /**
+    * Draws the triangles with the material, the normals and the texture coordinates.
+    * Triangles with an out-of-range index are skipped.
+    * @param C inverse of the camera matrix (view matrix)
+    * @param M world matrix of the mesh
+    * @return always true
+    */
    bool render(const glm::mat4 &C, const glm::mat4 &M) override;
 
    /**
@@ -66,15 +104,16 @@ private:
    /** Recomputes the axis-aligned bounding box of the vertices */
    void updateBoundingBox();
 
-   std::vector<glm::vec3> vertices;
-   std::vector<unsigned int> faces;
-   std::vector<glm::vec3> normals;
-   std::vector<glm::vec2> texCoords;
-   material *mat;
-   glm::vec3 bboxMin{ 0.0f };
-   glm::vec3 bboxMax{ 0.0f };
+   std::vector<glm::vec3> vertices;  ///< vertex positions (local coordinates)
+   std::vector<unsigned int> faces;  ///< triangle indices (three per triangle)
+   std::vector<glm::vec3> normals;   ///< per-vertex normals
+   std::vector<glm::vec2> texCoords; ///< per-vertex texture coordinates
+   material *mat;                    ///< material of the mesh (not owned, may be nullptr)
+   glm::vec3 bboxMin{ 0.0f };        ///< minimum corner of the bounding box (local coordinates)
+   glm::vec3 bboxMax{ 0.0f };        ///< maximum corner of the bounding box (local coordinates)
 };
 
+/** Alias with the class name used in the UML diagram */
 using Mesh = mesh;
 
 } // end of namespace Eng::

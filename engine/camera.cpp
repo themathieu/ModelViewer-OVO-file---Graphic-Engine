@@ -14,7 +14,7 @@
 ENG_API Eng::camera::camera(const std::string &name)
    : node(name), projection{ glm::mat4(1.0f) }
 {
-#ifdef _DEBUG   
+#ifdef _DEBUG
    std::cout << "[+] " << std::source_location::current().function_name() << " (" << name << ") invoked" << std::endl;
 #endif
 }

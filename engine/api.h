@@ -10,12 +10,13 @@
 
 #ifdef _WINDOWS
    #ifdef GRAPHICS_ENGINE_EXPORTS
+      /** Exports (when building the engine) or imports (when building the client) a symbol of the DLL */
       #define ENG_API __declspec(dllexport)
    #else
       #define ENG_API __declspec(dllimport)
-   #endif      
+   #endif
 
-   #pragma warning(disable : 4251) 
+   #pragma warning(disable : 4251)
 #else
    #define ENG_API
 #endif

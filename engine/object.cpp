@@ -12,10 +12,10 @@
 
 unsigned int Eng::object::globalId = 0;
 
-ENG_API Eng::object::object(const std::string &name) 
+ENG_API Eng::object::object(const std::string &name)
    : id{ ++globalId }, name{ name }
 {
-#ifdef _DEBUG   
+#ifdef _DEBUG
    std::cout << "[+] " << std::source_location::current().function_name() << " (id: " << id << ", name: " << name << ") invoked" << std::endl;
 #endif
 }
