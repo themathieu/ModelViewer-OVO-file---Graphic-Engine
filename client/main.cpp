@@ -28,11 +28,19 @@ namespace {
    const char *modeNames[NR_OF_MODES] = { "free", "orbit", "top", "front", "left" };
 
    // Settings
-   const float moveSpeed = 5.0f; // step for free camera
-   const float rotationSpeed = 1.0f; // for arrow press
-   const float mouseSensitivity = 0.2f; // degrees per pixel mouse
-   const float zoomStep = 10.0f; // zoom step key press
-   const float fixedDistance = 1000.0f; // distance cameras from the origin
+   const float rotationSpeed = 1.0f;    // degrees per arrow press
+   const float mouseSensitivity = 0.2f; // degrees per pixel of mouse motion
+
+   // Scene size
+   glm::vec3 sceneCenter(0.0f); 
+   float sceneBottom = 0.0f; 
+   float sceneRadius = 100.0f; // half of the bounding box diagonal
+   float sceneLift = 0.0f; // extra heght set with [u]/[j]
+   glm::mat4 sceneCorrection(1.0f); // moves the scene above the plane
+
+   // Settings proportional to the scene size
+   float moveSpeed, zoomStep, minZoom, liftStep, lightStep; 
+   float viewDistance, nearPlane, farPlane, fixedDistance, planeSize, shadowOffset; 
 
    // Cameras
    Eng::camera *cameras[NR_OF_MODES] = {};
@@ -66,6 +74,44 @@ namespace {
 
    Eng::light *defaultLight = nullptr;
 
+   /** Centers the scene on the origin and puts its lowest point just above the plane, plus the extra lift */
+   void updateSceneCorrection()
+   {
+      sceneCorrection = glm::translate(glm::mat4(1.0f), glm::vec3(-sceneCenter.x, -sceneBottom + 2.0f * shadowOffset + sceneLift, -sceneCenter.z)); 
+   }
+
+   /** Derives distances, clipping planes and speeds from the bounding box of the scene  */
+   void fitToScene(Eng::node *root)
+   {
+      glm::vec3 bboxMin, bboxMax; 
+
+      if (Eng::Base::getInstance().getBoundingBox(root, bboxMin, bboxMax))
+      {
+         sceneCenter = (bboxMin + bboxMax) * 0.5f;
+         sceneBottom = bboxMin.y;
+         sceneRadius = glm::max(glm::length(bboxMax - bboxMin) * 0.5f, 0.001f);
+      }
+
+      // Distance at which the boudning sphere fills a 45 degrees field of view
+      viewDistance = sceneRadius / glm::sin(glm::radians(45.0f / 2.0f)); 
+      planeSize = sceneRadius * 4.0f; 
+
+      // Near as far as possible and far as close as possible
+      nearPlane = sceneRadius * 0.01f; 
+      farPlane = (viewDistance + planeSize) * 2.0f;
+      fixedDistance = sceneRadius * 4.0f; 
+
+      // Speeds and steps
+      moveSpeed = sceneRadius * 0.02f; 
+      zoomStep = sceneRadius * 0.05f; 
+      minZoom = sceneRadius * 0.05; 
+      liftStep = sceneRadius + 0.02f; 
+      lightStep = sceneRadius * 0.02f; 
+      shadowOffset = sceneBottom * 0.002f; 
+
+      updateSceneCorrection();
+   }
+
    /** Rebuilds cameras from position and orientation */
    void updateFreeCamera()
    {
@@ -93,23 +139,23 @@ namespace {
 
       // adapted width for the window aspect ratio
       for (auto *cam : fixedCameras)
-         cam->setOrtho(-fixedHalfSize, fixedHalfSize, -fixedHalfSize, fixedHalfSize, 1.0f, fixedDistance * 2.0f);
+         cam->setOrtho(-fixedHalfSize, fixedHalfSize, -fixedHalfSize, fixedHalfSize, nearPlane, fixedDistance * 2.0f);
    }
 
    /** Bring all cameras to their initial viewport */
    void resetCameras()
    {
-      freePosition = glm::vec3(0.0f, 150.0f, 400.0f);
+      freePosition = glm::vec3(0.0f, sceneRadius * 0.8f, viewDistance);
       freeYaw = 0.0f;
       freePitch = -20.0f;
       updateFreeCamera();
 
       angleX = 20.0f;
       angleY = 0.0f;
-      distance = 450.0f;
+      distance = viewDistance;
       updateOrbitCamera();
 
-      fixedHalfSize = 250.0f;
+      fixedHalfSize = sceneRadius * 1.2f;
       updateFixedCameras();
    }
 
@@ -151,12 +197,12 @@ namespace {
          break;
 
       case ORBIT:
-         distance = glm::max(distance - amount, 10.0f);
+         distance = glm::clamp(distance - amount, minZoom, farPlane * 0.5f);
          updateOrbitCamera();
          break;
 
       default:
-         fixedHalfSize = glm::max(fixedHalfSize - amount, 10.0f);
+         fixedHalfSize = glm::max(fixedHalfSize - amount, minZoom);
          updateFixedCameras();
          break;
       }
@@ -174,6 +220,7 @@ namespace {
       if (showHelp)
       {
          lines.push_back("[r] reset viewpoint");
+         lines.push_back("[u/j] move the scene up/down");
          lines.push_back("[w/a/s/d] move, [q/e] down/up (free camera)");
          lines.push_back("[mouse drag/arrows] rotate, [wheel/+/-/pg up/pg down] zoom");
          lines.push_back(std::string("[l] wireframe ") + (wireframe ? "on" : "off"));
@@ -263,6 +310,16 @@ void keyboardCallback(unsigned char key, int mouseX, int mouseY)
       shadows = !shadows;
       eng.setShadows(shadows);
       break;
+
+   case 'u':
+      sceneLift += liftStep;
+      updateSceneCorrection();
+      break;
+
+   case 'j':
+      sceneLift -= liftStep;
+      updateSceneCorrection();
+      break;
    }
 }
 
@@ -340,9 +397,13 @@ int main(int argc, char *argv[])
       return 1;
    }
 
+   // Adapt cameras, speeds and shadows to the size of the scene
+   fitToScene(root);
+   eng.setShadowPlane(0.0f, shadowOffset);
+
    // Cameras
-   Eng::perspective_camera freeCamera(45.0f, 800.0f / 600.0f, 1.0f, 3000.0f, "FreeCamera");
-   Eng::perspective_camera orbitCamera(45.0f, 800.0f / 600.0f, 1.0f, 3000.0f, "OrbitCamera");
+   Eng::perspective_camera freeCamera(45.0f, 800.0f / 600.0f, nearPlane, farPlane, "FreeCamera");
+   Eng::perspective_camera orbitCamera(45.0f, 800.0f / 600.0f, nearPlane, farPlane, "OrbitCamera");
    Eng::orthographic_camera topCamera("TopCamera");
    Eng::orthographic_camera frontCamera("FrontCamera");
    Eng::orthographic_camera leftCamera("LeftCamera");
@@ -372,7 +433,7 @@ int main(int argc, char *argv[])
 
       renderList.clear();
       renderList.pass(defaultLight, cameras[currentMode]->getMatrix());
-      renderList.pass(root);
+      renderList.pass(root, sceneCorrection);
       eng.render(*cameras[currentMode], renderList);
 
       renderGui();

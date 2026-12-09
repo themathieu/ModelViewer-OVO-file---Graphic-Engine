@@ -151,8 +151,12 @@ namespace Eng {
       /** Enables or disables the planar shadows cast by the meshes onto the shadow plane */
       void setShadows(bool enabled);
 
-      /** Sets the height (y) of the horizontal plane that receives the shadows (default 0) */
-      void setShadowPlaneHeight(float height);
+      /**
+       * Sets the horizontal plane that receives the shadows.
+       * @param height height (y) of the plane
+       * @param offset distance of the shadows above the plane, to avoid z-fighting
+       */
+      void setShadowPlane(float height, float offset);
 
       /** Returns the number of frames rendered during the last second */
       int getFps() const;
@@ -191,6 +195,16 @@ namespace Eng {
        * @return the root node of the scene graph, or nullptr on error
        */
       node *load(const std::string &filename);
+
+      /**
+       * Computes the axis-aligned bounding box of a scene graph in world coordinates,
+       * from the bounding boxes of all its meshes.
+       * @param root root node of the scene
+       * @param bboxMin minimum corner (output)
+       * @param bboxMax maximum corner (output)
+       * @return false if the scene contains no mesh with vertices
+       */
+      bool getBoundingBox(node *root, glm::vec3 &bboxMin, glm::vec3 &bboxMax);
 
    private:
       struct Reserved;

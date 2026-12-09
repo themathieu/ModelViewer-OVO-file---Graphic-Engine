@@ -48,8 +48,7 @@ struct Eng::Base::Reserved
    int frames;
    bool shadows;
    float shadowHeight;
-
-   static constexpr float SHADOW_OFFSET = 0.5f; // shadows are lifted above the plane to avoid z-fighting
+   float shadowOffset; // shadows are lifted above the plane to avoid z-fighting
 
    Eng::Base::KeyboardCallback keyboardFunc;
    Eng::Base::SpecialCallback specialFunc;
@@ -68,7 +67,7 @@ struct Eng::Base::Reserved
    Reserved()
       : initFlag{ false }, running{ false }, windowId{ 0 }, width{ 1 }, height{ 1 },
       backgroundColor{ 0.0f, 0.0f, 0.0f }, ortho{ 1.0f }, fps{ 0 }, frames{ 0 },
-      shadows{ false }, shadowHeight{ 0.0f }, keyboardFunc{ nullptr }, specialFunc{ nullptr }, mouseFunc{ nullptr }, motionFunc{ nullptr }
+      shadows{ false }, shadowHeight{ 0.0f }, shadowOffset{ 0.5f }, keyboardFunc{ nullptr }, specialFunc{ nullptr }, mouseFunc{ nullptr }, motionFunc{ nullptr }
    {
    }
 
@@ -126,31 +125,37 @@ struct Eng::Base::Reserved
       glutTimerFunc(1000, timerCallback, 0);
    }
 
-   /** Tells whether a mesh has a height in world space */
-   static bool castsShadow(const Eng::mesh &m, const glm::mat4 &M)
+   /** Transforms the 8 corners of the local bounding box of a mesh and returns the world-space box */
+   static void worldBoundingBox(const Eng::mesh &m, const glm::mat4 &M, glm::vec3 &wMin, glm::vec3 &wMax)
    {
       const glm::vec3 &bMin = m.getBoundingBoxMin();
       const glm::vec3 &bMax = m.getBoundingBoxMax();
 
-      float minY = (M * glm::vec4(bMin, 1.0f)).y;
-      float maxY = minY;
+      wMin = wMax = glm::vec3(M * glm::vec4(bMin, 1.0f));
 
       for (int c = 1; c < 8; c++)
       {
          glm::vec3 corner((c & 1) ? bMax.x : bMin.x, (c & 2) ? bMax.y : bMin.y, (c & 4) ? bMax.z : bMin.z);
 
-         float y = (M * glm::vec4(corner, 1.0f)).y;
-         minY = glm::min(minY, y);
-         maxY = glm::max(maxY, y);
+         glm::vec3 p = glm::vec3(M * glm::vec4(corner, 1.0f));
+         wMin = glm::min(wMin, p);
+         wMax = glm::max(wMax, p);
       }
+   }
 
-      return maxY - minY > 0.01f;
+   /** Tells whether a mesh has a height in world space (relative to its size) */
+   static bool castsShadow(const Eng::mesh &m, const glm::mat4 &M)
+   {
+      glm::vec3 wMin, wMax;
+
+      worldBoundingBox(m, M, wMin, wMax);
+      return wMax.y - wMin.y > 0.001f * glm::length(wMax - wMin);
    }
 
    void renderShadows(const glm::mat4 &view, const Eng::list &lst)
    {
       // y is set to zero, then the result is moved onto the shadow plane
-      glm::mat4 flatten = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, shadowHeight + SHADOW_OFFSET, 0.0f));
+      glm::mat4 flatten = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, shadowHeight + shadowOffset, 0.0f));
 
       flatten = glm::scale(flatten, glm::vec3(1.1f, 0.0f, 1.1f));
 
@@ -747,9 +752,10 @@ void ENG_API Eng::Base::setShadows(bool enabled)
    reserved->shadows = enabled;
 }
 
-void ENG_API Eng::Base::setShadowPlaneHeight(float height)
+void ENG_API Eng::Base::setShadowPlane(float height, float offset)
 {
    reserved->shadowHeight = height;
+   reserved->shadowOffset = offset;
 }
 
 int ENG_API Eng::Base::getFps() const
@@ -860,4 +866,29 @@ Eng::node ENG_API *Eng::Base::load(const std::string &filename)
 
    std::cout << "[>] scene loaded: " << filename << std::endl;
    return root;
+}
+
+bool ENG_API Eng::Base::getBoundingBox(node *root, glm::vec3 &bboxMin, glm::vec3 &bboxMax)
+{
+   // Same visit used for rendering, to get the world matrices
+   Eng::list visit("BoundingBoxList");
+   visit.pass(root);
+
+   bool found = false;
+   for (const auto &inst : visit.getInstances())
+   {
+      auto *m = dynamic_cast<Eng::mesh *>(inst.nodePtr);
+      if (!m || m->getVertices().empty())
+         continue;
+
+      glm::vec3 meshMin, meshMax;
+      Reserved::worldBoundingBox(*m, inst.nodeWorldMatrix, meshMin, meshMax);
+
+      bboxMin = found ? glm::min(bboxMin, meshMin) : meshMin;
+      bboxMax = found ? glm::max(bboxMax, meshMax) : meshMax;
+
+      found = true;
+   }
+
+   return found;
 }
