@@ -239,7 +239,7 @@ struct Eng::Base::Reserved
       // y is set to zero, then the result is moved onto the shadow plane
       glm::mat4 flatten = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, shadowHeight + SHADOW_OFFSET, 0.0f));
 
-      flatten = glm::scale(flatten, glm::vec3(1.3f, 0.0f, 1.3f));
+      flatten = glm::scale(flatten, glm::vec3(1.1f, 0.0f, 1.1f));
 
       glDisable(GL_LIGHTING);
       glDisable(GL_TEXTURE_2D);
