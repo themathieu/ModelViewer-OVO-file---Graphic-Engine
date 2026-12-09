@@ -28,19 +28,18 @@ namespace {
    const char *modeNames[NR_OF_MODES] = { "free", "orbit", "top", "front", "left" };
 
    // Settings
-   const float rotationSpeed = 1.0f;    // degrees per arrow press
    const float mouseSensitivity = 0.2f; // degrees per pixel of mouse motion
 
    // Scene size
-   glm::vec3 sceneCenter(0.0f); 
-   float sceneBottom = 0.0f; 
+   glm::vec3 sceneCenter(0.0f);
+   float sceneBottom = 0.0f;
    float sceneRadius = 100.0f; // half of the bounding box diagonal
-   float sceneLift = 0.0f; // extra heght set with [u]/[j]
+   float sceneLift = 0.0f; // extra height set with [u]/[j]
    glm::mat4 sceneCorrection(1.0f); // moves the scene above the plane
 
    // Settings proportional to the scene size
-   float moveSpeed, zoomStep, minZoom, liftStep, lightStep; 
-   float viewDistance, nearPlane, farPlane, fixedDistance, planeSize, shadowOffset; 
+   float moveSpeed, zoomStep, minZoom, liftStep, lightStep;
+   float viewDistance, nearPlane, farPlane, fixedDistance, planeSize, shadowOffset;
 
    // Cameras
    Eng::camera *cameras[NR_OF_MODES] = {};
@@ -74,16 +73,27 @@ namespace {
 
    Eng::light *defaultLight = nullptr;
 
+   // Movable light
+   Eng::light *movableLight = nullptr;
+   glm::vec3 lampPosition(0.0f);
+   float lampIntensity = 0.5f;
+
+   /** Places the movable light at its current position */
+   void updateMovableLight()
+   {
+      movableLight->setMatrix(glm::translate(glm::mat4(1.0f), lampPosition));
+   }
+
    /** Centers the scene on the origin and puts its lowest point just above the plane, plus the extra lift */
    void updateSceneCorrection()
    {
-      sceneCorrection = glm::translate(glm::mat4(1.0f), glm::vec3(-sceneCenter.x, -sceneBottom + 2.0f * shadowOffset + sceneLift, -sceneCenter.z)); 
+      sceneCorrection = glm::translate(glm::mat4(1.0f), glm::vec3(-sceneCenter.x, -sceneBottom + 2.0f * shadowOffset + sceneLift, -sceneCenter.z));
    }
 
    /** Derives distances, clipping planes and speeds from the bounding box of the scene  */
    void fitToScene(Eng::node *root)
    {
-      glm::vec3 bboxMin, bboxMax; 
+      glm::vec3 bboxMin, bboxMax;
 
       if (Eng::Base::getInstance().getBoundingBox(root, bboxMin, bboxMax))
       {
@@ -92,22 +102,24 @@ namespace {
          sceneRadius = glm::max(glm::length(bboxMax - bboxMin) * 0.5f, 0.001f);
       }
 
-      // Distance at which the boudning sphere fills a 45 degrees field of view
-      viewDistance = sceneRadius / glm::sin(glm::radians(45.0f / 2.0f)); 
-      planeSize = sceneRadius * 4.0f; 
+      // Distance at which the bounding sphere fills a 45 degrees field of view
+      viewDistance = sceneRadius / glm::sin(glm::radians(45.0f / 2.0f));
+      planeSize = sceneRadius * 4.0f;
 
       // Near as far as possible and far as close as possible
-      nearPlane = sceneRadius * 0.01f; 
+      nearPlane = sceneRadius * 0.01f;
       farPlane = (viewDistance + planeSize) * 2.0f;
-      fixedDistance = sceneRadius * 4.0f; 
+      fixedDistance = sceneRadius * 4.0f;
 
       // Speeds and steps
-      moveSpeed = sceneRadius * 0.02f; 
-      zoomStep = sceneRadius * 0.05f; 
-      minZoom = sceneRadius * 0.05; 
-      liftStep = sceneRadius + 0.02f; 
-      lightStep = sceneRadius * 0.02f; 
-      shadowOffset = sceneBottom * 0.002f; 
+      moveSpeed = sceneRadius * 0.02f;
+      zoomStep = sceneRadius * 0.05f;
+      minZoom = sceneRadius * 0.05f;
+      liftStep = sceneRadius * 0.02f;
+      lightStep = sceneRadius * 0.02f;
+      shadowOffset = sceneRadius * 0.002f;
+
+      lampPosition = glm::vec3(sceneRadius * 0.5f, sceneRadius * 1.5f, sceneRadius * 0.5f);
 
       updateSceneCorrection();
    }
@@ -222,17 +234,19 @@ namespace {
          lines.push_back("[r] reset viewpoint");
          lines.push_back("[u/j] move the scene up/down");
          lines.push_back("[w/a/s/d] move, [q/e] down/up (free camera)");
-         lines.push_back("[mouse drag/arrows] rotate, [wheel/+/-/pg up/pg down] zoom");
+         lines.push_back("[mouse drag] rotate, [wheel/+/-] zoom");
          lines.push_back(std::string("[l] wireframe ") + (wireframe ? "on" : "off"));
          lines.push_back(std::string("[g] shading: ") + (flatShading ? "flat" : "Gouraud"));
          lines.push_back(std::string("[b] face culling ") + (culling ? "on" : "off"));
          lines.push_back(std::string("[o] shadows ") + (shadows ? "on" : "off"));
          lines.push_back(std::string("[k] default light ") + (defaultLight->isEnabled() ? "on" : "off"));
+         lines.push_back(std::string("[m] movable light ") + (movableLight->isEnabled() ? "on" : "off"));
+         lines.push_back("[arrows/pg up/pg down] move light, [F1-F10] light intensity");
          lines.push_back(std::string("[f] texture filtering: ") + filterNames[filtering]);
          lines.push_back(std::string("[i] anisotropic filtering ") + (anisotropic ? "on" : "off"));
       }
 
-      lines.push_back(std::string("[h]") + (showHelp ? "hide" : "show") + "help");
+      lines.push_back(std::string("[h]") + (showHelp ? " hide" : " show") + " help");
 
       float y = 5.0f;
 
@@ -320,21 +334,38 @@ void keyboardCallback(unsigned char key, int mouseX, int mouseY)
       sceneLift -= liftStep;
       updateSceneCorrection();
       break;
+
+   case 'm':
+      movableLight->setEnabled(!movableLight->isEnabled());
+      break;
    }
 }
 
-/** Special keys callback: arrows rotate camera, up/down zoom */
+/** Special keys callback: F1-F10 set the intensity of the movable light, arrows and page up/down move it */
 void specialCallback(int key, int mouseX, int mouseY)
 {
+   // F1..F10 -> intensity of the movable light
+   if (key >= Eng::KEY_F1 && key <= Eng::KEY_F10)
+   {
+      lampIntensity = (float)(key - Eng::KEY_F1) / 10.0f;
+      glm::vec4 color(lampIntensity, lampIntensity, lampIntensity, 1.0f);
+      movableLight->setDiffuse(color);
+      movableLight->setSpecular(color);
+      return;
+   }
+
    switch (key)
    {
-   case Eng::KEY_UP:        rotateCamera(0.0f, rotationSpeed); break;
-   case Eng::KEY_DOWN:      rotateCamera(0.0f, -rotationSpeed); break;
-   case Eng::KEY_LEFT:      rotateCamera(rotationSpeed, 0.0f); break;
-   case Eng::KEY_RIGHT:     rotateCamera(-rotationSpeed, 0.0f); break;
-   case Eng::KEY_PAGE_UP:   zoomCamera(zoomStep); break;
-   case Eng::KEY_PAGE_DOWN: zoomCamera(-zoomStep); break;
+   case Eng::KEY_UP:        lampPosition.z -= lightStep; break;
+   case Eng::KEY_DOWN:      lampPosition.z += lightStep; break;
+   case Eng::KEY_LEFT:      lampPosition.x -= lightStep; break;
+   case Eng::KEY_RIGHT:     lampPosition.x += lightStep; break;
+   case Eng::KEY_PAGE_UP:   lampPosition.y += lightStep; break;
+   case Eng::KEY_PAGE_DOWN: lampPosition.y -= lightStep; break;
+   default: return;
    }
+
+   updateMovableLight();
 }
 
 /** Mouse callback: left button on/off dragging, wheel zooms */
@@ -425,6 +456,27 @@ int main(int argc, char *argv[])
    headLight.setSpecular(glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
    defaultLight = &headLight;
 
+   // Ground plane under the scene
+   Eng::material groundMaterial("GroundMaterial");
+   groundMaterial.setAmbient(glm::vec4(0.2f, 0.2f, 0.2f, 1.0f));
+   groundMaterial.setDiffuse(glm::vec4(0.6f, 0.6f, 0.6f, 1.0f));
+   groundMaterial.setSpecular(glm::vec4(0.3f, 0.3f, 0.3f, 1.0f));
+   groundMaterial.setShininess(64.0f);
+
+   Eng::mesh ground("Ground");
+   ground.makeGrid(planeSize, 64);
+   ground.setMaterial(&groundMaterial);
+
+   // Movable light, with a small emissive sphere showing its position
+   Eng::omni_light lamp("MovableLight");
+   lamp.setAmbient(glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
+   lamp.setDiffuse(glm::vec4(lampIntensity, lampIntensity, lampIntensity, 1.0f));
+   lamp.setSpecular(glm::vec4(lampIntensity, lampIntensity, lampIntensity, 1.0f));
+   lamp.setMarkerRadius(sceneRadius * 0.015f);
+
+   movableLight = &lamp;
+   updateMovableLight();
+
    Eng::list renderList("FrameList");
 
    while (eng.isRunning())
@@ -432,7 +484,9 @@ int main(int argc, char *argv[])
       eng.clearWindow();
 
       renderList.clear();
-      renderList.pass(defaultLight, cameras[currentMode]->getMatrix());
+      renderList.pass(defaultLight, cameras[currentMode]->getMatrix()); // GL_LIGHT0, on the camera
+      renderList.pass(movableLight); // GL_LIGHT1, moved with the keys
+      renderList.pass(&ground);
       renderList.pass(root, sceneCorrection);
       eng.render(*cameras[currentMode], renderList);
 

@@ -40,7 +40,7 @@ public:
    /** Sets the specular color (RGBA) */
    void setSpecular(const glm::vec4 &specular);
 
-   /** Sets the OpenGL light slot used by this light (0 to MAX_LIGHTS - 1) */
+   /** Sets the OpenGL light slot used by this light (0 to MAX_LIGHTS - 1, or -1 for no slot) */
    void setLightNumber(int number);
 
    /** Turns the light on or off */
@@ -140,6 +140,9 @@ public:
    /** Returns the attenuation factors: x = constant, y = linear, z = quadratic */
    const glm::vec3 &getAttenuation() const;
 
+   /** Sets the radius of the small emissive sphere drawn at the light position, also when the light is off (0 = no sphere) */
+   void setMarkerRadius(float radius);
+
    using node::render;
 
    /** Sets up the light in its slot (see light::render()) */
@@ -150,6 +153,7 @@ public:
 
 private:
    glm::vec3 attenuation; ///< constant, linear and quadratic attenuation factors
+   float markerRadius{ 0.0f }; ///< radius of the sphere showing the light position (0 = not drawn)
 };
 
 /** Point light that emits only inside a cone around a direction */

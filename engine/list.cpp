@@ -70,9 +70,12 @@ bool ENG_API Eng::list::render(const glm::mat4 &C)
 
       if (auto *l = dynamic_cast<light *>(inst.nodePtr))
       {
-         if (!l->isEnabled() || nextSlot >= light::MAX_LIGHTS)
-            continue;   // turned off, or no more slots available
-         l->setLightNumber(nextSlot++);
+         // Lights turned off, or beyond the available slots, get no slot: they are still rendered
+         // (to draw their marker), but they do not set up any OpenGL light
+         if (l->isEnabled() && nextSlot < light::MAX_LIGHTS)
+            l->setLightNumber(nextSlot++);
+         else
+            l->setLightNumber(-1);
       }
 
       inst.nodePtr->render(C, inst.nodeWorldMatrix);

@@ -118,6 +118,48 @@ void ENG_API Eng::mesh::makeCube(float size)
    updateBoundingBox();
 }
 
+void ENG_API Eng::mesh::makeGrid(float size, int tessellation)
+{
+   if (tessellation < 1)
+      tessellation = 1;
+
+   // Starting coordinates and step size
+   float startX = -size / 2.0f;
+   float startZ = size / 2.0f;
+   float cellSize = size / (float)tessellation;
+   unsigned int row = (unsigned int)tessellation + 1;
+
+   std::vector<glm::vec3> gridVertices, gridNormals;
+   std::vector<glm::vec2> gridTexCoords;
+   std::vector<unsigned int> gridFaces;
+
+   // One vertex for each grid corner, row by row from +Z to -Z
+   for (int curZ = 0; curZ <= tessellation; curZ++)
+      for (int curX = 0; curX <= tessellation; curX++)
+      {
+         gridVertices.push_back(glm::vec3(startX + curX * cellSize, 0.0f, startZ - curZ * cellSize));
+         gridNormals.push_back(glm::vec3(0.0f, 1.0f, 0.0f));
+         gridTexCoords.push_back(glm::vec2((float)curX / tessellation, (float)curZ / tessellation));
+      }
+
+   // Two counter-clockwise triangles for each cell (seen from above)
+   for (int curZ = 0; curZ < tessellation; curZ++)
+      for (int curX = 0; curX < tessellation; curX++)
+      {
+         unsigned int v0 = curZ * row + curX; // (x, z)
+         unsigned int v1 = v0 + 1;            // (x + step, z)
+         unsigned int v2 = v0 + row;          // (x, z - step)
+         unsigned int v3 = v2 + 1;            // (x + step, z - step)
+
+         gridFaces.insert(gridFaces.end(), { v0, v1, v2, v2, v1, v3 });
+      }
+
+   setVertices(gridVertices);
+   setNormals(gridNormals);
+   setTexCoords(gridTexCoords);
+   setFaces(gridFaces);
+}
+
 bool ENG_API Eng::mesh::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    if (vertices.empty() || faces.empty())

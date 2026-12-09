@@ -163,6 +163,10 @@ struct Eng::Base::Reserved
       glDisable(GL_TEXTURE_2D);
       glColor3f(0.05f, 0.05f, 0.05f);
 
+      // Flattened triangles have no meaningful winding: draw all of them
+      GLboolean culling = glIsEnabled(GL_CULL_FACE);
+      glDisable(GL_CULL_FACE);
+
       for (const auto &inst : lst.getInstances())
       {
          auto *m = dynamic_cast<Eng::mesh *>(inst.nodePtr);
@@ -170,6 +174,8 @@ struct Eng::Base::Reserved
             m->renderGeometry(view * flatten * inst.nodeWorldMatrix);
       }
 
+      if (culling)
+         glEnable(GL_CULL_FACE);
       glEnable(GL_LIGHTING);
    }
 

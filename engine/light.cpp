@@ -119,6 +119,7 @@ ENG_API Eng::omni_light::omni_light(const std::string &name, int lightNumber)
 
 void ENG_API Eng::omni_light::setAttenuation(const glm::vec3 &attenuation) { this->attenuation = attenuation; }
 const glm::vec3 ENG_API &Eng::omni_light::getAttenuation() const { return attenuation; }
+void ENG_API Eng::omni_light::setMarkerRadius(float radius) { this->markerRadius = radius; }
 
 void ENG_API Eng::omni_light::setupLight(const glm::mat4 &parentMatrix)
 {
@@ -145,6 +146,18 @@ void ENG_API Eng::omni_light::setupLight(const glm::mat4 &parentMatrix)
 
 bool ENG_API Eng::omni_light::render(const glm::mat4 &C, const glm::mat4 &M)
 {
+   // Small emissive sphere showing the light position, drawn also when the light is off
+   if (markerRadius > 0.0f)
+   {
+      glMatrixMode(GL_MODELVIEW);
+      glLoadMatrixf(glm::value_ptr(C * M));
+
+      glDisable(GL_TEXTURE_2D);
+      glMaterialfv(GL_FRONT_AND_BACK, GL_EMISSION, glm::value_ptr(glm::vec4(1.0f)));
+      glutSolidSphere(markerRadius, 8, 8);
+      glMaterialfv(GL_FRONT_AND_BACK, GL_EMISSION, glm::value_ptr(glm::vec4(0.0f)));
+   }
+
    setupLight(C * M);
    return true;
 }

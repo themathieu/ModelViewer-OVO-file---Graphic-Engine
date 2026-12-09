@@ -77,6 +77,14 @@ public:
     */
    void makeCube(float size = 1.0f);
 
+   /**
+    * Replaces the geometry with a square grid on the XZ plane, centered at the origin and facing up (+Y).
+    * The grid is split into many small triangles, so that per-vertex lighting can show the light spots.
+    * @param size edge length of the grid
+    * @param tessellation number of cells on each side
+    */
+   void makeGrid(float size, int tessellation);
+
    using node::render;
 
    /**
