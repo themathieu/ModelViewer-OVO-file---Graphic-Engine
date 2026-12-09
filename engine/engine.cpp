@@ -18,6 +18,7 @@
 #endif
 #include <GL/freeglut.h>
 #include <FreeImage.h>
+#include "ovo.h"
 #include <filesystem>
 #include <cstdio>
 #include <cstring>
@@ -32,94 +33,6 @@ static_assert(Eng::KEY_LEFT == GLUT_KEY_LEFT && Eng::KEY_INSERT == GLUT_KEY_INSE
 static_assert(Eng::MOUSE_LEFT_BUTTON == GLUT_LEFT_BUTTON && Eng::MOUSE_RIGHT_BUTTON == GLUT_RIGHT_BUTTON, "mouse button codes differ from FreeGLUT");
 static_assert(Eng::MOUSE_DOWN == GLUT_DOWN && Eng::MOUSE_UP == GLUT_UP, "mouse state codes differ from FreeGLUT");
 
- // OVO
-namespace {
-
-   /** Chunk ids of the OVO file format */
-   class OvObject
-   {
-   public:
-      enum class Type : int
-      {
-         // Foundation types:
-         OBJECT = 0,
-         NODE,
-         OBJECT2D,
-         OBJECT3D,
-         LIST,
-
-         // Derived classes:
-         BUFFER,
-         SHADER,
-         TEXTURE,
-         FILTER,
-         MATERIAL,
-         FBO,
-         QUAD,
-         BOX,
-         SKYBOX,
-         FONT,
-         CAMERA,
-         LIGHT,
-         BONE,
-         MESH,
-         SKINNED,
-         INSTANCED,
-         PIPELINE,
-         EMITTER,
-
-         // Animation type:
-         ANIM,
-
-         // Physics related:
-         PHYSICS,
-
-         // Terminator:
-         LAST,
-      };
-   };
-
-   /** Light subtypes of the OVO file format */
-   class OvLight
-   {
-   public:
-      enum class Subtype : int
-      {
-         // Foundation types:
-         OMNI = 0,
-         DIRECTIONAL,
-         SPOT,
-
-         // Terminator:
-         LAST,
-      };
-   };
-
-   /** Mesh physics properties, as stored in the file */
-   struct PhysProps
-   {
-      unsigned char type;
-      unsigned char contCollisionDetection;
-      unsigned char collideWithRBodies;
-      unsigned char hullType;
-
-      // Vector data
-      glm::vec3 massCenter;
-
-      // Mesh properties
-      float mass;
-      float staticFriction;
-      float dynamicFriction;
-      float bounciness;
-      float linearDamping;
-      float angularDamping;
-      unsigned int nrOfHulls;
-      unsigned int _pad;
-
-      void *physObj;
-      void *hull;
-   };
-} // end of anonymous namespace
 
 // RESERVED
 struct Eng::Base::Reserved
@@ -468,9 +381,9 @@ Eng::node *Eng::Base::Reserved::loadNode(unsigned int chunkId, const char *data,
       position += sizeof(unsigned char);
       if (hasPhysics)
       {
-         PhysProps mp;
-         memcpy(&mp, data + position, sizeof(PhysProps));
-         position += sizeof(PhysProps);
+         OvMesh::PhysProps mp;
+         memcpy(&mp, data + position, sizeof(OvMesh::PhysProps));
+         position += sizeof(OvMesh::PhysProps);
 
          // Custom hulls
          for (unsigned int c = 0; c < mp.nrOfHulls; c++)

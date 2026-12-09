@@ -106,6 +106,7 @@
     <ClInclude Include="material.h" />
     <ClInclude Include="mesh.h" />
     <ClInclude Include="list.h" />
+    <ClInclude Include="ovo.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Makefile" />
