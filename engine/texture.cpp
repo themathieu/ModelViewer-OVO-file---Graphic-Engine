@@ -24,6 +24,14 @@
 #define GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT    0x84FF
 #endif
 
+// BGR(A) pixel formats (FreeImage stores pixels in BGR order):
+#ifndef GL_BGR_EXT
+#define GL_BGR_EXT                           0x80E0
+#endif
+#ifndef GL_BGRA_EXT
+#define GL_BGRA_EXT                          0x80E1
+#endif
+
 namespace {
 
    int maxAnisotropy = 0; // 0 when unsupported

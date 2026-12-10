@@ -8,7 +8,7 @@ CFLAGS = -Wall -std=c++20 -fexceptions
 RCFLAGS = 
 RESINC = 
 LIBDIR = 
-LIB = -lengine -lGL -lglut
+LIB = -lengine
 LDFLAGS = 
 
 INC_DEBUG = $(INC)
@@ -17,7 +17,7 @@ RESINC_DEBUG = $(RESINC)
 RCFLAGS_DEBUG = $(RCFLAGS)
 LIBDIR_DEBUG = $(LIBDIR) -L../engine/bin/Debug
 LIB_DEBUG = $(LIB)
-LDFLAGS_DEBUG = $(LDFLAGS)
+LDFLAGS_DEBUG = $(LDFLAGS) -Wl,-rpath,'$$ORIGIN/../../../engine/bin/Debug'
 OBJDIR_DEBUG = obj/Debug
 DEP_DEBUG = 
 OUT_DEBUG = bin/Debug/client
@@ -28,7 +28,7 @@ RESINC_RELEASE = $(RESINC)
 RCFLAGS_RELEASE = $(RCFLAGS)
 LIBDIR_RELEASE = $(LIBDIR) -L../engine/bin/Release
 LIB_RELEASE = $(LIB)
-LDFLAGS_RELEASE = $(LDFLAGS) -s
+LDFLAGS_RELEASE = $(LDFLAGS) -s -Wl,-rpath,'$$ORIGIN/../../../engine/bin/Release'
 OBJDIR_RELEASE = obj/Release
 DEP_RELEASE = 
 OUT_RELEASE = bin/Release/client

@@ -8,6 +8,8 @@
 		<Build>
 			<Target title="Debug">
 				<Option output="bin/Debug/client" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="." />
+				<Option parameters="../scene/simple3dScene.ovo" />
 				<Option object_output="obj/Debug/" />
 				<Option type="1" />
 				<Option compiler="gcc" />
@@ -16,11 +18,14 @@
 					<Add option="-D_DEBUG" />
 				</Compiler>
 				<Linker>
+					<Add option="-Wl,-rpath,$(PROJECT_DIR)../engine/bin/Debug" />
 					<Add directory="../engine/bin/Debug" />
 				</Linker>
 			</Target>
 			<Target title="Release">
 				<Option output="bin/Release/client" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="." />
+				<Option parameters="../scene/simple3dScene.ovo" />
 				<Option object_output="obj/Release/" />
 				<Option type="1" />
 				<Option compiler="gcc" />
@@ -29,6 +34,7 @@
 				</Compiler>
 				<Linker>
 					<Add option="-s" />
+					<Add option="-Wl,-rpath,$(PROJECT_DIR)../engine/bin/Release" />
 					<Add directory="../engine/bin/Release" />
 				</Linker>
 			</Target>
