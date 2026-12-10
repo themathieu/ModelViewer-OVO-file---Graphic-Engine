@@ -193,7 +193,7 @@ namespace {
       }
       else if (currentMode == ORBIT)
       {
-         angleX -= yaw;
+         angleY -= yaw;
          angleX = glm::clamp(angleX - pitch, -89.0f, 89.0f);
          updateOrbitCamera();
       }
