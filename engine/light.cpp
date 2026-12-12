@@ -96,14 +96,12 @@ void ENG_API Eng::directional_light::setupLight(const glm::mat4 &parentMatrix)
    GLenum glLightId = GL_LIGHT0 + lightNumber;
 
    glMatrixMode(GL_MODELVIEW);
-   glPushMatrix();
    glLoadMatrixf(glm::value_ptr(parentMatrix));
 
    // w = 0 -> light at infinity: GL_POSITION holds the vector L (surface -> light),
    // i.e. the opposite of the direction in which the light shines
    glm::vec4 toLight(-direction, 0.0f);
    glLightfv(glLightId, GL_POSITION, glm::value_ptr(toLight));
-   glPopMatrix();
 }
 
 bool ENG_API Eng::directional_light::render(const glm::mat4 &C, const glm::mat4 &M)
@@ -131,7 +129,6 @@ void ENG_API Eng::omni_light::setupLight(const glm::mat4 &parentMatrix)
    GLenum glLightId = GL_LIGHT0 + lightNumber;
 
    glMatrixMode(GL_MODELVIEW);
-   glPushMatrix();
    glLoadMatrixf(glm::value_ptr(parentMatrix));
 
    glm::vec4 pos(0.0f, 0.0f, 0.0f, 1.0f);
@@ -140,8 +137,6 @@ void ENG_API Eng::omni_light::setupLight(const glm::mat4 &parentMatrix)
    glLightf(glLightId, GL_CONSTANT_ATTENUATION, attenuation.x);
    glLightf(glLightId, GL_LINEAR_ATTENUATION, attenuation.y);
    glLightf(glLightId, GL_QUADRATIC_ATTENUATION, attenuation.z);
-
-   glPopMatrix();
 }
 
 bool ENG_API Eng::omni_light::render(const glm::mat4 &C, const glm::mat4 &M)
@@ -185,7 +180,6 @@ void ENG_API Eng::spot_light::setupLight(const glm::mat4 &parentMatrix)
    GLenum glLightId = GL_LIGHT0 + lightNumber;
 
    glMatrixMode(GL_MODELVIEW);
-   glPushMatrix();
    glLoadMatrixf(glm::value_ptr(parentMatrix));
 
    glm::vec4 pos(0.0f, 0.0f, 0.0f, 1.0f);
@@ -193,8 +187,6 @@ void ENG_API Eng::spot_light::setupLight(const glm::mat4 &parentMatrix)
    glLightfv(glLightId, GL_SPOT_DIRECTION, glm::value_ptr(direction));
    glLightf(glLightId, GL_SPOT_CUTOFF, cutoff);
    glLightf(glLightId, GL_SPOT_EXPONENT, exponent);
-
-   glPopMatrix();
 }
 
 bool ENG_API Eng::spot_light::render(const glm::mat4 &C, const glm::mat4 &M)
