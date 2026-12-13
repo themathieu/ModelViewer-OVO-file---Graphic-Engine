@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Graphics Engine: Eng::light Class Reference</title>
+<title>Graphics Engine group 3: Eng::light Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -22,7 +22,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">My Graphics Engine<span id="projectnumber">&#160;2026</span>
+   <div id="projectname">Graphics Engine group 3<span id="projectnumber">&#160;2026</span>
    </div>
    <div id="projectbrief">A graphics engine developed for the computer graphics course at SUPSI</div>
   </td>
@@ -107,6 +107,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 
+<p>Abstract light source: a node that sets up one of the OpenGL fixed-pipeline lights (GL_LIGHT0..7). The light is placed in the scene by its world matrix; the slot is assigned by the render list each frame.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="light_8h_source.html">light.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for Eng::light:</div>
@@ -114,11 +117,11 @@ Inheritance diagram for Eng::light:</div>
  <div class="center">
   <img src="class_eng_1_1light.png" usemap="#Eng_3A_3Alight_map" alt=""/>
   <map id="Eng_3A_3Alight_map" name="Eng_3A_3Alight_map">
-<area href="class_eng_1_1node.html" alt="Eng::node" shape="rect" coords="139,56,268,80"/>
-<area href="class_eng_1_1object.html" alt="Eng::object" shape="rect" coords="139,0,268,24"/>
-<area href="class_eng_1_1directional__light.html" alt="Eng::directional_light" shape="rect" coords="0,168,129,192"/>
-<area href="class_eng_1_1omni__light.html" alt="Eng::omni_light" shape="rect" coords="139,168,268,192"/>
-<area href="class_eng_1_1spot__light.html" alt="Eng::spot_light" shape="rect" coords="278,168,407,192"/>
+<area href="class_eng_1_1node.html" title="Node of the scene graph: has a local transformation matrix, a parent and a list of children...." alt="Eng::node" shape="rect" coords="139,56,268,80"/>
+<area href="class_eng_1_1object.html" title="Base abstract class of every element of the engine (nodes, materials, textures). Each object receives..." alt="Eng::object" shape="rect" coords="139,0,268,24"/>
+<area href="class_eng_1_1directional__light.html" title="Directional light: a light at infinite distance, whose rays are all parallel. It has no position,..." alt="Eng::directional_light" shape="rect" coords="0,168,129,192"/>
+<area href="class_eng_1_1omni__light.html" title="Omnidirectional light: point light that emits in every direction from its position,..." alt="Eng::omni_light" shape="rect" coords="139,168,268,192"/>
+<area href="class_eng_1_1spot__light.html" title="Spot light: emits only inside a cone around a direction." alt="Eng::spot_light" shape="rect" coords="278,168,407,192"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -148,16 +151,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a42518861c14683db218548d2b4e37903 pub_methods_class_eng_1_1node" id="r_a42518861c14683db218548d2b4e37903"><td class="memItemLeft">const glm::mat4 &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a42518861c14683db218548d2b4e37903">getMatrix</a> () const</td></tr>
 <tr class="memitem:ab53120531242bb10eecbd8479754d86e pub_methods_class_eng_1_1node" id="r_ab53120531242bb10eecbd8479754d86e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#ab53120531242bb10eecbd8479754d86e">setMatrix</a> (const glm::mat4 &amp;matrix)</td></tr>
 <tr class="memitem:a926db70edd919f9c44fde6d23c01b381 pub_methods_class_eng_1_1node" id="r_a926db70edd919f9c44fde6d23c01b381"><td class="memItemLeft">glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a926db70edd919f9c44fde6d23c01b381">getWorldMatrix</a> () const</td></tr>
-<tr class="memitem:aa905a7db6881109320284ccd834e6d1e pub_methods_class_eng_1_1node" id="r_aa905a7db6881109320284ccd834e6d1e"><td class="memItemLeft">glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#aa905a7db6881109320284ccd834e6d1e">getFinalMatrix</a> () const</td></tr>
 <tr class="memitem:a4476c16314595df04ade5030f00584d6 pub_methods_class_eng_1_1node" id="r_a4476c16314595df04ade5030f00584d6"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a4476c16314595df04ade5030f00584d6">getParent</a> () const</td></tr>
 <tr class="memitem:af5ce0581735b3a69772ad5c02b2d4938 pub_methods_class_eng_1_1node" id="r_af5ce0581735b3a69772ad5c02b2d4938"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#af5ce0581735b3a69772ad5c02b2d4938">addChild</a> (<a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *child)</td></tr>
 <tr class="memitem:ac300a361ce14c2dd81bfc4e1bdcbf61a pub_methods_class_eng_1_1node" id="r_ac300a361ce14c2dd81bfc4e1bdcbf61a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#ac300a361ce14c2dd81bfc4e1bdcbf61a">removeChild</a> (<a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *child)</td></tr>
 <tr class="memitem:aa7230c14bc20eb1a5499db3225de7470 pub_methods_class_eng_1_1node" id="r_aa7230c14bc20eb1a5499db3225de7470"><td class="memItemLeft">unsigned int&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#aa7230c14bc20eb1a5499db3225de7470">getNumberOfChildren</a> () const</td></tr>
-<tr class="memitem:adf3d9f6b957df7b53fdd04c5ba1b0eb8 pub_methods_class_eng_1_1node" id="r_adf3d9f6b957df7b53fdd04c5ba1b0eb8"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#adf3d9f6b957df7b53fdd04c5ba1b0eb8">getChild</a> (unsigned int i) const</td></tr>
 <tr class="memitem:a9029376cc69e30a39178c0e82c8511d5 pub_methods_class_eng_1_1node" id="r_a9029376cc69e30a39178c0e82c8511d5"><td class="memItemLeft">const std::vector&lt; <a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> * &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a9029376cc69e30a39178c0e82c8511d5">getChildren</a> () const</td></tr>
-<tr class="memitem:af0b3add33f495c84df6126b733964408 pub_methods_class_eng_1_1node" id="r_af0b3add33f495c84df6126b733964408"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#af0b3add33f495c84df6126b733964408">find</a> (const std::string &amp;name)</td></tr>
 <tr class="memitem:ab59d7cdce9167cc5c90d9dfe999f003b pub_methods_class_eng_1_1node" id="r_ab59d7cdce9167cc5c90d9dfe999f003b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#ab59d7cdce9167cc5c90d9dfe999f003b">render</a> (const glm::mat4 &amp;C, const glm::mat4 &amp;M) override</td></tr>
-<tr class="memitem:abe505517320d3344cc8a8c259fe44882 pub_methods_class_eng_1_1node" id="r_abe505517320d3344cc8a8c259fe44882"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#abe505517320d3344cc8a8c259fe44882">render</a> (const glm::mat4 &amp;parentMatrix)</td></tr>
 <tr class="inherit_header pub_methods_class_eng_1_1object"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_eng_1_1object.html">Eng::object</a></td></tr>
 <tr class="memitem:a888d681ade31d30883c44cb846dcd31b pub_methods_class_eng_1_1object" id="r_a888d681ade31d30883c44cb846dcd31b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1object.html#a888d681ade31d30883c44cb846dcd31b">object</a> (const std::string &amp;name=&quot;&quot;)</td></tr>
 <tr class="memitem:a4a58f7968a381f62081a922ca69aa2ff pub_methods_class_eng_1_1object" id="r_a4a58f7968a381f62081a922ca69aa2ff"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1object.html#a4a58f7968a381f62081a922ca69aa2ff">~object</a> ()=default</td></tr>
@@ -196,10 +195,10 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a1c81e6e85f9e7d4b3ba9aafa3d8b4f16 pro_attribs_class_eng_1_1node" id="r_a1c81e6e85f9e7d4b3ba9aafa3d8b4f16"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a1c81e6e85f9e7d4b3ba9aafa3d8b4f16">parent</a></td></tr>
 <tr class="memdesc:a1c81e6e85f9e7d4b3ba9aafa3d8b4f16 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">parent node (nullptr for the root)  <br /></td></tr>
 <tr class="memitem:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node" id="r_a42fa435627108b0a5b30bde3359384c0"><td class="memItemLeft">std::vector&lt; <a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a42fa435627108b0a5b30bde3359384c0">children</a></td></tr>
-<tr class="memdesc:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">child nodes (not owned)  <br /></td></tr>
+<tr class="memdesc:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">child nodes  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Abstract light source: a node that sets up one of the OpenGL fixed-pipeline lights (GL_LIGHT0..7). The light is placed in the scene by its world matrix; the slot (light number) is assigned by the render list each frame. </p>
+<div class="textblock"><p>Abstract light source: a node that sets up one of the OpenGL fixed-pipeline lights (GL_LIGHT0..7). The light is placed in the scene by its world matrix; the slot is assigned by the render list each frame. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="af5dfce283ccbf6e6b93290b8d64a43f9" name="af5dfce283ccbf6e6b93290b8d64a43f9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af5dfce283ccbf6e6b93290b8d64a43f9">&#9670;&#160;</a></span>light()</h2>
@@ -251,6 +250,7 @@ Protected Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Destructor. </p>
 
 </div>
 </div>
@@ -277,7 +277,7 @@ Protected Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Turns off all the OpenGL lights (GL_LIGHT0 to GL_LIGHT7) </p>
+<p>Turns off all the OpenGL lights (GL_LIGHT0 to GL_LIGHT7). </p>
 
 </div>
 </div>
@@ -295,7 +295,7 @@ Protected Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the ambient color (RGBA) </p>
+<p>Gets the ambient color. </p><dl class="section return"><dt>Returns</dt><dd>ambient color (RGBA) </dd></dl>
 
 </div>
 </div>
@@ -313,7 +313,7 @@ Protected Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the diffuse color (RGBA) </p>
+<p>Gets the diffuse color. </p><dl class="section return"><dt>Returns</dt><dd>diffuse color (RGBA) </dd></dl>
 
 </div>
 </div>
@@ -331,7 +331,7 @@ Protected Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the OpenGL light slot used by this light </p>
+<p>Gets the OpenGL light slot used by this light. </p><dl class="section return"><dt>Returns</dt><dd>light slot (-1 if the light has no slot) </dd></dl>
 
 </div>
 </div>
@@ -349,7 +349,7 @@ Protected Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the specular color (RGBA) </p>
+<p>Gets the specular color. </p><dl class="section return"><dt>Returns</dt><dd>specular color (RGBA) </dd></dl>
 
 </div>
 </div>
@@ -367,7 +367,7 @@ Protected Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns true if the light is on </p>
+<p>Tells whether the light is on. </p><dl class="section return"><dt>Returns</dt><dd>true if the light is on </dd></dl>
 
 </div>
 </div>
@@ -426,7 +426,12 @@ Protected Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the ambient color (RGBA) </p>
+<p>Sets the ambient color. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ambient</td><td>ambient color (RGBA) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -444,7 +449,12 @@ Protected Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the diffuse color (RGBA) </p>
+<p>Sets the diffuse color. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">diffuse</td><td>diffuse color (RGBA) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -462,7 +472,12 @@ Protected Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Turns the light on or off </p>
+<p>Turns the light on or off. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enabled</td><td>true to turn the light on </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -480,7 +495,12 @@ Protected Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the OpenGL light slot used by this light (0 to MAX_LIGHTS - 1) </p>
+<p>Sets the OpenGL light slot used by this light. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">number</td><td>light slot (0 to MAX_LIGHTS - 1, or -1 for no slot) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -498,7 +518,12 @@ Protected Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the specular color (RGBA) </p>
+<p>Sets the specular color. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">specular</td><td>specular color (RGBA) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

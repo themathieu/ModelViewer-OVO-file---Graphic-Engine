@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Graphics Engine: Eng::mesh Class Reference</title>
+<title>Graphics Engine group 3: Eng::mesh Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -22,7 +22,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">My Graphics Engine<span id="projectnumber">&#160;2026</span>
+   <div id="projectname">Graphics Engine group 3<span id="projectnumber">&#160;2026</span>
    </div>
    <div id="projectbrief">A graphics engine developed for the computer graphics course at SUPSI</div>
   </td>
@@ -104,6 +104,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 
+<p>Triangle mesh: a node with vertices, triangle indices, per-vertex normals and texture coordinates, and a material. Rendered with the OpenGL fixed pipeline.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="mesh_8h_source.html">mesh.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for Eng::mesh:</div>
@@ -111,8 +114,8 @@ Inheritance diagram for Eng::mesh:</div>
  <div class="center">
   <img src="class_eng_1_1mesh.png" usemap="#Eng_3A_3Amesh_map" alt=""/>
   <map id="Eng_3A_3Amesh_map" name="Eng_3A_3Amesh_map">
-<area href="class_eng_1_1node.html" alt="Eng::node" shape="rect" coords="0,56,74,80"/>
-<area href="class_eng_1_1object.html" alt="Eng::object" shape="rect" coords="0,0,74,24"/>
+<area href="class_eng_1_1node.html" title="Node of the scene graph: has a local transformation matrix, a parent and a list of children...." alt="Eng::node" shape="rect" coords="0,56,74,80"/>
+<area href="class_eng_1_1object.html" title="Base abstract class of every element of the engine (nodes, materials, textures). Each object receives..." alt="Eng::object" shape="rect" coords="0,0,74,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -135,7 +138,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a08ff200a1605d03d770829a347d74d67" id="r_a08ff200a1605d03d770829a347d74d67"><td class="memItemLeft">const std::vector&lt; glm::vec3 &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a08ff200a1605d03d770829a347d74d67">getNormals</a> () const</td></tr>
 <tr class="memitem:a116f7c321a44f60129acd4fb3ef14928" id="r_a116f7c321a44f60129acd4fb3ef14928"><td class="memItemLeft">const std::vector&lt; glm::vec2 &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a116f7c321a44f60129acd4fb3ef14928">getTexCoords</a> () const</td></tr>
 <tr class="memitem:aa03505aee714ca9fffa541835a7e4ed7" id="r_aa03505aee714ca9fffa541835a7e4ed7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa03505aee714ca9fffa541835a7e4ed7">computeNormals</a> ()</td></tr>
-<tr class="memitem:a5850d0f11f1571e79fdcc2a25ed5e9b5" id="r_a5850d0f11f1571e79fdcc2a25ed5e9b5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5850d0f11f1571e79fdcc2a25ed5e9b5">makeCube</a> (float size=1.0f)</td></tr>
+<tr class="memitem:af88696bfe4ae4bbbbe0dfa59fa60e9b0" id="r_af88696bfe4ae4bbbbe0dfa59fa60e9b0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af88696bfe4ae4bbbbe0dfa59fa60e9b0">makeGrid</a> (float size, int tessellation)</td></tr>
 <tr class="memitem:aedb167d3a36069f7ae8be5b5bdba9018" id="r_aedb167d3a36069f7ae8be5b5bdba9018"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aedb167d3a36069f7ae8be5b5bdba9018">render</a> (const glm::mat4 &amp;C, const glm::mat4 &amp;M) override</td></tr>
 <tr class="memitem:af969d30a3248c53b03cd51b5df4f28cb" id="r_af969d30a3248c53b03cd51b5df4f28cb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af969d30a3248c53b03cd51b5df4f28cb">renderGeometry</a> (const glm::mat4 &amp;modelview) const</td></tr>
 <tr class="memitem:a4a5ab523085fd8665ff073453df05b94" id="r_a4a5ab523085fd8665ff073453df05b94"><td class="memItemLeft">const glm::vec3 &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4a5ab523085fd8665ff073453df05b94">getBoundingBoxMin</a> () const</td></tr>
@@ -150,16 +153,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a42518861c14683db218548d2b4e37903 pub_methods_class_eng_1_1node" id="r_a42518861c14683db218548d2b4e37903"><td class="memItemLeft">const glm::mat4 &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a42518861c14683db218548d2b4e37903">getMatrix</a> () const</td></tr>
 <tr class="memitem:ab53120531242bb10eecbd8479754d86e pub_methods_class_eng_1_1node" id="r_ab53120531242bb10eecbd8479754d86e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#ab53120531242bb10eecbd8479754d86e">setMatrix</a> (const glm::mat4 &amp;matrix)</td></tr>
 <tr class="memitem:a926db70edd919f9c44fde6d23c01b381 pub_methods_class_eng_1_1node" id="r_a926db70edd919f9c44fde6d23c01b381"><td class="memItemLeft">glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a926db70edd919f9c44fde6d23c01b381">getWorldMatrix</a> () const</td></tr>
-<tr class="memitem:aa905a7db6881109320284ccd834e6d1e pub_methods_class_eng_1_1node" id="r_aa905a7db6881109320284ccd834e6d1e"><td class="memItemLeft">glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#aa905a7db6881109320284ccd834e6d1e">getFinalMatrix</a> () const</td></tr>
 <tr class="memitem:a4476c16314595df04ade5030f00584d6 pub_methods_class_eng_1_1node" id="r_a4476c16314595df04ade5030f00584d6"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a4476c16314595df04ade5030f00584d6">getParent</a> () const</td></tr>
 <tr class="memitem:af5ce0581735b3a69772ad5c02b2d4938 pub_methods_class_eng_1_1node" id="r_af5ce0581735b3a69772ad5c02b2d4938"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#af5ce0581735b3a69772ad5c02b2d4938">addChild</a> (<a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *child)</td></tr>
 <tr class="memitem:ac300a361ce14c2dd81bfc4e1bdcbf61a pub_methods_class_eng_1_1node" id="r_ac300a361ce14c2dd81bfc4e1bdcbf61a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#ac300a361ce14c2dd81bfc4e1bdcbf61a">removeChild</a> (<a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *child)</td></tr>
 <tr class="memitem:aa7230c14bc20eb1a5499db3225de7470 pub_methods_class_eng_1_1node" id="r_aa7230c14bc20eb1a5499db3225de7470"><td class="memItemLeft">unsigned int&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#aa7230c14bc20eb1a5499db3225de7470">getNumberOfChildren</a> () const</td></tr>
-<tr class="memitem:adf3d9f6b957df7b53fdd04c5ba1b0eb8 pub_methods_class_eng_1_1node" id="r_adf3d9f6b957df7b53fdd04c5ba1b0eb8"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#adf3d9f6b957df7b53fdd04c5ba1b0eb8">getChild</a> (unsigned int i) const</td></tr>
 <tr class="memitem:a9029376cc69e30a39178c0e82c8511d5 pub_methods_class_eng_1_1node" id="r_a9029376cc69e30a39178c0e82c8511d5"><td class="memItemLeft">const std::vector&lt; <a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> * &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a9029376cc69e30a39178c0e82c8511d5">getChildren</a> () const</td></tr>
-<tr class="memitem:af0b3add33f495c84df6126b733964408 pub_methods_class_eng_1_1node" id="r_af0b3add33f495c84df6126b733964408"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#af0b3add33f495c84df6126b733964408">find</a> (const std::string &amp;name)</td></tr>
 <tr class="memitem:ab59d7cdce9167cc5c90d9dfe999f003b pub_methods_class_eng_1_1node" id="r_ab59d7cdce9167cc5c90d9dfe999f003b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#ab59d7cdce9167cc5c90d9dfe999f003b">render</a> (const glm::mat4 &amp;C, const glm::mat4 &amp;M) override</td></tr>
-<tr class="memitem:abe505517320d3344cc8a8c259fe44882 pub_methods_class_eng_1_1node" id="r_abe505517320d3344cc8a8c259fe44882"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#abe505517320d3344cc8a8c259fe44882">render</a> (const glm::mat4 &amp;parentMatrix)</td></tr>
 <tr class="inherit_header pub_methods_class_eng_1_1object"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_eng_1_1object.html">Eng::object</a></td></tr>
 <tr class="memitem:a888d681ade31d30883c44cb846dcd31b pub_methods_class_eng_1_1object" id="r_a888d681ade31d30883c44cb846dcd31b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1object.html#a888d681ade31d30883c44cb846dcd31b">object</a> (const std::string &amp;name=&quot;&quot;)</td></tr>
 <tr class="memitem:a4a58f7968a381f62081a922ca69aa2ff pub_methods_class_eng_1_1object" id="r_a4a58f7968a381f62081a922ca69aa2ff"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1object.html#a4a58f7968a381f62081a922ca69aa2ff">~object</a> ()=default</td></tr>
@@ -179,7 +178,7 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a1c81e6e85f9e7d4b3ba9aafa3d8b4f16 pro_attribs_class_eng_1_1node" id="r_a1c81e6e85f9e7d4b3ba9aafa3d8b4f16"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a1c81e6e85f9e7d4b3ba9aafa3d8b4f16">parent</a></td></tr>
 <tr class="memdesc:a1c81e6e85f9e7d4b3ba9aafa3d8b4f16 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">parent node (nullptr for the root)  <br /></td></tr>
 <tr class="memitem:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node" id="r_a42fa435627108b0a5b30bde3359384c0"><td class="memItemLeft">std::vector&lt; <a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a42fa435627108b0a5b30bde3359384c0">children</a></td></tr>
-<tr class="memdesc:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">child nodes (not owned)  <br /></td></tr>
+<tr class="memdesc:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">child nodes  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Triangle mesh: a node with vertices, triangle indices, per-vertex normals and texture coordinates, and a material. Rendered with the OpenGL fixed pipeline. </p>
@@ -229,6 +228,7 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Destructor (the material is not owned, so it is not deleted). </p>
 
 </div>
 </div>
@@ -297,7 +297,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Computes smooth per-vertex normals, used when the mesh provides none </p>
+<p>Computes smooth per-vertex normals, used when the mesh provides none. </p>
 
 </div>
 </div>
@@ -315,7 +315,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the maximum corner of the axis-aligned bounding box of the vertices (local coordinates) </p>
+<p>Gets the maximum corner of the axis-aligned bounding box of the vertices. </p><dl class="section return"><dt>Returns</dt><dd>maximum corner (local coordinates) </dd></dl>
 
 </div>
 </div>
@@ -333,7 +333,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the minimum corner of the axis-aligned bounding box of the vertices (local coordinates) </p>
+<p>Gets the minimum corner of the axis-aligned bounding box of the vertices. </p><dl class="section return"><dt>Returns</dt><dd>minimum corner (local coordinates) </dd></dl>
 
 </div>
 </div>
@@ -351,7 +351,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the triangle indices (three per triangle) </p>
+<p>Gets the triangle indices. </p><dl class="section return"><dt>Returns</dt><dd>three vertex indices for each triangle </dd></dl>
 
 </div>
 </div>
@@ -369,7 +369,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the material of the mesh, or nullptr if there is none </p>
+<p>Gets the material of the mesh. </p><dl class="section return"><dt>Returns</dt><dd>material, or nullptr if there is none </dd></dl>
 
 </div>
 </div>
@@ -387,7 +387,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the per-vertex normals </p>
+<p>Gets the per-vertex normals. </p><dl class="section return"><dt>Returns</dt><dd>one normal for each vertex </dd></dl>
 
 </div>
 </div>
@@ -405,7 +405,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the per-vertex texture coordinates </p>
+<p>Gets the per-vertex texture coordinates. </p><dl class="section return"><dt>Returns</dt><dd>one (u, v) pair for each vertex </dd></dl>
 
 </div>
 </div>
@@ -423,27 +423,32 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the vertex positions (local coordinates) </p>
+<p>Gets the vertex positions. </p><dl class="section return"><dt>Returns</dt><dd>vertex positions (local coordinates) </dd></dl>
 
 </div>
 </div>
-<a id="a5850d0f11f1571e79fdcc2a25ed5e9b5" name="a5850d0f11f1571e79fdcc2a25ed5e9b5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5850d0f11f1571e79fdcc2a25ed5e9b5">&#9670;&#160;</a></span>makeCube()</h2>
+<a id="af88696bfe4ae4bbbbe0dfa59fa60e9b0" name="af88696bfe4ae4bbbbe0dfa59fa60e9b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af88696bfe4ae4bbbbe0dfa59fa60e9b0">&#9670;&#160;</a></span>makeGrid()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::mesh::makeCube </td>
+          <td class="memname">void <a class="el" href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::mesh::makeGrid </td>
           <td>(</td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>size</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0f</span></td><td>)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>tessellation</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Replaces the geometry with a cube centered at the origin. Each face has its own 4 vertices, normal and texture coordinates, so the edges stay sharp and every face maps the whole texture. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Replaces the geometry with a square grid on the XZ plane, centered at the origin and facing up (+Y). The grid is split into many small triangles, so that per-vertex lighting can show the light spots. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">size</td><td>edge length of the cube </td></tr>
+    <tr><td class="paramname">size</td><td>edge length of the grid </td></tr>
+    <tr><td class="paramname">tessellation</td><td>number of cells on each side </td></tr>
   </table>
   </dd>
 </dl>
@@ -576,7 +581,12 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the triangles: three vertex indices for each triangle </p>
+<p>Sets the triangles. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">faces</td><td>three vertex indices for each triangle </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -594,7 +604,12 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the material of the mesh (nullptr for a default material); the material is not owned </p>
+<p>Sets the material of the mesh; the material is not owned. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mat</td><td>material to use, or nullptr for the default OpenGL material </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -612,7 +627,12 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the normals, one for each vertex </p>
+<p>Sets the per-vertex normals. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">normals</td><td>one normal for each vertex </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -630,7 +650,12 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the texture coordinates, one pair for each vertex </p>
+<p>Sets the per-vertex texture coordinates. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">texCoords</td><td>one (u, v) pair for each vertex </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -648,7 +673,12 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the vertex positions (local coordinates) and updates the bounding box </p>
+<p>Sets the vertex positions and updates the bounding box. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">vertices</td><td>vertex positions (local coordinates) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

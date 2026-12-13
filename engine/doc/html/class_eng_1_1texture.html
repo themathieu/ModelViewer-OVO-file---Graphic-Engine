@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Graphics Engine: Eng::texture Class Reference</title>
+<title>Graphics Engine group 3: Eng::texture Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -22,7 +22,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">My Graphics Engine<span id="projectnumber">&#160;2026</span>
+   <div id="projectname">Graphics Engine group 3<span id="projectnumber">&#160;2026</span>
    </div>
    <div id="projectbrief">A graphics engine developed for the computer graphics course at SUPSI</div>
   </td>
@@ -106,6 +106,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 
+<p>2D texture loaded from an image file through FreeImage.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="texture_8h_source.html">texture.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for Eng::texture:</div>
@@ -113,7 +116,7 @@ Inheritance diagram for Eng::texture:</div>
  <div class="center">
   <img src="class_eng_1_1texture.png" usemap="#Eng_3A_3Atexture_map" alt=""/>
   <map id="Eng_3A_3Atexture_map" name="Eng_3A_3Atexture_map">
-<area href="class_eng_1_1object.html" alt="Eng::object" shape="rect" coords="0,0,78,24"/>
+<area href="class_eng_1_1object.html" title="Base abstract class of every element of the engine (nodes, materials, textures). Each object receives..." alt="Eng::object" shape="rect" coords="0,0,78,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -131,13 +134,12 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a02c50cb7147c35ddaecb8e97fa51eba3" id="r_a02c50cb7147c35ddaecb8e97fa51eba3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a02c50cb7147c35ddaecb8e97fa51eba3">texture</a> ()</td></tr>
 <tr class="memitem:a50715c48fa221561d44905aa5a479ef4" id="r_a50715c48fa221561d44905aa5a479ef4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a50715c48fa221561d44905aa5a479ef4">texture</a> (const std::string &amp;name)</td></tr>
 <tr class="memitem:a606cfc4ca239bbb419b0a140215b36ac" id="r_a606cfc4ca239bbb419b0a140215b36ac"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#a606cfc4ca239bbb419b0a140215b36ac">~texture</a> ()</td></tr>
 <tr class="memitem:a4bb72514b9c533923838c2ef23733330" id="r_a4bb72514b9c533923838c2ef23733330"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4bb72514b9c533923838c2ef23733330">texture</a> (const texture &amp;)=delete</td></tr>
-<tr class="memitem:af53e13518b76775cc49b66452e2962fa" id="r_af53e13518b76775cc49b66452e2962fa"><td class="memItemLeft"><a class="el" href="#a02c50cb7147c35ddaecb8e97fa51eba3">texture</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af53e13518b76775cc49b66452e2962fa">operator=</a> (const <a class="el" href="#a02c50cb7147c35ddaecb8e97fa51eba3">texture</a> &amp;)=delete</td></tr>
+<tr class="memitem:af53e13518b76775cc49b66452e2962fa" id="r_af53e13518b76775cc49b66452e2962fa"><td class="memItemLeft"><a class="el" href="#a50715c48fa221561d44905aa5a479ef4">texture</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af53e13518b76775cc49b66452e2962fa">operator=</a> (const <a class="el" href="#a50715c48fa221561d44905aa5a479ef4">texture</a> &amp;)=delete</td></tr>
 <tr class="memitem:a482135ac0896fb17cc3490f9421c25f8" id="r_a482135ac0896fb17cc3490f9421c25f8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a482135ac0896fb17cc3490f9421c25f8">texture</a> (texture &amp;&amp;other) noexcept</td></tr>
-<tr class="memitem:aeae12acdec8bc4dcd8ef3dd678c2bc9c" id="r_aeae12acdec8bc4dcd8ef3dd678c2bc9c"><td class="memItemLeft"><a class="el" href="#a02c50cb7147c35ddaecb8e97fa51eba3">texture</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aeae12acdec8bc4dcd8ef3dd678c2bc9c">operator=</a> (<a class="el" href="#a02c50cb7147c35ddaecb8e97fa51eba3">texture</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memitem:aeae12acdec8bc4dcd8ef3dd678c2bc9c" id="r_aeae12acdec8bc4dcd8ef3dd678c2bc9c"><td class="memItemLeft"><a class="el" href="#a50715c48fa221561d44905aa5a479ef4">texture</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aeae12acdec8bc4dcd8ef3dd678c2bc9c">operator=</a> (<a class="el" href="#a50715c48fa221561d44905aa5a479ef4">texture</a> &amp;&amp;other) noexcept</td></tr>
 <tr class="memitem:a8f6febd982dd9df4d639c4c4e3717017" id="r_a8f6febd982dd9df4d639c4c4e3717017"><td class="memItemLeft">unsigned int&#160;</td><td class="memItemRight"><a class="el" href="#a8f6febd982dd9df4d639c4c4e3717017">getTextureId</a> () const</td></tr>
 <tr class="memitem:ad86cba384c2430d1e226d920d4bc4e5d" id="r_ad86cba384c2430d1e226d920d4bc4e5d"><td class="memItemLeft">const std::string &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad86cba384c2430d1e226d920d4bc4e5d">getFilename</a> () const</td></tr>
 <tr class="memitem:a90425733dad888e3ff067e17f5ab9e02" id="r_a90425733dad888e3ff067e17f5ab9e02"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a90425733dad888e3ff067e17f5ab9e02">loadFromFile</a> (const std::string &amp;path)</td></tr>
@@ -147,7 +149,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae4b3e64b4dccf5afa9ad8ef67fd8cd87" id="r_ae4b3e64b4dccf5afa9ad8ef67fd8cd87"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae4b3e64b4dccf5afa9ad8ef67fd8cd87">isAnisotropic</a> () const</td></tr>
 <tr class="memitem:a9dc1b12ed7eebd2fd1e4764610374d5d" id="r_a9dc1b12ed7eebd2fd1e4764610374d5d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9dc1b12ed7eebd2fd1e4764610374d5d">render</a> ()</td></tr>
 <tr class="memitem:a962ea24bfd1d03b6005604054f391708" id="r_a962ea24bfd1d03b6005604054f391708"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a962ea24bfd1d03b6005604054f391708">render</a> (const glm::mat4 &amp;C, const glm::mat4 &amp;M) override</td></tr>
-<tr class="memitem:abe505517320d3344cc8a8c259fe44882" id="r_abe505517320d3344cc8a8c259fe44882"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#abe505517320d3344cc8a8c259fe44882">render</a> (const glm::mat4 &amp;parentMatrix)</td></tr>
 <tr class="inherit_header pub_methods_class_eng_1_1object"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_eng_1_1object.html">Eng::object</a></td></tr>
 <tr class="memitem:a888d681ade31d30883c44cb846dcd31b pub_methods_class_eng_1_1object" id="r_a888d681ade31d30883c44cb846dcd31b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1object.html#a888d681ade31d30883c44cb846dcd31b">object</a> (const std::string &amp;name=&quot;&quot;)</td></tr>
 <tr class="memitem:a4a58f7968a381f62081a922ca69aa2ff pub_methods_class_eng_1_1object" id="r_a4a58f7968a381f62081a922ca69aa2ff"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1object.html#a4a58f7968a381f62081a922ca69aa2ff">~object</a> ()=default</td></tr>
@@ -165,7 +166,7 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:ade07bcc600d21ec0c1831375aad57127" id="r_ade07bcc600d21ec0c1831375aad57127"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ade07bcc600d21ec0c1831375aad57127">unbind</a> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>2D texture loaded from an image file through FreeImage </p>
+<div class="textblock"><p>2D texture loaded from an image file through FreeImage. </p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="afd492bd330f9b530d826b10157a5e41c" name="afd492bd330f9b530d826b10157a5e41c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afd492bd330f9b530d826b10157a5e41c">&#9670;&#160;</a></span>Filter</h2>
@@ -203,26 +204,8 @@ Static Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a02c50cb7147c35ddaecb8e97fa51eba3" name="a02c50cb7147c35ddaecb8e97fa51eba3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02c50cb7147c35ddaecb8e97fa51eba3">&#9670;&#160;</a></span>texture() <span class="overload">[1/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::texture::texture </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Creates an empty texture named "Unnamed_Texture" </p>
-
-</div>
-</div>
 <a id="a50715c48fa221561d44905aa5a479ef4" name="a50715c48fa221561d44905aa5a479ef4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a50715c48fa221561d44905aa5a479ef4">&#9670;&#160;</a></span>texture() <span class="overload">[2/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a50715c48fa221561d44905aa5a479ef4">&#9670;&#160;</a></span>texture() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -266,12 +249,12 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Releases the OpenGL texture (must be called while the OpenGL context is still alive) </p>
+<p>Destructor: releases the OpenGL texture (must be called while the OpenGL context is still alive). </p>
 
 </div>
 </div>
 <a id="a4bb72514b9c533923838c2ef23733330" name="a4bb72514b9c533923838c2ef23733330"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4bb72514b9c533923838c2ef23733330">&#9670;&#160;</a></span>texture() <span class="overload">[3/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bb72514b9c533923838c2ef23733330">&#9670;&#160;</a></span>texture() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -296,7 +279,7 @@ Static Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a id="a482135ac0896fb17cc3490f9421c25f8" name="a482135ac0896fb17cc3490f9421c25f8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a482135ac0896fb17cc3490f9421c25f8">&#9670;&#160;</a></span>texture() <span class="overload">[4/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a482135ac0896fb17cc3490f9421c25f8">&#9670;&#160;</a></span>texture() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -317,7 +300,12 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Move constructor: the OpenGL texture is transferred to the new object </p>
+<p>Move constructor: the OpenGL texture is transferred to the new object. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>texture to move from </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -336,7 +324,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the path of the loaded image file (empty if no image has been loaded) </p>
+<p>Gets the path of the loaded image file. </p><dl class="section return"><dt>Returns</dt><dd>path of the image (empty if no image has been loaded) </dd></dl>
 
 </div>
 </div>
@@ -354,7 +342,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the current minification/magnification filter </p>
+<p>Gets the current minification/magnification filter. </p><dl class="section return"><dt>Returns</dt><dd>current filter </dd></dl>
 
 </div>
 </div>
@@ -372,7 +360,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the OpenGL texture ID (0 if no image has been loaded) </p>
+<p>Gets the OpenGL texture ID. </p><dl class="section return"><dt>Returns</dt><dd>texture ID (0 if no image has been loaded) </dd></dl>
 
 </div>
 </div>
@@ -390,7 +378,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns true if anisotropic filtering is enabled </p>
+<p>Tells whether anisotropic filtering is enabled. </p><dl class="section return"><dt>Returns</dt><dd>true if anisotropic filtering is enabled </dd></dl>
 
 </div>
 </div>
@@ -416,7 +404,7 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Tells whether the GPU supports anisotropic filtering </p>
+<p>Tells whether the GPU supports anisotropic filtering. </p><dl class="section return"><dt>Returns</dt><dd>true if anisotropic filtering is supported </dd></dl>
 
 </div>
 </div>
@@ -454,9 +442,9 @@ Static Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a02c50cb7147c35ddaecb8e97fa51eba3">texture</a> &amp; Eng::texture::operator= </td>
+          <td class="memname"><a class="el" href="#a50715c48fa221561d44905aa5a479ef4">texture</a> &amp; Eng::texture::operator= </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#a02c50cb7147c35ddaecb8e97fa51eba3">texture</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="#a50715c48fa221561d44905aa5a479ef4">texture</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -481,7 +469,7 @@ Static Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="class_eng_1_1texture.html">Eng::texture</a> <a class="el" href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> &amp; Eng::texture::operator= </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a02c50cb7147c35ddaecb8e97fa51eba3">texture</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a50715c48fa221561d44905aa5a479ef4">texture</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -491,12 +479,18 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Move assignment: the current OpenGL texture is released and the other one is transferred </p>
+<p>Move assignment: the current OpenGL texture is released and the other one is transferred. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>texture to move from </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>reference to this texture </dd></dl>
 
 </div>
 </div>
 <a id="a9dc1b12ed7eebd2fd1e4764610374d5d" name="a9dc1b12ed7eebd2fd1e4764610374d5d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9dc1b12ed7eebd2fd1e4764610374d5d">&#9670;&#160;</a></span>render() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a9dc1b12ed7eebd2fd1e4764610374d5d">&#9670;&#160;</a></span>render() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -514,7 +508,7 @@ Static Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a id="a962ea24bfd1d03b6005604054f391708" name="a962ea24bfd1d03b6005604054f391708"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a962ea24bfd1d03b6005604054f391708">&#9670;&#160;</a></span>render() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a962ea24bfd1d03b6005604054f391708">&#9670;&#160;</a></span>render() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -539,43 +533,16 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Same as <a class="el" href="#a9dc1b12ed7eebd2fd1e4764610374d5d">render()</a>: the matrices are not used by a texture </p>
-
-<p>Implements <a class="el" href="class_eng_1_1object.html#a63e216cefd9edd8630b4c7516b8034fe">Eng::object</a>.</p>
-
-</div>
-</div>
-<a id="abe505517320d3344cc8a8c259fe44882" name="abe505517320d3344cc8a8c259fe44882"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abe505517320d3344cc8a8c259fe44882">&#9670;&#160;</a></span>render() <span class="overload">[3/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">virtual bool <a class="el" href="class_eng_1_1object.html#a63e216cefd9edd8630b4c7516b8034fe">Eng::object::render</a> </td>
-          <td>(</td>
-          <td class="paramtype">const glm::mat4 &amp;</td>          <td class="paramname"><span class="paramname"><em>parentMatrix</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Renders the object with an identity world matrix. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Same as <a class="el" href="#a9dc1b12ed7eebd2fd1e4764610374d5d">render()</a>: the matrices are not used by a texture. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">parentMatrix</td><td>inverse of the camera matrix (view matrix) </td></tr>
+    <tr><td class="paramname">C</td><td>inverse of the camera matrix (view matrix) </td></tr>
+    <tr><td class="paramname">M</td><td>world matrix </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true on success, false otherwise </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true on success, false if no image has been loaded </dd></dl>
 
-<p>Reimplemented from <a class="el" href="class_eng_1_1object.html#abe505517320d3344cc8a8c259fe44882">Eng::object</a>.</p>
+<p>Implements <a class="el" href="class_eng_1_1object.html#a63e216cefd9edd8630b4c7516b8034fe">Eng::object</a>.</p>
 
 </div>
 </div>
@@ -593,7 +560,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Enables or disables anisotropic filtering, at the maximum level supported by the GPU </p>
+<p>Enables or disables anisotropic filtering, at the maximum level supported by the GPU. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enabled</td><td>true to enable anisotropic filtering </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -611,7 +583,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the minification/magnification filter (applied immediately if the texture is loaded) </p>
+<p>Sets the minification/magnification filter (applied immediately if the texture is loaded). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">filter</td><td>filter to use </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -637,7 +614,7 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Unbinds any texture and disables texturing </p>
+<p>Unbinds any texture and disables texturing. </p>
 
 </div>
 </div>

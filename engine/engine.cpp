@@ -35,35 +35,46 @@ static_assert(Eng::MOUSE_DOWN == GLUT_DOWN && Eng::MOUSE_UP == GLUT_UP, "mouse s
 
 
 // RESERVED
+
+/**
+ * @brief Base class reserved structure (PIMPL): holds the FreeGLUT/OpenGL state and the loaded scene.
+ */
 struct Eng::Base::Reserved
 {
-   bool initFlag;
-   bool running;
-   int windowId;
-   int width;
-   int height;
-   glm::vec3 backgroundColor;
-   glm::mat4 ortho; // used for text
-   int fps;
-   int frames;
-   bool shadows;
-   float shadowHeight;
-   float shadowOffset; // shadows are lifted above the plane to avoid z-fighting
+   // Flags and window:
+   bool initFlag;             ///< true after a successful init()
+   bool running;              ///< false once the window has been closed
+   int windowId;              ///< FreeGLUT window ID
+   int width;                 ///< window width in pixels
+   int height;                ///< window height in pixels
+   glm::vec3 backgroundColor; ///< color used to clear the window
+   glm::mat4 ortho;           ///< projection in pixels used for the text
+   int fps;                   ///< frames rendered during the last second
+   int frames;                ///< frames rendered since the last timer tick
 
-   Eng::Base::KeyboardCallback keyboardFunc;
-   Eng::Base::SpecialCallback specialFunc;
-   Eng::Base::MouseCallback mouseFunc;
-   Eng::Base::MotionCallback motionFunc;
+   // Shadows:
+   bool shadows;              ///< true if the planar shadows are drawn
+   float shadowHeight;        ///< height (y) of the plane that receives the shadows
+   float shadowOffset;        ///< shadows are lifted above the plane by this amount to avoid z-fighting
 
-   // Created by load(), released by free()
-   std::vector<std::unique_ptr<Eng::node>> loadedNodes;
-   std::vector<std::unique_ptr<Eng::material>> loadedMaterials;
-   std::map<std::string, Eng::material *> materialsByName;
+   // Client callbacks:
+   Eng::Base::KeyboardCallback keyboardFunc; ///< client keyboard callback 
+   Eng::Base::SpecialCallback specialFunc;   ///< client special keys callback 
+   Eng::Base::MouseCallback mouseFunc;       ///< client mouse buttons callback 
+   Eng::Base::MotionCallback motionFunc;     ///< client mouse motion callback 
 
-   std::vector<std::unique_ptr<Eng::texture>> loadedTextures;
-   std::map<std::string, Eng::texture *> texturesByName;
-   std::string scenePath; // folder of OVO file, with textures
+   // Created by load(), released by free():
+   std::vector<std::unique_ptr<Eng::node>> loadedNodes;         ///< nodes of the loaded scene
+   std::vector<std::unique_ptr<Eng::material>> loadedMaterials; ///< materials of the loaded scene
+   std::map<std::string, Eng::material *> materialsByName;      ///< materials indexed by name, used to link the meshes
 
+   std::vector<std::unique_ptr<Eng::texture>> loadedTextures;   ///< textures of the loaded scene
+   std::map<std::string, Eng::texture *> texturesByName;        ///< textures indexed by file name
+   std::string scenePath;                                       ///< folder of the OVO file, where the textures are searched
+
+   /**
+    * Constructor: no window, no callbacks, shadows off.
+    */
    Reserved()
       : initFlag{ false }, running{ false }, windowId{ 0 }, width{ 1 }, height{ 1 },
       backgroundColor{ 0.0f, 0.0f, 0.0f }, ortho{ 1.0f }, fps{ 0 }, frames{ 0 },
@@ -71,8 +82,16 @@ struct Eng::Base::Reserved
    {
    }
 
+   /**
+    * Display callback: empty, the frame is drawn by the client loop.
+    */
    static void displayCallback() {}
 
+   /**
+    * Window resize callback: stores the new size, updates the viewport and the projection used for the text.
+    * @param width new window width in pixels
+    * @param height new window height in pixels
+    */
    static void reshapeCallback(int width, int height)
    {
       if (height == 0)
@@ -88,6 +107,12 @@ struct Eng::Base::Reserved
       eng.reserved->ortho = glm::ortho(0.0f, (float)width, 0.0f, (float)height, -1.0f, 1.0f); // origin in the bottom-left corner
    }
 
+   /**
+    * Keyboard callback: forwards the event to the client callback, if any.
+    * @param key ASCII code of the key
+    * @param mouseX mouse x position in pixels
+    * @param mouseY mouse y position in pixels
+    */
    static void keyboardCallback(unsigned char key, int mouseX, int mouseY)
    {
       Eng::Base &eng = Eng::Base::getInstance();
@@ -95,6 +120,12 @@ struct Eng::Base::Reserved
          eng.reserved->keyboardFunc(key, mouseX, mouseY);
    }
 
+   /**
+    * Special keys callback: forwards the event to the client callback, if any.
+    * @param key code of the key (see Eng::Key)
+    * @param mouseX mouse x position in pixels
+    * @param mouseY mouse y position in pixels
+    */
    static void specialCallback(int key, int mouseX, int mouseY)
    {
       Eng::Base &eng = Eng::Base::getInstance();
@@ -102,6 +133,13 @@ struct Eng::Base::Reserved
          eng.reserved->specialFunc(key, mouseX, mouseY);
    }
 
+   /**
+    * Mouse buttons callback: forwards the event to the client callback, if any.
+    * @param button mouse button (see Eng::MouseButton)
+    * @param state button state (see Eng::MouseState)
+    * @param mouseX mouse x position in pixels
+    * @param mouseY mouse y position in pixels
+    */
    static void mouseCallback(int button, int state, int mouseX, int mouseY)
    {
       Eng::Base &eng = Eng::Base::getInstance();
@@ -109,6 +147,11 @@ struct Eng::Base::Reserved
          eng.reserved->mouseFunc(button, state, mouseX, mouseY);
    }
 
+   /**
+    * Mouse motion callback: forwards the event to the client callback, if any.
+    * @param mouseX mouse x position in pixels
+    * @param mouseY mouse y position in pixels
+    */
    static void motionCallback(int mouseX, int mouseY)
    {
       Eng::Base &eng = Eng::Base::getInstance();
@@ -116,6 +159,10 @@ struct Eng::Base::Reserved
          eng.reserved->motionFunc(mouseX, mouseY);
    }
 
+   /**
+    * Timer callback, called every second: stores the frames counted during the last second as FPS.
+    * @param value unused
+    */
    static void timerCallback(int value)
    {
       Eng::Base &eng = Eng::Base::getInstance();
@@ -125,7 +172,13 @@ struct Eng::Base::Reserved
       glutTimerFunc(1000, timerCallback, 0);
    }
 
-   /** Transforms the 8 corners of the local bounding box of a mesh and returns the world-space box */
+   /**
+    * Transforms the 8 corners of the local bounding box of a mesh and returns the world-space box.
+    * @param m mesh
+    * @param M world matrix of the mesh
+    * @param wMin minimum corner in world coordinates (output)
+    * @param wMax maximum corner in world coordinates (output)
+    */
    static void worldBoundingBox(const Eng::mesh &m, const glm::mat4 &M, glm::vec3 &wMin, glm::vec3 &wMax)
    {
       const glm::vec3 &bMin = m.getBoundingBoxMin();
@@ -143,7 +196,12 @@ struct Eng::Base::Reserved
       }
    }
 
-   /** Tells whether a mesh has a height in world space (relative to its size) */
+   /**
+    * Tells whether a mesh has a height in world space (relative to its size): flat meshes cast no shadow.
+    * @param m mesh
+    * @param M world matrix of the mesh
+    * @return true if the mesh casts a shadow
+    */
    static bool castsShadow(const Eng::mesh &m, const glm::mat4 &M)
    {
       glm::vec3 wMin, wMax;
@@ -152,6 +210,11 @@ struct Eng::Base::Reserved
       return wMax.y - wMin.y > 0.001f * glm::length(wMax - wMin);
    }
 
+   /**
+    * Draws the planar shadows: renders again the meshes of the list flattened onto the shadow plane, dark and unlit.
+    * @param view view matrix (inverse of the camera world matrix)
+    * @param lst list filled for the current frame
+    */
    void renderShadows(const glm::mat4 &view, const Eng::list &lst)
    {
       // y is set to zero, then the result is moved onto the shadow plane
@@ -163,10 +226,10 @@ struct Eng::Base::Reserved
       glDisable(GL_TEXTURE_2D);
       glColor3f(0.05f, 0.05f, 0.05f);
 
-      // Flattened triangles have no meaningful winding: draw all of them
       GLboolean culling = glIsEnabled(GL_CULL_FACE);
-      glDisable(GL_CULL_FACE);
+      glDisable(GL_CULL_FACE); // draw all the flattened triangles
 
+      // draw shadows
       for (const auto &inst : lst.getInstances())
       {
          auto *m = dynamic_cast<Eng::mesh *>(inst.nodePtr);
@@ -179,6 +242,9 @@ struct Eng::Base::Reserved
       glEnable(GL_LIGHTING);
    }
 
+   /**
+    * Window close callback: releases the textures while the OpenGL context is still alive and stops the loop.
+    */
    static void closeCallback()
    {
       Eng::Base &eng = Eng::Base::getInstance();
@@ -190,6 +256,7 @@ struct Eng::Base::Reserved
       eng.reserved->windowId = 0;
    }
 
+   // OVO loading:
    Eng::node *recursiveLoad(const char *buffer, unsigned int size, unsigned int &position);
    void loadMaterial(const char *data);
    Eng::node *loadNode(unsigned int chunkId, const char *data, unsigned int &children);
@@ -197,7 +264,13 @@ struct Eng::Base::Reserved
    void releaseTextures();
 };
 
-/** Parses the chunk at the current position and, if it is a node, recursively loads its children */
+/**
+ * Parses the chunk at the current position and, if it is a node, recursively loads its children.
+ * @param buffer content of the whole OVO file
+ * @param size size of the buffer in bytes
+ * @param position current position in the buffer, moved past the parsed chunks
+ * @return the loaded node, or nullptr if the chunk is not a node (or on error)
+ */
 Eng::node *Eng::Base::Reserved::recursiveLoad(const char *buffer, unsigned int size, unsigned int &position)
 {
    if (position + sizeof(unsigned int) * 2 > size)
@@ -241,7 +314,10 @@ Eng::node *Eng::Base::Reserved::recursiveLoad(const char *buffer, unsigned int s
    return thisNode;
 }
 
-/** Creates an engine material from a material chunk, converting its PBR properties to the fixed-function model */
+/**
+ * Creates an engine material from a material chunk, converting its PBR properties to the fixed-function model.
+ * @param data data of the material chunk
+ */
 void Eng::Base::Reserved::loadMaterial(const char *data)
 {
    unsigned int position = 0;
@@ -291,7 +367,11 @@ void Eng::Base::Reserved::loadMaterial(const char *data)
    loadedMaterials.push_back(std::move(mat));
 }
 
-/** Loads a texture from the scene folder */
+/**
+ * Loads a texture from the scene folder; a texture already loaded is reused.
+ * @param textureName file name of the texture
+ * @return the texture, or nullptr if it cannot be loaded
+ */
 Eng::texture *Eng::Base::Reserved::loadTexture(const std::string &textureName)
 {
    auto it = texturesByName.find(textureName);
@@ -313,7 +393,9 @@ Eng::texture *Eng::Base::Reserved::loadTexture(const std::string &textureName)
    return result;
 }
 
-/** Detaches the textures from the materials and deletes them */
+/**
+ * Detaches the textures from the materials and deletes them.
+ */
 void Eng::Base::Reserved::releaseTextures()
 {
    for (auto &mat : loadedMaterials)
@@ -323,7 +405,13 @@ void Eng::Base::Reserved::releaseTextures()
    loadedTextures.clear();
 }
 
-/** Creates an engine node from a chunk of the scene graph */
+/**
+ * Creates an engine node from a chunk of the scene graph.
+ * @param chunkId type of the chunk
+ * @param data data of the chunk
+ * @param children number of children of the node (output)
+ * @return the new node, or nullptr if the chunk is not a node
+ */
 Eng::node *Eng::Base::Reserved::loadNode(unsigned int chunkId, const char *data, unsigned int &children)
 {
    unsigned int position = 0;
@@ -412,7 +500,7 @@ Eng::node *Eng::Base::Reserved::loadNode(unsigned int chunkId, const char *data,
          }
       }
 
-      // Number of LODs
+      // Number of LODs: only the first level is loaded
       unsigned int LODs;
       memcpy(&LODs, data + position, sizeof(unsigned int));
       position += sizeof(unsigned int);
@@ -577,6 +665,10 @@ Eng::node *Eng::Base::Reserved::loadNode(unsigned int chunkId, const char *data,
 }
 
 // BASE
+
+/**
+ * Constructor (private: the engine is a singleton).
+ */
 ENG_API Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
 {
 #ifdef _DEBUG
@@ -584,6 +676,9 @@ ENG_API Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
 #endif
 }
 
+/**
+ * Destructor.
+ */
 ENG_API Eng::Base::~Base()
 {
 #ifdef _DEBUG
@@ -591,12 +686,24 @@ ENG_API Eng::Base::~Base()
 #endif
 }
 
+/**
+ * Gets a reference to the singleton instance
+ * @return reference to the singleton instance
+ */
 Eng::Base ENG_API &Eng::Base::getInstance()
 {
    static Base instance;
    return instance;
 }
 
+/**
+ * Creates the window and the OpenGL context, registers the callbacks and sets the default
+ * OpenGL state (depth test, lighting, back-face culling); also initializes FreeImage.
+ * @param title title of the window
+ * @param width width of the window in pixels
+ * @param height height of the window in pixels
+ * @return true on success, false if already initialized or if the window cannot be created
+ */
 bool ENG_API Eng::Base::init(const char *title, int width, int height)
 {
    if (reserved->initFlag)
@@ -657,6 +764,10 @@ bool ENG_API Eng::Base::init(const char *title, int width, int height)
    return true;
 }
 
+/**
+ * Releases the loaded scene (nodes, materials, textures), destroys the window and deinitializes FreeImage.
+ * @return true on success, false if the engine was not initialized
+ */
 bool ENG_API Eng::Base::free()
 {
    if (!reserved->initFlag)
@@ -683,17 +794,27 @@ bool ENG_API Eng::Base::free()
    return true;
 }
 
+/**
+ * Tells whether the window is still open.
+ * @return false once the window has been closed
+ */
 bool ENG_API Eng::Base::isRunning()
 {
    return reserved->running;
 }
 
+/**
+ * Clears the color and depth buffers with the background color.
+ */
 void ENG_API Eng::Base::clearWindow()
 {
    glClearColor(reserved->backgroundColor.r, reserved->backgroundColor.g, reserved->backgroundColor.b, 1.0f);
    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
+/**
+ * Shows the rendered frame and processes the pending window events.
+ */
 void ENG_API Eng::Base::swapBuffers()
 {
    reserved->frames++;
@@ -701,74 +822,135 @@ void ENG_API Eng::Base::swapBuffers()
    glutMainLoopEvent();
 }
 
+/**
+ * Sets the function called when a key is pressed.
+ * @param callback client function (nullptr to remove it)
+ */
 void ENG_API Eng::Base::setKeyboardCallback(KeyboardCallback callback)
 {
    reserved->keyboardFunc = callback;
 }
 
+/**
+ * Sets the function called when a special key (arrows, function keys, ...) is pressed.
+ * @param callback client function (nullptr to remove it)
+ */
 void ENG_API Eng::Base::setSpecialCallback(SpecialCallback callback)
 {
    reserved->specialFunc = callback;
 }
 
+/**
+ * Sets the function called when a mouse button is pressed or released, or the wheel is used.
+ * @param callback client function (nullptr to remove it)
+ */
 void ENG_API Eng::Base::setMouseCallback(MouseCallback callback)
 {
    reserved->mouseFunc = callback;
 }
 
+/**
+ * Sets the function called when the mouse moves with a button pressed.
+ * @param callback client function (nullptr to remove it)
+ */
 void ENG_API Eng::Base::setMotionCallback(MotionCallback callback)
 {
    reserved->motionFunc = callback;
 }
 
+/**
+ * Sets the color used to clear the window.
+ * @param color background color (RGB)
+ */
 void ENG_API Eng::Base::setBackgroundColor(const glm::vec3 &color)
 {
    reserved->backgroundColor = color;
 }
 
+/**
+ * Applies a minification/magnification filter to all the loaded textures.
+ * @param filter filter to use
+ */
 void ENG_API Eng::Base::setTextureFiltering(texture::Filter filter)
 {
    for (auto &tex : reserved->loadedTextures)
       tex->setFiltering(filter);
 }
 
+/**
+ * Enables or disables anisotropic filtering on all the loaded textures.
+ * @param enabled true to enable anisotropic filtering
+ */
 void ENG_API Eng::Base::setAnisotropicFiltering(bool enabled)
 {
    for (auto &tex : reserved->loadedTextures)
       tex->setAnisotropic(enabled);
 }
 
+/**
+ * Enables or disables wireframe renderin.
+ * @param enabled true for wireframe, false for filled polygons
+ */
 void ENG_API Eng::Base::setWireframe(bool enabled)
 {
    glPolygonMode(GL_FRONT_AND_BACK, enabled ? GL_LINE : GL_FILL);
 }
 
+/**
+ * Switches between flat shading and Gouraud shading.
+ * @param enabled true for flat shading, false for Gouraud shading
+ */
 void ENG_API Eng::Base::setFlatShading(bool enabled)
 {
    glShadeModel(enabled ? GL_FLAT : GL_SMOOTH);
 }
 
+/**
+ * Enables or disables back-face culling.
+ * @param enabled true to cull the back faces
+ */
 void ENG_API Eng::Base::setFaceCulling(bool enabled)
 {
    enabled ? glEnable(GL_CULL_FACE) : glDisable(GL_CULL_FACE);
 }
 
+/**
+ * Enables or disables the planar shadows cast by the meshes onto the shadow plane.
+ * @param enabled true to draw the shadows
+ */
 void ENG_API Eng::Base::setShadows(bool enabled)
 {
    reserved->shadows = enabled;
 }
 
+/**
+ * Sets the horizontal plane that receives the shadows.
+ * @param height height (y) of the plane
+ * @param offset distance of the shadows above the plane, to avoid z-fighting
+ */
 void ENG_API Eng::Base::setShadowPlane(float height, float offset)
 {
    reserved->shadowHeight = height;
    reserved->shadowOffset = offset;
 }
 
+/**
+ * Gets the frame rate.
+ * @return number of frames rendered during the last second
+ */
 int ENG_API Eng::Base::getFps() const
 {
    return reserved->fps;
 }
 
+/**
+ * Writes a line of 2D text on top of the rendered scene.
+ * Must be called after render() and before swapBuffers().
+ * @param x horizontal position in pixels (from the left border)
+ * @param y vertical position in pixels (from the bottom border)
+ * @param text text to write
+ * @param color text color
+ */
 void ENG_API Eng::Base::renderText(float x, float y, const std::string &text, const glm::vec3 &color)
 {
    // Set orthographic projection
@@ -790,6 +972,13 @@ void ENG_API Eng::Base::renderText(float x, float y, const std::string &text, co
    glEnable(GL_DEPTH_TEST);
 }
 
+/**
+ * Renders a list with a camera: adapts the projection to the window, renders the list with the
+ * view matrix of the camera and, if enabled, draws the planar shadows.
+ * @param cam camera to use
+ * @param lst list filled for the current frame
+ * @return true on success
+ */
 bool ENG_API Eng::Base::render(camera &cam, list &lst)
 {
    // Keep the projection aspect ratio in sync with the window size
@@ -809,13 +998,12 @@ bool ENG_API Eng::Base::render(camera &cam, list &lst)
 
 }
 
-bool ENG_API Eng::Base::render(camera *cam, list *lst)
-{
-   if (!cam || !lst)
-      return false;
-   return render(*cam, *lst);
-}
-
+/**
+ * Loads a whole scene from an OVO file. Textures are searched in the folder of the file.
+ * The loaded objects belong to the engine and are released by free().
+ * @param filename path of the OVO file
+ * @return the root node of the scene graph, or nullptr on error
+ */
 Eng::node ENG_API *Eng::Base::load(const std::string &filename)
 {
    FILE *dat = fopen(filename.c_str(), "rb");
@@ -874,6 +1062,14 @@ Eng::node ENG_API *Eng::Base::load(const std::string &filename)
    return root;
 }
 
+/**
+ * Computes the axis-aligned bounding box of a scene graph in world coordinates,
+ * from the bounding boxes of all its meshes.
+ * @param root root node of the scene
+ * @param bboxMin minimum corner (output)
+ * @param bboxMax maximum corner (output)
+ * @return false if the scene contains no mesh with vertices
+ */
 bool ENG_API Eng::Base::getBoundingBox(node *root, glm::vec3 &bboxMin, glm::vec3 &bboxMax)
 {
    // Same visit used for rendering, to get the world matrices

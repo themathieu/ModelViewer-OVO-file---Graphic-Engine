@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Graphics Engine: list.h File Reference</title>
+<title>Graphics Engine group 3: list.h File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -22,7 +22,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">My Graphics Engine<span id="projectnumber">&#160;2026</span>
+   <div id="projectname">Graphics Engine group 3<span id="projectnumber">&#160;2026</span>
    </div>
    <div id="projectbrief">A graphics engine developed for the computer graphics course at SUPSI</div>
   </td>
@@ -95,8 +95,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
-<a href="#namespaces">Namespaces</a> &#124;
-<a href="#typedef-members">Typedefs</a>  </div>
+<a href="#namespaces">Namespaces</a>  </div>
   <div class="headertitle"><div class="title">list.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -115,16 +114,13 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Eng_3A_3Ainstance" id="r_Eng_3A_3Ainstance"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_eng_1_1instance.html">Eng::instance</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Element of the render list: a node together with the world matrix computed for the current frame.  <a href="struct_eng_1_1instance.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Eng_3A_3Alist" id="r_Eng_3A_3Alist"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1list.html">Eng::list</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render list: a flat list of instances, rebuilt every frame by a recursive visit of the scene graph, then rendered in order with the camera view matrix. Lights are kept at the head of the list.  <a href="class_eng_1_1list.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:Eng" id="r_Eng"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespace_eng.html">Eng</a></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
-Typedefs</h2></td></tr>
-<tr class="memitem:a6e32f7120435a77dccffa98c7350cee5" id="r_a6e32f7120435a77dccffa98c7350cee5"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespace_eng.html#a6e32f7120435a77dccffa98c7350cee5">Eng::Instance</a> = <a class="el" href="struct_eng_1_1instance.html">instance</a></td></tr>
-<tr class="memitem:a41b7b3fe137bae3bba194c0178c7543f" id="r_a41b7b3fe137bae3bba194c0178c7543f"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespace_eng.html#a41b7b3fe137bae3bba194c0178c7543f">Eng::List</a> = <a class="el" href="class_eng_1_1list.html">list</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Linear rendering list and instance definition. </p>

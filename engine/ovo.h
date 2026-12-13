@@ -10,10 +10,13 @@
 
 #include <glm/glm.hpp>
 
-/** Chunk ids of the OVO file format */
+/**
+ * @brief Chunk ids of the OVO file format.
+ */
 class OvObject
 {
 public:
+   /** Type of a chunk: the first 4 bytes of every chunk */
    enum class Type : int
    {
       // Foundation types:
@@ -54,10 +57,13 @@ public:
    };
 };
 
-/** Mesh subtypes and physics data of the OVO file format */
+/**
+ * @brief Mesh subtypes and physics data of the OVO file format.
+ */
 class OvMesh
 {
 public:
+   /** Kind of mesh stored in a MESH chunk */
    enum class Subtype : int
    {
       // Foundation types:
@@ -72,33 +78,36 @@ public:
    /** Mesh physics properties, as stored in the file */
    struct PhysProps
    {
-      unsigned char type;
-      unsigned char contCollisionDetection;
-      unsigned char collideWithRBodies;
-      unsigned char hullType;
+      unsigned char type;                   ///< kind of physical object (static, dynamic, ...)
+      unsigned char contCollisionDetection; ///< continuous collision detection flag
+      unsigned char collideWithRBodies;     ///< collision with rigid bodies flag
+      unsigned char hullType;               ///< kind of collision hull
 
       // Vector data
-      glm::vec3 massCenter;
+      glm::vec3 massCenter;                 ///< center of mass
 
       // Mesh properties
-      float mass;
-      float staticFriction;
-      float dynamicFriction;
-      float bounciness;
-      float linearDamping;
-      float angularDamping;
-      unsigned int nrOfHulls;
-      unsigned int _pad;
+      float mass;                           ///< mass
+      float staticFriction;                 ///< static friction coefficient
+      float dynamicFriction;                ///< dynamic friction coefficient
+      float bounciness;                     ///< restitution coefficient
+      float linearDamping;                  ///< linear damping
+      float angularDamping;                 ///< angular damping
+      unsigned int nrOfHulls;               ///< number of collision hulls that follow
+      unsigned int _pad;                    ///< padding
 
-      void *physObj;
-      void *hull;
+      void *physObj;                        ///< runtime pointer, unused in the file
+      void *hull;                           ///< runtime pointer, unused in the file
    };
 };
 
-/** Light subtypes of the OVO file format */
+/**
+ * @brief Light subtypes of the OVO file format.
+ */
 class OvLight
 {
 public:
+   /** Kind of light stored in a LIGHT chunk */
    enum class Subtype : int
    {
       // Foundation types:

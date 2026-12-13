@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Graphics Engine: Eng::object Class Reference</title>
+<title>Graphics Engine group 3: Eng::object Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -22,7 +22,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">My Graphics Engine<span id="projectnumber">&#160;2026</span>
+   <div id="projectname">Graphics Engine group 3<span id="projectnumber">&#160;2026</span>
    </div>
    <div id="projectbrief">A graphics engine developed for the computer graphics course at SUPSI</div>
   </td>
@@ -104,6 +104,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 
+<p><a class="el" href="class_eng_1_1_base.html" title="Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop,...">Base</a> abstract class of every element of the engine (nodes, materials, textures). Each object receives a unique ID at creation time and can have a name.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="object_8h_source.html">object.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for Eng::object:</div>
@@ -111,17 +114,17 @@ Inheritance diagram for Eng::object:</div>
  <div class="center">
   <img src="class_eng_1_1object.png" usemap="#Eng_3A_3Aobject_map" alt=""/>
   <map id="Eng_3A_3Aobject_map" name="Eng_3A_3Aobject_map">
-<area href="class_eng_1_1material.html" alt="Eng::material" shape="rect" coords="0,56,161,80"/>
-<area href="class_eng_1_1node.html" alt="Eng::node" shape="rect" coords="513,56,674,80"/>
-<area href="class_eng_1_1texture.html" alt="Eng::texture" shape="rect" coords="684,56,845,80"/>
-<area href="class_eng_1_1camera.html" alt="Eng::camera" shape="rect" coords="85,112,246,136"/>
-<area href="class_eng_1_1light.html" alt="Eng::light" shape="rect" coords="513,112,674,136"/>
-<area href="class_eng_1_1mesh.html" alt="Eng::mesh" shape="rect" coords="684,112,845,136"/>
-<area href="class_eng_1_1orthographic__camera.html" alt="Eng::orthographic_camera" shape="rect" coords="0,168,161,192"/>
-<area href="class_eng_1_1perspective__camera.html" alt="Eng::perspective_camera" shape="rect" coords="171,168,332,192"/>
-<area href="class_eng_1_1directional__light.html" alt="Eng::directional_light" shape="rect" coords="342,168,503,192"/>
-<area href="class_eng_1_1omni__light.html" alt="Eng::omni_light" shape="rect" coords="513,168,674,192"/>
-<area href="class_eng_1_1spot__light.html" alt="Eng::spot_light" shape="rect" coords="684,168,845,192"/>
+<area href="class_eng_1_1material.html" title="Surface properties of a mesh for the OpenGL fixed-pipeline lighting model (emission,..." alt="Eng::material" shape="rect" coords="0,56,161,80"/>
+<area href="class_eng_1_1node.html" title="Node of the scene graph: has a local transformation matrix, a parent and a list of children...." alt="Eng::node" shape="rect" coords="513,56,674,80"/>
+<area href="class_eng_1_1texture.html" title="2D texture loaded from an image file through FreeImage." alt="Eng::texture" shape="rect" coords="684,56,845,80"/>
+<area href="class_eng_1_1camera.html" title="Abstract camera: a node whose world matrix places the viewer in the scene. Stores the projection matr..." alt="Eng::camera" shape="rect" coords="85,112,246,136"/>
+<area href="class_eng_1_1light.html" title="Abstract light source: a node that sets up one of the OpenGL fixed-pipeline lights (GL_LIGHT0...." alt="Eng::light" shape="rect" coords="513,112,674,136"/>
+<area href="class_eng_1_1mesh.html" title="Triangle mesh: a node with vertices, triangle indices, per-vertex normals and texture coordinates,..." alt="Eng::mesh" shape="rect" coords="684,112,845,136"/>
+<area href="class_eng_1_1orthographic__camera.html" title="Camera with an orthographic (parallel) projection, used for the top/front/left views." alt="Eng::orthographic_camera" shape="rect" coords="0,168,161,192"/>
+<area href="class_eng_1_1perspective__camera.html" title="Camera with a perspective projection." alt="Eng::perspective_camera" shape="rect" coords="171,168,332,192"/>
+<area href="class_eng_1_1directional__light.html" title="Directional light: a light at infinite distance, whose rays are all parallel. It has no position,..." alt="Eng::directional_light" shape="rect" coords="342,168,503,192"/>
+<area href="class_eng_1_1omni__light.html" title="Omnidirectional light: point light that emits in every direction from its position,..." alt="Eng::omni_light" shape="rect" coords="513,168,674,192"/>
+<area href="class_eng_1_1spot__light.html" title="Spot light: emits only inside a cone around a direction." alt="Eng::spot_light" shape="rect" coords="684,168,845,192"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -137,10 +140,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3727c153ba8410d2cc0f9f38a18df81e" id="r_a3727c153ba8410d2cc0f9f38a18df81e"><td class="memItemLeft">const std::string &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a3727c153ba8410d2cc0f9f38a18df81e">getName</a> () const</td></tr>
 <tr class="memitem:a21b7bc40a8177e5f3397f8095bd3c2d8" id="r_a21b7bc40a8177e5f3397f8095bd3c2d8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a21b7bc40a8177e5f3397f8095bd3c2d8">setName</a> (const std::string &amp;name)</td></tr>
 <tr class="memitem:a63e216cefd9edd8630b4c7516b8034fe" id="r_a63e216cefd9edd8630b4c7516b8034fe"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a63e216cefd9edd8630b4c7516b8034fe">render</a> (const glm::mat4 &amp;C, const glm::mat4 &amp;M)=0</td></tr>
-<tr class="memitem:abe505517320d3344cc8a8c259fe44882" id="r_abe505517320d3344cc8a8c259fe44882"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#abe505517320d3344cc8a8c259fe44882">render</a> (const glm::mat4 &amp;parentMatrix)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p><a class="el" href="class_eng_1_1_base.html">Base</a> abstract class of every element of the engine (nodes, materials, textures). Each object receives a unique ID at creation time and can have a name. </p>
+<div class="textblock"><p><a class="el" href="class_eng_1_1_base.html" title="Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop,...">Base</a> abstract class of every element of the engine (nodes, materials, textures). Each object receives a unique ID at creation time and can have a name. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a888d681ade31d30883c44cb846dcd31b" name="a888d681ade31d30883c44cb846dcd31b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a888d681ade31d30883c44cb846dcd31b">&#9670;&#160;</a></span>object() <span class="overload">[1/3]</span></h2>
@@ -237,7 +239,12 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Move constructor: the ID is transferred and the source object is left with ID 0 </p>
+<p>Move constructor: the ID is transferred and the source object is left with ID 0. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>object to move from </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -256,7 +263,7 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the unique ID of the object </p>
+<p>Gets the unique ID of the object. </p><dl class="section return"><dt>Returns</dt><dd>unique ID (0 if the object has been moved) </dd></dl>
 
 </div>
 </div>
@@ -274,7 +281,7 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the name of the object </p>
+<p>Gets the name of the object. </p><dl class="section return"><dt>Returns</dt><dd>name of the object </dd></dl>
 
 </div>
 </div>
@@ -325,12 +332,18 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Move assignment: the ID is transferred and the source object is left with ID 0 </p>
+<p>Move assignment: the ID is transferred and the source object is left with ID 0. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>object to move from </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>reference to this object </dd></dl>
 
 </div>
 </div>
 <a id="a63e216cefd9edd8630b4c7516b8034fe" name="a63e216cefd9edd8630b4c7516b8034fe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a63e216cefd9edd8630b4c7516b8034fe">&#9670;&#160;</a></span>render() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a63e216cefd9edd8630b4c7516b8034fe">&#9670;&#160;</a></span>render()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -368,40 +381,6 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="abe505517320d3344cc8a8c259fe44882" name="abe505517320d3344cc8a8c259fe44882"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abe505517320d3344cc8a8c259fe44882">&#9670;&#160;</a></span>render() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">virtual bool Eng::object::render </td>
-          <td>(</td>
-          <td class="paramtype">const glm::mat4 &amp;</td>          <td class="paramname"><span class="paramname"><em>parentMatrix</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Renders the object with an identity world matrix. </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">parentMatrix</td><td>inverse of the camera matrix (view matrix) </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>true on success, false otherwise </dd></dl>
-
-<p>Reimplemented in <a class="el" href="class_eng_1_1material.html#abe505517320d3344cc8a8c259fe44882">Eng::material</a>, <a class="el" href="class_eng_1_1node.html#abe505517320d3344cc8a8c259fe44882">Eng::node</a>, and <a class="el" href="class_eng_1_1texture.html#abe505517320d3344cc8a8c259fe44882">Eng::texture</a>.</p>
-
-</div>
-</div>
 <a id="a21b7bc40a8177e5f3397f8095bd3c2d8" name="a21b7bc40a8177e5f3397f8095bd3c2d8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a21b7bc40a8177e5f3397f8095bd3c2d8">&#9670;&#160;</a></span>setName()</h2>
 
@@ -416,7 +395,12 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the name of the object </p>
+<p>Sets the name of the object. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>new name </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

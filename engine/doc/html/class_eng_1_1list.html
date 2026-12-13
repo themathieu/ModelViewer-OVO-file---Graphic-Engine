@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Graphics Engine: Eng::list Class Reference</title>
+<title>Graphics Engine group 3: Eng::list Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -22,7 +22,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">My Graphics Engine<span id="projectnumber">&#160;2026</span>
+   <div id="projectname">Graphics Engine group 3<span id="projectnumber">&#160;2026</span>
    </div>
    <div id="projectbrief">A graphics engine developed for the computer graphics course at SUPSI</div>
   </td>
@@ -104,6 +104,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 
+<p>Render list: a flat list of instances, rebuilt every frame by a recursive visit of the scene graph, then rendered in order with the camera view matrix. Lights are kept at the head of the list.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="list_8h_source.html">list.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -113,11 +116,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aa3a95eb30114d7dfe64cff575f8223e1" id="r_aa3a95eb30114d7dfe64cff575f8223e1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa3a95eb30114d7dfe64cff575f8223e1">pass</a> (<a class="el" href="class_eng_1_1node.html">node</a> *root, const glm::mat4 &amp;M=glm::mat4(1.0f))</td></tr>
 <tr class="memitem:a4488ea812b21a1e6534c65a28ef3d4c0" id="r_a4488ea812b21a1e6534c65a28ef3d4c0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4488ea812b21a1e6534c65a28ef3d4c0">clear</a> ()</td></tr>
 <tr class="memitem:a83bf8727c569bf3b0224a22c95e9ced0" id="r_a83bf8727c569bf3b0224a22c95e9ced0"><td class="memItemLeft">const std::vector&lt; <a class="el" href="struct_eng_1_1instance.html">instance</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a83bf8727c569bf3b0224a22c95e9ced0">getInstances</a> () const</td></tr>
-<tr class="memitem:a310797d5410f82a5cdae80eb07eeec76" id="r_a310797d5410f82a5cdae80eb07eeec76"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a310797d5410f82a5cdae80eb07eeec76">size</a> () const</td></tr>
 <tr class="memitem:a004cea96770b77b0ba9046119f68448d" id="r_a004cea96770b77b0ba9046119f68448d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a004cea96770b77b0ba9046119f68448d">render</a> (const glm::mat4 &amp;C=glm::mat4(1.0f))</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Render list: a flat list of instances built each frame by visiting the scene graph, then rendered in order with the camera view matrix. Lights are kept at the head of the list. </p>
+<div class="textblock"><p>Render list: a flat list of instances, rebuilt every frame by a recursive visit of the scene graph, then rendered in order with the camera view matrix. Lights are kept at the head of the list. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a1fc49a8d6687356525a7d8cfbc009a24" name="a1fc49a8d6687356525a7d8cfbc009a24"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1fc49a8d6687356525a7d8cfbc009a24">&#9670;&#160;</a></span>list()</h2>
@@ -182,7 +184,7 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Removes all the instances (the list is rebuilt every frame) </p>
+<p>Removes all the instances (the list is rebuilt every frame). </p>
 
 </div>
 </div>
@@ -200,7 +202,7 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns all the instances, lights first </p>
+<p>Gets all the instances of the current frame. </p><dl class="section return"><dt>Returns</dt><dd>instances, lights first </dd></dl>
 
 </div>
 </div>
@@ -253,24 +255,6 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true on success </dd></dl>
-
-</div>
-</div>
-<a id="a310797d5410f82a5cdae80eb07eeec76" name="a310797d5410f82a5cdae80eb07eeec76"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a310797d5410f82a5cdae80eb07eeec76">&#9670;&#160;</a></span>size()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">size_t <a class="el" href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::list::size </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Returns the number of instances </p>
 
 </div>
 </div>

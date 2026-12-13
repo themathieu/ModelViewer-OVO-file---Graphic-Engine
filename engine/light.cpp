@@ -15,6 +15,11 @@
 #include <iostream>
 #include <source_location>
 
+/**
+ * Creates an enabled light with black ambient and white diffuse and specular colors.
+ * @param name name of the light
+ * @param lightNumber OpenGL light slot (0 to MAX_LIGHTS - 1)
+ */
 ENG_API Eng::light::light(const std::string &name, int lightNumber)
    : node(name),
      ambient{ 0.0f, 0.0f, 0.0f, 1.0f },
@@ -28,6 +33,9 @@ ENG_API Eng::light::light(const std::string &name, int lightNumber)
 #endif
 }
 
+/**
+ * Destructor.
+ */
 ENG_API Eng::light::~light()
 {
 #ifdef _DEBUG
@@ -35,18 +43,72 @@ ENG_API Eng::light::~light()
 #endif
 }
 
+/**
+ * Sets the ambient color.
+ * @param ambient ambient color (RGBA)
+ */
 void ENG_API Eng::light::setAmbient(const glm::vec4 &ambient) { this->ambient = ambient; }
+
+/**
+ * Sets the diffuse color.
+ * @param diffuse diffuse color (RGBA)
+ */
 void ENG_API Eng::light::setDiffuse(const glm::vec4 &diffuse) { this->diffuse = diffuse; }
+
+/**
+ * Sets the specular color.
+ * @param specular specular color (RGBA)
+ */
 void ENG_API Eng::light::setSpecular(const glm::vec4 &specular) { this->specular = specular; }
+
+/**
+ * Sets the OpenGL light slot used by this light.
+ * @param number light slot (0 to MAX_LIGHTS - 1, or -1 for no slot)
+ */
 void ENG_API Eng::light::setLightNumber(int number) { this->lightNumber = number; }
+
+/**
+ * Turns the light on or off.
+ * @param enabled true to turn the light on
+ */
 void ENG_API Eng::light::setEnabled(bool enabled) { this->enabled = enabled; }
 
+/**
+ * Gets the ambient color.
+ * @return ambient color (RGBA)
+ */
 const glm::vec4 ENG_API &Eng::light::getAmbient() const { return ambient; }
+
+/**
+ * Gets the diffuse color.
+ * @return diffuse color (RGBA)
+ */
 const glm::vec4 ENG_API &Eng::light::getDiffuse() const { return diffuse; }
+
+/**
+ * Gets the specular color.
+ * @return specular color (RGBA)
+ */
 const glm::vec4 ENG_API &Eng::light::getSpecular() const { return specular; }
+
+/**
+ * Gets the OpenGL light slot used by this light.
+ * @return light slot (-1 if the light has no slot)
+ */
 int ENG_API Eng::light::getLightNumber() const { return lightNumber; }
+
+/**
+ * Tells whether the light is on.
+ * @return true if the light is on
+ */
 bool ENG_API Eng::light::isEnabled() const { return enabled; }
 
+/**
+ * Enables the light slot and sets the colors; also restores the default cone and attenuation,
+ * so that a slot previously used by another type of light starts clean.
+ * Derived classes add their position, direction and specific parameters.
+ * @param parentMatrix modelview matrix used to place the light
+ */
 void ENG_API Eng::light::setupLight(const glm::mat4 &parentMatrix)
 {
    if (lightNumber < 0 || lightNumber >= MAX_LIGHTS)
@@ -72,20 +134,44 @@ void ENG_API Eng::light::setupLight(const glm::mat4 &parentMatrix)
    glLightf(glLightId, GL_QUADRATIC_ATTENUATION, 0.0f);
 }
 
+/**
+ * Sets up the light in its slot. Lights must be rendered before the meshes they illuminate.
+ * @param C inverse of the camera matrix (view matrix)
+ * @param M world matrix of the light
+ * @return always true
+ */
 bool ENG_API Eng::light::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    setupLight(C * M);
    return true;
 }
 
+/**
+ * Creates a directional light pointing down (0, -1, 0).
+ * @param name name of the light
+ * @param lightNumber OpenGL light slot (0 to MAX_LIGHTS - 1)
+ */
 ENG_API Eng::directional_light::directional_light(const std::string &name, int lightNumber)
    : light(name, lightNumber), direction{ 0.0f, -1.0f, 0.0f }
 {
 }
 
+/**
+ * Sets the direction in which the light shines.
+ * @param direction direction in local coordinates of the light
+ */
 void ENG_API Eng::directional_light::setDirection(const glm::vec3 &direction) { this->direction = direction; }
+
+/**
+ * Gets the direction in which the light shines.
+ * @return direction in local coordinates of the light
+ */
 const glm::vec3 ENG_API &Eng::directional_light::getDirection() const { return direction; }
 
+/**
+ * Sets the position with w = 0 (light at infinity), using the opposite of the direction.
+ * @param parentMatrix modelview matrix used to place the light
+ */
 void ENG_API Eng::directional_light::setupLight(const glm::mat4 &parentMatrix)
 {
    light::setupLight(parentMatrix);
@@ -104,21 +190,50 @@ void ENG_API Eng::directional_light::setupLight(const glm::mat4 &parentMatrix)
    glLightfv(glLightId, GL_POSITION, glm::value_ptr(toLight));
 }
 
+/**
+ * Sets up the light in its slot.
+ * @param C inverse of the camera matrix (view matrix)
+ * @param M world matrix of the light
+ * @return always true
+ */
 bool ENG_API Eng::directional_light::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    setupLight(C * M);
    return true;
 }
 
+/**
+ * Creates an omni light without attenuation (constant 1, linear 0, quadratic 0).
+ * @param name name of the light
+ * @param lightNumber OpenGL light slot (0 to MAX_LIGHTS - 1)
+ */
 ENG_API Eng::omni_light::omni_light(const std::string &name, int lightNumber)
    : light(name, lightNumber), attenuation{ 1.0f, 0.0f, 0.0f }
 {
 }
 
+/**
+ * Sets the attenuation factors.
+ * @param attenuation x = constant, y = linear, z = quadratic
+ */
 void ENG_API Eng::omni_light::setAttenuation(const glm::vec3 &attenuation) { this->attenuation = attenuation; }
+
+/**
+ * Gets the attenuation factors.
+ * @return x = constant, y = linear, z = quadratic
+ */
 const glm::vec3 ENG_API &Eng::omni_light::getAttenuation() const { return attenuation; }
+
+/**
+ * Sets the radius of the small emissive sphere drawn at the light position, also when the light is off.
+ * @param radius radius of the sphere (0 = no sphere)
+ */
 void ENG_API Eng::omni_light::setMarkerRadius(float radius) { this->markerRadius = radius; }
 
+/**
+ * Sets the position with w = 1 at the origin of the node, a 180 degree cutoff and the attenuation.
+ * @param parentMatrix modelview matrix used to place the light
+ */
 void ENG_API Eng::omni_light::setupLight(const glm::mat4 &parentMatrix)
 {
    light::setupLight(parentMatrix);
@@ -139,6 +254,12 @@ void ENG_API Eng::omni_light::setupLight(const glm::mat4 &parentMatrix)
    glLightf(glLightId, GL_QUADRATIC_ATTENUATION, attenuation.z);
 }
 
+/**
+ * Draws the marker sphere (if any) and sets up the light in its slot.
+ * @param C inverse of the camera matrix (view matrix)
+ * @param M world matrix of the light
+ * @return always true
+ */
 bool ENG_API Eng::omni_light::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    // Small emissive sphere showing the light position, drawn also when the light is off
@@ -157,19 +278,56 @@ bool ENG_API Eng::omni_light::render(const glm::mat4 &C, const glm::mat4 &M)
    return true;
 }
 
+/**
+ * Creates a spot light pointing along -z, with a 45 degree cutoff and exponent 0.
+ * @param name name of the light
+ * @param lightNumber OpenGL light slot (0 to MAX_LIGHTS - 1)
+ */
 ENG_API Eng::spot_light::spot_light(const std::string &name, int lightNumber)
    : light(name, lightNumber), direction{ 0.0f, 0.0f, -1.0f }, cutoff{ 45.0f }, exponent{ 0.0f }
 {
 }
 
+/**
+ * Sets the direction of the cone axis.
+ * @param direction direction in local coordinates of the light
+ */
 void ENG_API Eng::spot_light::setDirection(const glm::vec3 &direction) { this->direction = direction; }
+
+/**
+ * Sets the half-angle of the cone.
+ * @param cutoff half-angle in degrees (0 to 90)
+ */
 void ENG_API Eng::spot_light::setCutoff(float cutoff) { this->cutoff = cutoff; }
+
+/**
+ * Sets how fast the intensity decreases from the axis to the border of the cone.
+ * @param exponent spot exponent (0 to 128)
+ */
 void ENG_API Eng::spot_light::setExponent(float exponent) { this->exponent = exponent; }
 
+/**
+ * Gets the direction of the cone axis.
+ * @return direction in local coordinates of the light
+ */
 const glm::vec3 ENG_API &Eng::spot_light::getDirection() const { return direction; }
+
+/**
+ * Gets the half-angle of the cone.
+ * @return half-angle in degrees
+ */
 float ENG_API Eng::spot_light::getCutoff() const { return cutoff; }
+
+/**
+ * Gets the spot exponent.
+ * @return spot exponent
+ */
 float ENG_API Eng::spot_light::getExponent() const { return exponent; }
 
+/**
+ * Sets the position with w = 1 at the origin of the node, the cone direction, cutoff and exponent.
+ * @param parentMatrix modelview matrix used to place the light
+ */
 void ENG_API Eng::spot_light::setupLight(const glm::mat4 &parentMatrix)
 {
    light::setupLight(parentMatrix);
@@ -189,12 +347,21 @@ void ENG_API Eng::spot_light::setupLight(const glm::mat4 &parentMatrix)
    glLightf(glLightId, GL_SPOT_EXPONENT, exponent);
 }
 
+/**
+ * Sets up the light in its slot.
+ * @param C inverse of the camera matrix (view matrix)
+ * @param M world matrix of the light
+ * @return always true
+ */
 bool ENG_API Eng::spot_light::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    setupLight(C * M);
    return true;
 }
 
+/**
+ * Turns off all the OpenGL lights (GL_LIGHT0 to GL_LIGHT7).
+ */
 void ENG_API Eng::light::disableAll()
 {
    for (int i = 0; i < MAX_LIGHTS; ++i)

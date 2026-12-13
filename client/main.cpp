@@ -17,80 +17,100 @@ namespace {
    /** Camera modes the user can cycle through */
    enum CameraMode : int
    {
-      FREE = 0,
-      ORBIT,
-      TOP,
-      FRONT,
-      LEFT,
-      NR_OF_MODES,
+      FREE = 0,    ///< free camera (WASD + mouse)
+      ORBIT,       ///< camera orbiting around the origin
+      TOP,         ///< fixed orthographic view from the top
+      FRONT,       ///< fixed orthographic view from the front
+      LEFT,        ///< fixed orthographic view from the left
+      NR_OF_MODES, ///< number of camera modes
    };
 
-   const char *modeNames[NR_OF_MODES] = { "free", "orbit", "top", "front", "left" };
+   const char *modeNames[NR_OF_MODES] = { "free", "orbit", "top", "front", "left" }; ///< names shown in the GUI
 
    // Settings
-   const float mouseSensitivity = 0.2f; // degrees per pixel of mouse motion
+   const float mouseSensitivity = 0.2f; ///< degrees per pixel of mouse motion
 
    // Scene size
-   glm::vec3 sceneCenter(0.0f);
-   float sceneBottom = 0.0f;
-   float sceneRadius = 100.0f; // half of the bounding box diagonal
-   float sceneLift = 0.0f; // extra height set with [u]/[j]
-   glm::mat4 sceneCorrection(1.0f); // moves the scene above the plane
+   glm::vec3 sceneCenter = glm::vec3(0.0f);     ///< center of the bounding box of the scene
+   float sceneBottom = 0.0f;                    ///< lowest point (y) of the scene
+   float sceneRadius = 100.0f;                  ///< half of the bounding box diagonal
+   float sceneLift = 0.0f;                      ///< extra height set with [u]/[j]
+   glm::mat4 sceneCorrection = glm::mat4(1.0f); ///< moves the scene above the plane
 
    // Settings proportional to the scene size
-   float moveSpeed, zoomStep, minZoom, liftStep, lightStep;
-   float viewDistance, nearPlane, farPlane, fixedDistance, planeSize, shadowOffset;
+   float moveSpeed;     ///< step of the free camera
+   float zoomStep;      ///< step of the zoom
+   float minZoom;       ///< minimum orbit distance / orthographic half size
+   float liftStep;      ///< step of [u]/[j]
+   float lightStep;     ///< step of the movable light
+   float viewDistance;  ///< distance at which the whole scene is visible
+   float nearPlane;     ///< near clipping plane of the cameras
+   float farPlane;      ///< far clipping plane of the cameras
+   float fixedDistance; ///< distance of the fixed cameras from the origin
+   float planeSize;     ///< edge length of the ground plane
+   float shadowOffset;  ///< height of the shadows above the plane
 
    // Cameras
-   Eng::camera *cameras[NR_OF_MODES] = {};
-   Eng::orthographic_camera *fixedCameras[3] = {};
-   int currentMode = FREE;
+   Eng::camera *cameras[NR_OF_MODES] = {};         ///< one camera for each mode
+   Eng::orthographic_camera *fixedCameras[3] = {}; ///< top, front and left cameras
+   int currentMode = FREE;                         ///< camera in use (see CameraMode)
 
    // Free camera
-   glm::vec3 freePosition;
-   float freeYaw, freePitch;
+   glm::vec3 freePosition; ///< position of the free camera
+   float freeYaw;          ///< rotation around Y of the free camera, in degrees
+   float freePitch;        ///< rotation around X of the free camera, in degrees
 
    // Orbit camera
-   float angleX, angleY, distance;
+   float angleX;   ///< rotation around X of the orbit camera, in degrees
+   float angleY;   ///< rotation around Y of the orbit camera, in degrees
+   float distance; ///< distance of the orbit camera from the origin
 
    // Fixed cameras state
-   float fixedHalfSize;
+   float fixedHalfSize; ///< half size of the view volume of the fixed cameras (zoom)
 
    // Mouse dragging
-   bool dragging = false;
-   int lastMouseX = 0, lastMouseY = 0;
+   bool dragging = false; ///< true while the left button is pressed
+   int lastMouseX = 0;    ///< last mouse x position in pixels
+   int lastMouseY = 0;    ///< last mouse y position in pixels
 
    // Rendering options
-   bool wireframe = false;
-   bool flatShading = false;
-   bool culling = true;
-   bool shadows = true;
-   bool showHelp = true;
-   int filtering = (int)Eng::texture::Filter::TRILINEAR_MIPMAP;
-   bool anisotropic = false;
+   bool wireframe = false;                                      ///< wireframe on/off
+   bool flatShading = false;                                    ///< flat (true) or Gouraud (false) shading
+   bool culling = true;                                         ///< back-face culling on/off
+   bool shadows = true;                                         ///< planar shadows on/off
+   bool showHelp = true;                                        ///< key list shown in the GUI
+   int filtering = (int)Eng::texture::Filter::TRILINEAR_MIPMAP; ///< current texture filter
+   bool anisotropic = false;                                    ///< anisotropic filtering on/off
 
-   const char *filterNames[] = { "nearest", "nearest + mipmap", "linear", "bilinear + mipmap", "trilinear + mipmap" };
+   const char *filterNames[] = { "nearest", "nearest + mipmap", "linear", "bilinear + mipmap", "trilinear + mipmap" }; ///< names shown in the GUI
 
-   Eng::light *defaultLight = nullptr;
+   Eng::light *defaultLight = nullptr; ///< light attached to the current camera
 
    // Movable light
-   Eng::light *movableLight = nullptr;
-   glm::vec3 lampPosition(0.0f);
-   float lampIntensity = 0.5f;
+   Eng::light *movableLight = nullptr;       ///< light moved with the arrows and page up/down
+   glm::vec3 lampPosition = glm::vec3(0.0f); ///< position of the movable light
+   float lampIntensity = 0.5f;               ///< intensity of the movable light (set with F1-F10)
 
-   /** Places the movable light at its current position */
+   /**
+    * Places the movable light at its current position.
+    */
    void updateMovableLight()
    {
       movableLight->setMatrix(glm::translate(glm::mat4(1.0f), lampPosition));
    }
 
-   /** Centers the scene on the origin and puts its lowest point just above the plane, plus the extra lift */
+   /**
+    * Centers the scene on the origin and puts its lowest point just above the plane, plus the extra lift.
+    */
    void updateSceneCorrection()
    {
       sceneCorrection = glm::translate(glm::mat4(1.0f), glm::vec3(-sceneCenter.x, -sceneBottom + 2.0f * shadowOffset + sceneLift, -sceneCenter.z));
    }
 
-   /** Derives distances, clipping planes and speeds from the bounding box of the scene  */
+   /**
+    * Derives distances, clipping planes and speeds from the bounding box of the scene.
+    * @param root root node of the loaded scene
+    */
    void fitToScene(Eng::node *root)
    {
       glm::vec3 bboxMin, bboxMax;
@@ -124,7 +144,9 @@ namespace {
       updateSceneCorrection();
    }
 
-   /** Rebuilds cameras from position and orientation */
+   /**
+    * Rebuilds the matrix of the free camera from its position and orientation.
+    */
    void updateFreeCamera()
    {
       glm::mat4 translation = glm::translate(glm::mat4(1.0f), freePosition);
@@ -133,6 +155,9 @@ namespace {
       cameras[FREE]->setMatrix(translation * rotation);
    }
 
+   /**
+    * Rebuilds the matrix of the orbit camera from its angles and distance.
+    */
    void updateOrbitCamera()
    {
       glm::mat4 translation = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -distance));
@@ -141,6 +166,9 @@ namespace {
       cameras[ORBIT]->setMatrix(glm::inverse(translation * rotation));
    }
 
+   /**
+    * Places the top, front and left cameras and sets their view volume (zoom).
+    */
    void updateFixedCameras()
    {
       const glm::vec3 origin(0.0f);
@@ -154,7 +182,9 @@ namespace {
          cam->setOrtho(-fixedHalfSize, fixedHalfSize, -fixedHalfSize, fixedHalfSize, nearPlane, fixedDistance * 2.0f);
    }
 
-   /** Bring all cameras to their initial viewport */
+   /**
+    * Brings all the cameras back to their initial viewpoint.
+    */
    void resetCameras()
    {
       freePosition = glm::vec3(0.0f, sceneRadius * 0.8f, viewDistance);
@@ -171,7 +201,12 @@ namespace {
       updateFixedCameras();
    }
 
-   /** Moves the free camera to the current orientation */
+   /**
+    * Moves the free camera relative to its current orientation.
+    * @param forward movement along the viewing direction
+    * @param right movement to the right
+    * @param up movement along the world Y axis
+    */
    void moveFreeCamera(float forward, float right, float up)
    {
       const glm::mat4 &m = cameras[FREE]->getMatrix();
@@ -182,7 +217,11 @@ namespace {
       updateFreeCamera();
    }
 
-   /** Rotate the current camera */
+   /**
+    * Rotates the current camera (free or orbit; the fixed cameras do not rotate).
+    * @param yaw rotation around Y in degrees
+    * @param pitch rotation around X in degrees
+    */
    void rotateCamera(float yaw, float pitch)
    {
       if (currentMode == FREE)
@@ -199,7 +238,10 @@ namespace {
       }
    }
 
-   /** Zooms the current camera in or out */
+   /**
+    * Zooms the current camera in or out.
+    * @param amount zoom step (positive to zoom in)
+    */
    void zoomCamera(float amount)
    {
       switch (currentMode)
@@ -220,7 +262,9 @@ namespace {
       }
    }
 
-   /** Writes FPS and key bindings */
+   /**
+    * Writes the FPS and the key bindings on top of the scene.
+    */
    void renderGui()
    {
       Eng::Base &eng = Eng::Base::getInstance();
@@ -255,6 +299,12 @@ namespace {
    }
 } // end of anonymous namespace
 
+/**
+ * Keyboard callback: cameras, movement, zoom and rendering options.
+ * @param key ASCII code of the key
+ * @param mouseX mouse x position in pixels
+ * @param mouseY mouse y position in pixels
+ */
 void keyboardCallback(unsigned char key, int mouseX, int mouseY)
 {
    Eng::Base &eng = Eng::Base::getInstance();
@@ -341,7 +391,12 @@ void keyboardCallback(unsigned char key, int mouseX, int mouseY)
    }
 }
 
-/** Special keys callback: F1-F10 set the intensity of the movable light, arrows and page up/down move it */
+/**
+ * Special keys callback: F1-F10 set the intensity of the movable light, arrows and page up/down move it.
+ * @param key code of the key (see Eng::Key)
+ * @param mouseX mouse x position in pixels
+ * @param mouseY mouse y position in pixels
+ */
 void specialCallback(int key, int mouseX, int mouseY)
 {
    // F1..F10 -> intensity of the movable light
@@ -368,7 +423,13 @@ void specialCallback(int key, int mouseX, int mouseY)
    updateMovableLight();
 }
 
-/** Mouse callback: left button on/off dragging, wheel zooms */
+/**
+ * Mouse callback: the left button starts and stops dragging, the wheel zooms.
+ * @param button mouse button (see Eng::MouseButton)
+ * @param state button state (see Eng::MouseState)
+ * @param mouseX mouse x position in pixels
+ * @param mouseY mouse y position in pixels
+ */
 void mouseCallback(int button, int state, int mouseX, int mouseY)
 {
    switch (button)
@@ -391,7 +452,11 @@ void mouseCallback(int button, int state, int mouseX, int mouseY)
    }
 }
 
-/** Motion callback -> while dragging mouse rotates the camera */
+/**
+ * Motion callback: while dragging, the mouse rotates the camera.
+ * @param mouseX mouse x position in pixels
+ * @param mouseY mouse y position in pixels
+ */
 void motionCallback(int mouseX, int mouseY)
 {
    if (!dragging)
@@ -402,6 +467,12 @@ void motionCallback(int mouseX, int mouseY)
    lastMouseY = mouseY;
 }
 
+/**
+ * Application entry point: loads the scene passed on the command line and runs the main loop.
+ * @param argc number of command-line arguments
+ * @param argv command-line arguments (argv[1] is the OVO file to load)
+ * @return 0 on success, 1 on error
+ */
 int main(int argc, char *argv[])
 {
    if (argc < 2)

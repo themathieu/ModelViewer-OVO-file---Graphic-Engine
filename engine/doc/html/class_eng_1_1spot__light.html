@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Graphics Engine: Eng::spot_light Class Reference</title>
+<title>Graphics Engine group 3: Eng::spot_light Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -22,7 +22,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">My Graphics Engine<span id="projectnumber">&#160;2026</span>
+   <div id="projectname">Graphics Engine group 3<span id="projectnumber">&#160;2026</span>
    </div>
    <div id="projectbrief">A graphics engine developed for the computer graphics course at SUPSI</div>
   </td>
@@ -104,6 +104,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 
+<p>Spot light: emits only inside a cone around a direction.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="light_8h_source.html">light.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for Eng::spot_light:</div>
@@ -111,9 +114,9 @@ Inheritance diagram for Eng::spot_light:</div>
  <div class="center">
   <img src="class_eng_1_1spot__light.png" usemap="#Eng_3A_3Aspot_5Flight_map" alt=""/>
   <map id="Eng_3A_3Aspot_5Flight_map" name="Eng_3A_3Aspot_5Flight_map">
-<area href="class_eng_1_1light.html" alt="Eng::light" shape="rect" coords="0,112,93,136"/>
-<area href="class_eng_1_1node.html" alt="Eng::node" shape="rect" coords="0,56,93,80"/>
-<area href="class_eng_1_1object.html" alt="Eng::object" shape="rect" coords="0,0,93,24"/>
+<area href="class_eng_1_1light.html" title="Abstract light source: a node that sets up one of the OpenGL fixed-pipeline lights (GL_LIGHT0...." alt="Eng::light" shape="rect" coords="0,112,93,136"/>
+<area href="class_eng_1_1node.html" title="Node of the scene graph: has a local transformation matrix, a parent and a list of children...." alt="Eng::node" shape="rect" coords="0,56,93,80"/>
+<area href="class_eng_1_1object.html" title="Base abstract class of every element of the engine (nodes, materials, textures). Each object receives..." alt="Eng::object" shape="rect" coords="0,0,93,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -152,15 +155,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a42518861c14683db218548d2b4e37903 pub_methods_class_eng_1_1node" id="r_a42518861c14683db218548d2b4e37903"><td class="memItemLeft">const glm::mat4 &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a42518861c14683db218548d2b4e37903">getMatrix</a> () const</td></tr>
 <tr class="memitem:ab53120531242bb10eecbd8479754d86e pub_methods_class_eng_1_1node" id="r_ab53120531242bb10eecbd8479754d86e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#ab53120531242bb10eecbd8479754d86e">setMatrix</a> (const glm::mat4 &amp;matrix)</td></tr>
 <tr class="memitem:a926db70edd919f9c44fde6d23c01b381 pub_methods_class_eng_1_1node" id="r_a926db70edd919f9c44fde6d23c01b381"><td class="memItemLeft">glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a926db70edd919f9c44fde6d23c01b381">getWorldMatrix</a> () const</td></tr>
-<tr class="memitem:aa905a7db6881109320284ccd834e6d1e pub_methods_class_eng_1_1node" id="r_aa905a7db6881109320284ccd834e6d1e"><td class="memItemLeft">glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#aa905a7db6881109320284ccd834e6d1e">getFinalMatrix</a> () const</td></tr>
 <tr class="memitem:a4476c16314595df04ade5030f00584d6 pub_methods_class_eng_1_1node" id="r_a4476c16314595df04ade5030f00584d6"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a4476c16314595df04ade5030f00584d6">getParent</a> () const</td></tr>
 <tr class="memitem:af5ce0581735b3a69772ad5c02b2d4938 pub_methods_class_eng_1_1node" id="r_af5ce0581735b3a69772ad5c02b2d4938"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#af5ce0581735b3a69772ad5c02b2d4938">addChild</a> (<a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *child)</td></tr>
 <tr class="memitem:ac300a361ce14c2dd81bfc4e1bdcbf61a pub_methods_class_eng_1_1node" id="r_ac300a361ce14c2dd81bfc4e1bdcbf61a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#ac300a361ce14c2dd81bfc4e1bdcbf61a">removeChild</a> (<a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *child)</td></tr>
 <tr class="memitem:aa7230c14bc20eb1a5499db3225de7470 pub_methods_class_eng_1_1node" id="r_aa7230c14bc20eb1a5499db3225de7470"><td class="memItemLeft">unsigned int&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#aa7230c14bc20eb1a5499db3225de7470">getNumberOfChildren</a> () const</td></tr>
-<tr class="memitem:adf3d9f6b957df7b53fdd04c5ba1b0eb8 pub_methods_class_eng_1_1node" id="r_adf3d9f6b957df7b53fdd04c5ba1b0eb8"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#adf3d9f6b957df7b53fdd04c5ba1b0eb8">getChild</a> (unsigned int i) const</td></tr>
 <tr class="memitem:a9029376cc69e30a39178c0e82c8511d5 pub_methods_class_eng_1_1node" id="r_a9029376cc69e30a39178c0e82c8511d5"><td class="memItemLeft">const std::vector&lt; <a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> * &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a9029376cc69e30a39178c0e82c8511d5">getChildren</a> () const</td></tr>
-<tr class="memitem:af0b3add33f495c84df6126b733964408 pub_methods_class_eng_1_1node" id="r_af0b3add33f495c84df6126b733964408"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#af0b3add33f495c84df6126b733964408">find</a> (const std::string &amp;name)</td></tr>
-<tr class="memitem:abe505517320d3344cc8a8c259fe44882 pub_methods_class_eng_1_1node" id="r_abe505517320d3344cc8a8c259fe44882"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#abe505517320d3344cc8a8c259fe44882">render</a> (const glm::mat4 &amp;parentMatrix)</td></tr>
 <tr class="inherit_header pub_methods_class_eng_1_1object"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_eng_1_1object.html">Eng::object</a></td></tr>
 <tr class="memitem:a888d681ade31d30883c44cb846dcd31b pub_methods_class_eng_1_1object" id="r_a888d681ade31d30883c44cb846dcd31b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1object.html#a888d681ade31d30883c44cb846dcd31b">object</a> (const std::string &amp;name=&quot;&quot;)</td></tr>
 <tr class="memitem:a4a58f7968a381f62081a922ca69aa2ff pub_methods_class_eng_1_1object" id="r_a4a58f7968a381f62081a922ca69aa2ff"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1object.html#a4a58f7968a381f62081a922ca69aa2ff">~object</a> ()=default</td></tr>
@@ -196,10 +195,10 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a1c81e6e85f9e7d4b3ba9aafa3d8b4f16 pro_attribs_class_eng_1_1node" id="r_a1c81e6e85f9e7d4b3ba9aafa3d8b4f16"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a1c81e6e85f9e7d4b3ba9aafa3d8b4f16">parent</a></td></tr>
 <tr class="memdesc:a1c81e6e85f9e7d4b3ba9aafa3d8b4f16 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">parent node (nullptr for the root)  <br /></td></tr>
 <tr class="memitem:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node" id="r_a42fa435627108b0a5b30bde3359384c0"><td class="memItemLeft">std::vector&lt; <a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a42fa435627108b0a5b30bde3359384c0">children</a></td></tr>
-<tr class="memdesc:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">child nodes (not owned)  <br /></td></tr>
+<tr class="memdesc:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">child nodes  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Point light that emits only inside a cone around a direction </p>
+<div class="textblock"><p>Spot light: emits only inside a cone around a direction. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a426005198e9287520c06fef73257d5ab" name="a426005198e9287520c06fef73257d5ab"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a426005198e9287520c06fef73257d5ab">&#9670;&#160;</a></span>spot_light()</h2>
@@ -269,7 +268,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the half-angle of the cone in degrees </p>
+<p>Gets the half-angle of the cone. </p><dl class="section return"><dt>Returns</dt><dd>half-angle in degrees </dd></dl>
 
 </div>
 </div>
@@ -287,7 +286,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the direction of the cone axis (local coordinates of the light) </p>
+<p>Gets the direction of the cone axis. </p><dl class="section return"><dt>Returns</dt><dd>direction in local coordinates of the light </dd></dl>
 
 </div>
 </div>
@@ -305,7 +304,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the spot exponent </p>
+<p>Gets the spot exponent. </p><dl class="section return"><dt>Returns</dt><dd>spot exponent </dd></dl>
 
 </div>
 </div>
@@ -335,7 +334,14 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Sets up the light in its slot (see <a class="el" href="class_eng_1_1light.html#aa12d0cfa0b06e6e3829effbf2b60fbd9">light::render()</a>) </p>
+<p>Sets up the light in its slot. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">C</td><td>inverse of the camera matrix (view matrix) </td></tr>
+    <tr><td class="paramname">M</td><td>world matrix of the light </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>always true </dd></dl>
 
 <p>Reimplemented from <a class="el" href="class_eng_1_1light.html#aa12d0cfa0b06e6e3829effbf2b60fbd9">Eng::light</a>.</p>
 
@@ -355,7 +361,12 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the half-angle of the cone in degrees (0 to 90) </p>
+<p>Sets the half-angle of the cone. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cutoff</td><td>half-angle in degrees (0 to 90) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -373,7 +384,12 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the direction of the cone axis (local coordinates of the light) </p>
+<p>Sets the direction of the cone axis. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">direction</td><td>direction in local coordinates of the light </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -391,7 +407,12 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets how fast the intensity decreases from the axis to the border of the cone (0 to 128) </p>
+<p>Sets how fast the intensity decreases from the axis to the border of the cone. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">exponent</td><td>spot exponent (0 to 128) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -417,7 +438,12 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Sets the position with w = 1 at the origin of the node, the cone direction, cutoff and exponent </p>
+<p>Sets the position with w = 1 at the origin of the node, the cone direction, cutoff and exponent. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parentMatrix</td><td>modelview matrix used to place the light </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Reimplemented from <a class="el" href="class_eng_1_1light.html#abf898dd47d41e799871c9a8bec2f3981">Eng::light</a>.</p>
 

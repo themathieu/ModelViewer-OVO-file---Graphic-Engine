@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Graphics Engine: light.h File Reference</title>
+<title>Graphics Engine group 3: light.h File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -22,7 +22,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">My Graphics Engine<span id="projectnumber">&#160;2026</span>
+   <div id="projectname">Graphics Engine group 3<span id="projectnumber">&#160;2026</span>
    </div>
    <div id="projectbrief">A graphics engine developed for the computer graphics course at SUPSI</div>
   </td>
@@ -95,8 +95,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
-<a href="#namespaces">Namespaces</a> &#124;
-<a href="#typedef-members">Typedefs</a>  </div>
+<a href="#namespaces">Namespaces</a>  </div>
   <div class="headertitle"><div class="title">light.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -113,20 +112,17 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Eng_3A_3Alight" id="r_Eng_3A_3Alight"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1light.html">Eng::light</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract light source: a node that sets up one of the OpenGL fixed-pipeline lights (GL_LIGHT0..7). The light is placed in the scene by its world matrix; the slot is assigned by the render list each frame.  <a href="class_eng_1_1light.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Eng_3A_3Adirectional_5Flight" id="r_Eng_3A_3Adirectional_5Flight"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1directional__light.html">Eng::directional_light</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Directional light: a light at infinite distance, whose rays are all parallel. It has no position, only a direction.  <a href="class_eng_1_1directional__light.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Eng_3A_3Aomni_5Flight" id="r_Eng_3A_3Aomni_5Flight"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1omni__light.html">Eng::omni_light</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Omnidirectional light: point light that emits in every direction from its position, with distance attenuation.  <a href="class_eng_1_1omni__light.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Eng_3A_3Aspot_5Flight" id="r_Eng_3A_3Aspot_5Flight"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1spot__light.html">Eng::spot_light</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spot light: emits only inside a cone around a direction.  <a href="class_eng_1_1spot__light.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:Eng" id="r_Eng"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespace_eng.html">Eng</a></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
-Typedefs</h2></td></tr>
-<tr class="memitem:aac158df9f657f217f031d2f16dab2ed9" id="r_aac158df9f657f217f031d2f16dab2ed9"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespace_eng.html#aac158df9f657f217f031d2f16dab2ed9">Eng::Light</a> = <a class="el" href="class_eng_1_1light.html">light</a></td></tr>
-<tr class="memitem:a7771a3abaef2e25b00875d51522b7a33" id="r_a7771a3abaef2e25b00875d51522b7a33"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespace_eng.html#a7771a3abaef2e25b00875d51522b7a33">Eng::DirectionalLight</a> = <a class="el" href="class_eng_1_1directional__light.html">directional_light</a></td></tr>
-<tr class="memitem:a6776ffb4d8b49ba7aeac6896f38c4473" id="r_a6776ffb4d8b49ba7aeac6896f38c4473"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespace_eng.html#a6776ffb4d8b49ba7aeac6896f38c4473">Eng::OmniLight</a> = <a class="el" href="class_eng_1_1omni__light.html">omni_light</a></td></tr>
-<tr class="memitem:a90a46f5b9356213b06612ff84225b226" id="r_a90a46f5b9356213b06612ff84225b226"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespace_eng.html#a90a46f5b9356213b06612ff84225b226">Eng::SpotLight</a> = <a class="el" href="class_eng_1_1spot__light.html">spot_light</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Light classes (abstract light, directional light, omni light, spot light). </p>

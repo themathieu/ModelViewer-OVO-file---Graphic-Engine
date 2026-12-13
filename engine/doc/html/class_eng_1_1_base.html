@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Graphics Engine: Eng::Base Class Reference</title>
+<title>Graphics Engine group 3: Eng::Base Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -22,7 +22,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">My Graphics Engine<span id="projectnumber">&#160;2026</span>
+   <div id="projectname">Graphics Engine group 3<span id="projectnumber">&#160;2026</span>
    </div>
    <div id="projectbrief">A graphics engine developed for the computer graphics course at SUPSI</div>
   </td>
@@ -107,11 +107,15 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 
+<p>Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop, forwards the input to the client, loads OVO scenes and renders a list with a camera.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="engine_8h_source.html">engine.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Reserved" id="r_Reserved"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_eng_1_1_base_1_1_reserved.html">Reserved</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_eng_1_1_base.html" title="Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop,...">Base</a> class reserved structure (PIMPL): holds the FreeGLUT/OpenGL state and the loaded scene, so that <a class="el" href="engine_8h.html" title="Graphics engine main include file.">engine.h</a> does not need to include FreeGLUT, OpenGL or FreeImage.  <a href="struct_eng_1_1_base_1_1_reserved.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
@@ -141,19 +145,19 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:afd2db03819d397440f21de0741a06ea0" id="r_afd2db03819d397440f21de0741a06ea0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afd2db03819d397440f21de0741a06ea0">setFlatShading</a> (bool enabled)</td></tr>
 <tr class="memitem:a761937cde8ff583d8621a7e7c9083af4" id="r_a761937cde8ff583d8621a7e7c9083af4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a761937cde8ff583d8621a7e7c9083af4">setFaceCulling</a> (bool enabled)</td></tr>
 <tr class="memitem:a1e5883d666cd8479e3b84a1f658c74f8" id="r_a1e5883d666cd8479e3b84a1f658c74f8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1e5883d666cd8479e3b84a1f658c74f8">setShadows</a> (bool enabled)</td></tr>
-<tr class="memitem:a30fa01673551b76a183c720ee8b0320c" id="r_a30fa01673551b76a183c720ee8b0320c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a30fa01673551b76a183c720ee8b0320c">setShadowPlaneHeight</a> (float height)</td></tr>
+<tr class="memitem:a57a1c549ef39254d920ddadffdd9d69b" id="r_a57a1c549ef39254d920ddadffdd9d69b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a57a1c549ef39254d920ddadffdd9d69b">setShadowPlane</a> (float height, float offset)</td></tr>
 <tr class="memitem:a6281d314807fb6315dd89c029be2a034" id="r_a6281d314807fb6315dd89c029be2a034"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a6281d314807fb6315dd89c029be2a034">getFps</a> () const</td></tr>
 <tr class="memitem:aa22700e1cec0036b461b401f3870698e" id="r_aa22700e1cec0036b461b401f3870698e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa22700e1cec0036b461b401f3870698e">renderText</a> (float x, float y, const std::string &amp;text, const glm::vec3 &amp;color=glm::vec3(1.0f))</td></tr>
 <tr class="memitem:a82a04303da7e41075eae8a434a5dfcc7" id="r_a82a04303da7e41075eae8a434a5dfcc7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a82a04303da7e41075eae8a434a5dfcc7">render</a> (<a class="el" href="class_eng_1_1camera.html">camera</a> &amp;cam, <a class="el" href="class_eng_1_1list.html">list</a> &amp;lst)</td></tr>
-<tr class="memitem:ab69efe22ba0bdeb42009800db5409070" id="r_ab69efe22ba0bdeb42009800db5409070"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab69efe22ba0bdeb42009800db5409070">render</a> (<a class="el" href="class_eng_1_1camera.html">camera</a> *cam, <a class="el" href="class_eng_1_1list.html">list</a> *lst)</td></tr>
 <tr class="memitem:ace776ca83bc3a36c404c8d5e43c8be94" id="r_ace776ca83bc3a36c404c8d5e43c8be94"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ace776ca83bc3a36c404c8d5e43c8be94">load</a> (const std::string &amp;filename)</td></tr>
+<tr class="memitem:a3a22c044689d760dc1e84eb629c1a979" id="r_a3a22c044689d760dc1e84eb629c1a979"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3a22c044689d760dc1e84eb629c1a979">getBoundingBox</a> (<a class="el" href="class_eng_1_1node.html">node</a> *root, glm::vec3 &amp;bboxMin, glm::vec3 &amp;bboxMax)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a3c21bcd7bace09d5913ced6de5b15518" id="r_a3c21bcd7bace09d5913ced6de5b15518"><td class="memItemLeft">static <a class="el" href="#ac9bc36f2293d517cc6f1b2ab348d4f69">Base</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a3c21bcd7bace09d5913ced6de5b15518">getInstance</a> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop, forwards the input to the client, loads OVO scenes and renders a list with a camera. The client never calls OpenGL or FreeGLUT directly. </p>
+<div class="textblock"><p>Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop, forwards the input to the client, loads OVO scenes and renders a list with a camera. </p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a10c4ed3c7cc255543fab22f2134ad6e2" name="a10c4ed3c7cc255543fab22f2134ad6e2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a10c4ed3c7cc255543fab22f2134ad6e2">&#9670;&#160;</a></span>KeyboardCallback</h2>
@@ -181,7 +185,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Mouse motion callback (while a button is pressed): mouse position in pixels </p>
+<p>Mouse motion callback: mouse position in pixels </p>
 
 </div>
 </div>
@@ -196,7 +200,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Mouse buttons callback: button (see <a class="el" href="namespace_eng.html#acfd631cc4da8a6bc00ba17800970fd98">Eng::MouseButton</a>), state (see <a class="el" href="namespace_eng.html#aaec70709a2b61aee91ceaff0b652a18a">Eng::MouseState</a>) and mouse position </p>
+<p>Mouse buttons callback: button, state and mouse position </p>
 
 </div>
 </div>
@@ -211,7 +215,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Special keys callback: code of the key (see <a class="el" href="namespace_eng.html#ab196a67c24f8ec49c4974d194aba5352">Eng::Key</a>) and mouse position in pixels </p>
+<p>Special keys callback: code of the key and mouse position in pixels </p>
 
 </div>
 </div>
@@ -255,6 +259,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Destructor. </p>
 
 </div>
 </div>
@@ -273,7 +278,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Clears the color and depth buffers with the background color </p>
+<p>Clears the color and depth buffers with the background color. </p>
 
 </div>
 </div>
@@ -295,6 +300,41 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a3a22c044689d760dc1e84eb629c1a979" name="a3a22c044689d760dc1e84eb629c1a979"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a22c044689d760dc1e84eb629c1a979">&#9670;&#160;</a></span>getBoundingBox()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::Base::getBoundingBox </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_eng_1_1node.html">node</a> *</td>          <td class="paramname"><span class="paramname"><em>root</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3 &amp;</td>          <td class="paramname"><span class="paramname"><em>bboxMin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3 &amp;</td>          <td class="paramname"><span class="paramname"><em>bboxMax</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Computes the axis-aligned bounding box of a scene graph in world coordinates, from the bounding boxes of all its meshes. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">root</td><td>root node of the scene </td></tr>
+    <tr><td class="paramname">bboxMin</td><td>minimum corner (output) </td></tr>
+    <tr><td class="paramname">bboxMax</td><td>maximum corner (output) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false if the scene contains no mesh with vertices </dd></dl>
+
+</div>
+</div>
 <a id="a6281d314807fb6315dd89c029be2a034" name="a6281d314807fb6315dd89c029be2a034"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6281d314807fb6315dd89c029be2a034">&#9670;&#160;</a></span>getFps()</h2>
 
@@ -309,7 +349,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the number of frames rendered during the last second </p>
+<p>Gets the frame rate. </p><dl class="section return"><dt>Returns</dt><dd>number of frames rendered during the last second </dd></dl>
 
 </div>
 </div>
@@ -335,7 +375,7 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Returns the only instance of the engine (to be taken by reference, never copied) </p>
+<p>Gets a reference to the (unique) singleton instance; it must be taken by reference, never copied. </p><dl class="section return"><dt>Returns</dt><dd>reference to the singleton instance </dd></dl>
 
 </div>
 </div>
@@ -388,7 +428,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns false once the window has been closed </p>
+<p>Tells whether the window is still open. </p><dl class="section return"><dt>Returns</dt><dd>false once the window has been closed </dd></dl>
 
 </div>
 </div>
@@ -442,7 +482,7 @@ Static Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a id="a82a04303da7e41075eae8a434a5dfcc7" name="a82a04303da7e41075eae8a434a5dfcc7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a82a04303da7e41075eae8a434a5dfcc7">&#9670;&#160;</a></span>render() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a82a04303da7e41075eae8a434a5dfcc7">&#9670;&#160;</a></span>render()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -467,35 +507,6 @@ Static Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true on success </dd></dl>
-
-</div>
-</div>
-<a id="ab69efe22ba0bdeb42009800db5409070" name="ab69efe22ba0bdeb42009800db5409070"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab69efe22ba0bdeb42009800db5409070">&#9670;&#160;</a></span>render() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool <a class="el" href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::Base::render </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="class_eng_1_1camera.html">camera</a> *</td>          <td class="paramname"><span class="paramname"><em>cam</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="class_eng_1_1list.html">list</a> *</td>          <td class="paramname"><span class="paramname"><em>lst</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Same as <a class="el" href="#a82a04303da7e41075eae8a434a5dfcc7">render(camera &amp;, list &amp;)</a>, with pointers. </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">cam</td><td>camera to use </td></tr>
-    <tr><td class="paramname">lst</td><td>list filled for the current frame </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>false if one of the pointers is nullptr </dd></dl>
 
 </div>
 </div>
@@ -553,7 +564,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Enables or disables anisotropic filtering on all the loaded textures </p>
+<p>Enables or disables anisotropic filtering on all the loaded textures. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enabled</td><td>true to enable anisotropic filtering </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -571,7 +587,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the color used to clear the window (RGB) </p>
+<p>Sets the color used to clear the window. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">color</td><td>background color (RGB) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -589,7 +610,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Enables or disables back-face culling </p>
+<p>Enables or disables back-face culling. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enabled</td><td>true to cull the back faces </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -607,7 +633,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Switches between flat shading (true) and Gouraud shading (false) </p>
+<p>Switches between flat shading and Gouraud shading. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enabled</td><td>true for flat shading, false for Gouraud shading </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -625,7 +656,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the function called when a key is pressed </p>
+<p>Sets the function called when a key is pressed. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">callback</td><td>client function (nullptr to remove it) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -643,7 +679,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the function called when the mouse moves with a button pressed </p>
+<p>Sets the function called when the mouse moves with a button pressed. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">callback</td><td>client function (nullptr to remove it) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -661,25 +702,40 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the function called when a mouse button is pressed or released, or the wheel is used </p>
+<p>Sets the function called when a mouse button is pressed or released, or the wheel is used. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">callback</td><td>client function (nullptr to remove it) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="a30fa01673551b76a183c720ee8b0320c" name="a30fa01673551b76a183c720ee8b0320c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a30fa01673551b76a183c720ee8b0320c">&#9670;&#160;</a></span>setShadowPlaneHeight()</h2>
+<a id="a57a1c549ef39254d920ddadffdd9d69b" name="a57a1c549ef39254d920ddadffdd9d69b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57a1c549ef39254d920ddadffdd9d69b">&#9670;&#160;</a></span>setShadowPlane()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void <a class="el" href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::Base::setShadowPlaneHeight </td>
+          <td class="memname">void <a class="el" href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::Base::setShadowPlane </td>
           <td>(</td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>height</em></span></td><td>)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>height</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>offset</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the height (y) of the horizontal plane that receives the shadows (default 0) </p>
+<p>Sets the horizontal plane that receives the shadows. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">height</td><td>height (y) of the plane </td></tr>
+    <tr><td class="paramname">offset</td><td>distance of the shadows above the plane, to avoid z-fighting </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -697,7 +753,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Enables or disables the planar shadows cast by the meshes onto the shadow plane </p>
+<p>Enables or disables the planar shadows cast by the meshes onto the shadow plane. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enabled</td><td>true to draw the shadows </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -715,7 +776,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sets the function called when a special key (arrows, function keys, ...) is pressed </p>
+<p>Sets the function called when a special key (arrows, function keys, ...) is pressed. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">callback</td><td>client function (nullptr to remove it) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -733,7 +799,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Applies a minification/magnification filter to all the loaded textures </p>
+<p>Applies a minification/magnification filter to all the loaded textures. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">filter</td><td>filter to use </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -751,7 +822,12 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Enables or disables wireframe rendering (polygons drawn as lines) </p>
+<p>Enables or disables wireframe rendering (polygons drawn as lines). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enabled</td><td>true for wireframe, false for filled polygons </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -769,7 +845,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Shows the rendered frame and processes the pending window events </p>
+<p>Shows the rendered frame and processes the pending window events. </p>
 
 </div>
 </div>

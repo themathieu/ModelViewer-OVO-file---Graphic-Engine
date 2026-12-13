@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Graphics Engine: Eng::perspective_camera Class Reference</title>
+<title>Graphics Engine group 3: Eng::perspective_camera Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -22,7 +22,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">My Graphics Engine<span id="projectnumber">&#160;2026</span>
+   <div id="projectname">Graphics Engine group 3<span id="projectnumber">&#160;2026</span>
    </div>
    <div id="projectbrief">A graphics engine developed for the computer graphics course at SUPSI</div>
   </td>
@@ -104,6 +104,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 
+<p>Camera with a perspective projection.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="camera_8h_source.html">camera.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for Eng::perspective_camera:</div>
@@ -111,9 +114,9 @@ Inheritance diagram for Eng::perspective_camera:</div>
  <div class="center">
   <img src="class_eng_1_1perspective__camera.png" usemap="#Eng_3A_3Aperspective_5Fcamera_map" alt=""/>
   <map id="Eng_3A_3Aperspective_5Fcamera_map" name="Eng_3A_3Aperspective_5Fcamera_map">
-<area href="class_eng_1_1camera.html" alt="Eng::camera" shape="rect" coords="0,112,155,136"/>
-<area href="class_eng_1_1node.html" alt="Eng::node" shape="rect" coords="0,56,155,80"/>
-<area href="class_eng_1_1object.html" alt="Eng::object" shape="rect" coords="0,0,155,24"/>
+<area href="class_eng_1_1camera.html" title="Abstract camera: a node whose world matrix places the viewer in the scene. Stores the projection matr..." alt="Eng::camera" shape="rect" coords="0,112,155,136"/>
+<area href="class_eng_1_1node.html" title="Node of the scene graph: has a local transformation matrix, a parent and a list of children...." alt="Eng::node" shape="rect" coords="0,56,155,80"/>
+<area href="class_eng_1_1object.html" title="Base abstract class of every element of the engine (nodes, materials, textures). Each object receives..." alt="Eng::object" shape="rect" coords="0,0,155,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -121,12 +124,10 @@ Inheritance diagram for Eng::perspective_camera:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a25e505bcab3641e015ce59dc8074f0a1" id="r_a25e505bcab3641e015ce59dc8074f0a1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a25e505bcab3641e015ce59dc8074f0a1">perspective_camera</a> (const std::string &amp;name=&quot;Unnamed_PerspectiveCamera&quot;)</td></tr>
 <tr class="memitem:a68a0efa543dc6535e7b31534383c04eb" id="r_a68a0efa543dc6535e7b31534383c04eb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a68a0efa543dc6535e7b31534383c04eb">perspective_camera</a> (float fov, float aspect, float nearVal, float farVal, const std::string &amp;name=&quot;Unnamed_PerspectiveCamera&quot;)</td></tr>
-<tr class="memitem:ae74a6efc54b93546d9cdb0ac037b153d" id="r_ae74a6efc54b93546d9cdb0ac037b153d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae74a6efc54b93546d9cdb0ac037b153d">perspective_camera</a> (const std::string &amp;name, float fov, float aspect, float nearVal, float farVal)</td></tr>
 <tr class="memitem:abca396e0d242056e833663aa1ae6519a" id="r_abca396e0d242056e833663aa1ae6519a"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#abca396e0d242056e833663aa1ae6519a">~perspective_camera</a> ()=default</td></tr>
 <tr class="memitem:a3fe1f27f9ad8d4a4b997deaf1b978762" id="r_a3fe1f27f9ad8d4a4b997deaf1b978762"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3fe1f27f9ad8d4a4b997deaf1b978762">setPerspective</a> (float fov, float aspect, float nearVal, float farVal)</td></tr>
 <tr class="memitem:a3848cd6089648997b2ca8d5abd69b360" id="r_a3848cd6089648997b2ca8d5abd69b360"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a3848cd6089648997b2ca8d5abd69b360">getFov</a> () const</td></tr>
 <tr class="memitem:af6fbce3d6dcac4f746a02bf1072c11b5" id="r_af6fbce3d6dcac4f746a02bf1072c11b5"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#af6fbce3d6dcac4f746a02bf1072c11b5">getAspect</a> () const</td></tr>
-<tr class="memitem:a0cbafca6cd3c267e5c5db5335c042b6c" id="r_a0cbafca6cd3c267e5c5db5335c042b6c"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a0cbafca6cd3c267e5c5db5335c042b6c">getAspectRatio</a> () const</td></tr>
 <tr class="memitem:a0daa48183fb7f916911efb762b753dfb" id="r_a0daa48183fb7f916911efb762b753dfb"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a0daa48183fb7f916911efb762b753dfb">getNear</a> () const</td></tr>
 <tr class="memitem:a2a3c05600a06e6ff3e1552541f761c23" id="r_a2a3c05600a06e6ff3e1552541f761c23"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a2a3c05600a06e6ff3e1552541f761c23">getFar</a> () const</td></tr>
 <tr class="memitem:a0cf7d9d88aad40243bbbe5cdb0966368" id="r_a0cf7d9d88aad40243bbbe5cdb0966368"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0cf7d9d88aad40243bbbe5cdb0966368">setAspectRatio</a> (float aspectRatio)</td></tr>
@@ -136,10 +137,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1ceb7ab59037678713250a0a8a4aff6b pub_methods_class_eng_1_1camera" id="r_a1ceb7ab59037678713250a0a8a4aff6b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1camera.html#a1ceb7ab59037678713250a0a8a4aff6b">camera</a> (const std::string &amp;name=&quot;Unnamed_Camera&quot;)</td></tr>
 <tr class="memitem:a46d77894c4dcf1594753b6bfd84a8540 pub_methods_class_eng_1_1camera" id="r_a46d77894c4dcf1594753b6bfd84a8540"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1camera.html#a46d77894c4dcf1594753b6bfd84a8540">~camera</a> ()=default</td></tr>
 <tr class="memitem:ae1b6877a94d12ccdcd76ea8e9d26d533 pub_methods_class_eng_1_1camera" id="r_ae1b6877a94d12ccdcd76ea8e9d26d533"><td class="memItemLeft">const glm::mat4 &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1camera.html#ae1b6877a94d12ccdcd76ea8e9d26d533">getProjection</a> () const</td></tr>
-<tr class="memitem:a49fac2981faa19ba3c1c6306720cc577 pub_methods_class_eng_1_1camera" id="r_a49fac2981faa19ba3c1c6306720cc577"><td class="memItemLeft">glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1camera.html#a49fac2981faa19ba3c1c6306720cc577">getProjectionMatrix</a> () const</td></tr>
-<tr class="memitem:abb2e7a0a250fbfda3d830e71ac8bff29 pub_methods_class_eng_1_1camera" id="r_abb2e7a0a250fbfda3d830e71ac8bff29"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1camera.html#abb2e7a0a250fbfda3d830e71ac8bff29">setProjection</a> (const glm::mat4 &amp;projection)</td></tr>
 <tr class="memitem:a43b6b1dfe3c8a316f9a1b6f2b60f4829 pub_methods_class_eng_1_1camera" id="r_a43b6b1dfe3c8a316f9a1b6f2b60f4829"><td class="memItemLeft">virtual glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1camera.html#a43b6b1dfe3c8a316f9a1b6f2b60f4829">getViewMatrix</a> () const</td></tr>
-<tr class="memitem:a69a2e5eddcae203a553d9536e276ebc2 pub_methods_class_eng_1_1camera" id="r_a69a2e5eddcae203a553d9536e276ebc2"><td class="memItemLeft">glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1camera.html#a69a2e5eddcae203a553d9536e276ebc2">getInverseMatrix</a> () const</td></tr>
 <tr class="inherit_header pub_methods_class_eng_1_1node"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_eng_1_1node.html">Eng::node</a></td></tr>
 <tr class="memitem:a297986832cfd68c2190b1272c5bbfb2d pub_methods_class_eng_1_1node" id="r_a297986832cfd68c2190b1272c5bbfb2d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> (const std::string &amp;name=&quot;Unnamed_Node&quot;)</td></tr>
 <tr class="memitem:aac7348085c3f508443f3f971c51c6975 pub_methods_class_eng_1_1node" id="r_aac7348085c3f508443f3f971c51c6975"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#aac7348085c3f508443f3f971c51c6975">~node</a> ()</td></tr>
@@ -150,15 +148,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a42518861c14683db218548d2b4e37903 pub_methods_class_eng_1_1node" id="r_a42518861c14683db218548d2b4e37903"><td class="memItemLeft">const glm::mat4 &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a42518861c14683db218548d2b4e37903">getMatrix</a> () const</td></tr>
 <tr class="memitem:ab53120531242bb10eecbd8479754d86e pub_methods_class_eng_1_1node" id="r_ab53120531242bb10eecbd8479754d86e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#ab53120531242bb10eecbd8479754d86e">setMatrix</a> (const glm::mat4 &amp;matrix)</td></tr>
 <tr class="memitem:a926db70edd919f9c44fde6d23c01b381 pub_methods_class_eng_1_1node" id="r_a926db70edd919f9c44fde6d23c01b381"><td class="memItemLeft">glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a926db70edd919f9c44fde6d23c01b381">getWorldMatrix</a> () const</td></tr>
-<tr class="memitem:aa905a7db6881109320284ccd834e6d1e pub_methods_class_eng_1_1node" id="r_aa905a7db6881109320284ccd834e6d1e"><td class="memItemLeft">glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#aa905a7db6881109320284ccd834e6d1e">getFinalMatrix</a> () const</td></tr>
 <tr class="memitem:a4476c16314595df04ade5030f00584d6 pub_methods_class_eng_1_1node" id="r_a4476c16314595df04ade5030f00584d6"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a4476c16314595df04ade5030f00584d6">getParent</a> () const</td></tr>
 <tr class="memitem:af5ce0581735b3a69772ad5c02b2d4938 pub_methods_class_eng_1_1node" id="r_af5ce0581735b3a69772ad5c02b2d4938"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#af5ce0581735b3a69772ad5c02b2d4938">addChild</a> (<a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *child)</td></tr>
 <tr class="memitem:ac300a361ce14c2dd81bfc4e1bdcbf61a pub_methods_class_eng_1_1node" id="r_ac300a361ce14c2dd81bfc4e1bdcbf61a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#ac300a361ce14c2dd81bfc4e1bdcbf61a">removeChild</a> (<a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *child)</td></tr>
 <tr class="memitem:aa7230c14bc20eb1a5499db3225de7470 pub_methods_class_eng_1_1node" id="r_aa7230c14bc20eb1a5499db3225de7470"><td class="memItemLeft">unsigned int&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#aa7230c14bc20eb1a5499db3225de7470">getNumberOfChildren</a> () const</td></tr>
-<tr class="memitem:adf3d9f6b957df7b53fdd04c5ba1b0eb8 pub_methods_class_eng_1_1node" id="r_adf3d9f6b957df7b53fdd04c5ba1b0eb8"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#adf3d9f6b957df7b53fdd04c5ba1b0eb8">getChild</a> (unsigned int i) const</td></tr>
 <tr class="memitem:a9029376cc69e30a39178c0e82c8511d5 pub_methods_class_eng_1_1node" id="r_a9029376cc69e30a39178c0e82c8511d5"><td class="memItemLeft">const std::vector&lt; <a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> * &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a9029376cc69e30a39178c0e82c8511d5">getChildren</a> () const</td></tr>
-<tr class="memitem:af0b3add33f495c84df6126b733964408 pub_methods_class_eng_1_1node" id="r_af0b3add33f495c84df6126b733964408"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#af0b3add33f495c84df6126b733964408">find</a> (const std::string &amp;name)</td></tr>
-<tr class="memitem:abe505517320d3344cc8a8c259fe44882 pub_methods_class_eng_1_1node" id="r_abe505517320d3344cc8a8c259fe44882"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#abe505517320d3344cc8a8c259fe44882">render</a> (const glm::mat4 &amp;parentMatrix)</td></tr>
 <tr class="inherit_header pub_methods_class_eng_1_1object"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_eng_1_1object.html">Eng::object</a></td></tr>
 <tr class="memitem:a888d681ade31d30883c44cb846dcd31b pub_methods_class_eng_1_1object" id="r_a888d681ade31d30883c44cb846dcd31b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1object.html#a888d681ade31d30883c44cb846dcd31b">object</a> (const std::string &amp;name=&quot;&quot;)</td></tr>
 <tr class="memitem:a4a58f7968a381f62081a922ca69aa2ff pub_methods_class_eng_1_1object" id="r_a4a58f7968a381f62081a922ca69aa2ff"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1object.html#a4a58f7968a381f62081a922ca69aa2ff">~object</a> ()=default</td></tr>
@@ -181,13 +175,13 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:a1c81e6e85f9e7d4b3ba9aafa3d8b4f16 pro_attribs_class_eng_1_1node" id="r_a1c81e6e85f9e7d4b3ba9aafa3d8b4f16"><td class="memItemLeft"><a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> *&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a1c81e6e85f9e7d4b3ba9aafa3d8b4f16">parent</a></td></tr>
 <tr class="memdesc:a1c81e6e85f9e7d4b3ba9aafa3d8b4f16 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">parent node (nullptr for the root)  <br /></td></tr>
 <tr class="memitem:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node" id="r_a42fa435627108b0a5b30bde3359384c0"><td class="memItemLeft">std::vector&lt; <a class="el" href="class_eng_1_1node.html#a297986832cfd68c2190b1272c5bbfb2d">node</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="class_eng_1_1node.html#a42fa435627108b0a5b30bde3359384c0">children</a></td></tr>
-<tr class="memdesc:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">child nodes (not owned)  <br /></td></tr>
+<tr class="memdesc:a42fa435627108b0a5b30bde3359384c0 pro_attribs_class_eng_1_1node"><td class="mdescLeft">&#160;</td><td class="mdescRight">child nodes  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p><a class="el" href="namespace_eng.html#ae25293b79a462cba5f3d653630d04ffe">Camera</a> with a perspective projection (default: 45 degrees fov, aspect 1, near 0.1, far 100) </p>
+<div class="textblock"><p>Camera with a perspective projection. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a25e505bcab3641e015ce59dc8074f0a1" name="a25e505bcab3641e015ce59dc8074f0a1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a25e505bcab3641e015ce59dc8074f0a1">&#9670;&#160;</a></span>perspective_camera() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a25e505bcab3641e015ce59dc8074f0a1">&#9670;&#160;</a></span>perspective_camera() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -210,7 +204,7 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <a id="a68a0efa543dc6535e7b31534383c04eb" name="a68a0efa543dc6535e7b31534383c04eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68a0efa543dc6535e7b31534383c04eb">&#9670;&#160;</a></span>perspective_camera() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a68a0efa543dc6535e7b31534383c04eb">&#9670;&#160;</a></span>perspective_camera() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -249,52 +243,6 @@ Additional Inherited Members</h2></td></tr>
     <tr><td class="paramname">nearVal</td><td>distance of the near clipping plane (must be greater than 0) </td></tr>
     <tr><td class="paramname">farVal</td><td>distance of the far clipping plane </td></tr>
     <tr><td class="paramname">name</td><td>name of the camera </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="ae74a6efc54b93546d9cdb0ac037b153d" name="ae74a6efc54b93546d9cdb0ac037b153d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae74a6efc54b93546d9cdb0ac037b153d">&#9670;&#160;</a></span>perspective_camera() <span class="overload">[3/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::perspective_camera::perspective_camera </td>
-          <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>fov</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>aspect</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>nearVal</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>farVal</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Creates a perspective camera (same as the previous constructor, with the name first). </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">name</td><td>name of the camera </td></tr>
-    <tr><td class="paramname">fov</td><td>vertical field of view in degrees </td></tr>
-    <tr><td class="paramname">aspect</td><td>aspect ratio (width / height) </td></tr>
-    <tr><td class="paramname">nearVal</td><td>distance of the near clipping plane (must be greater than 0) </td></tr>
-    <tr><td class="paramname">farVal</td><td>distance of the far clipping plane </td></tr>
   </table>
   </dd>
 </dl>
@@ -341,33 +289,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the aspect ratio (width / height) </p>
-
-</div>
-</div>
-<a id="a0cbafca6cd3c267e5c5db5335c042b6c" name="a0cbafca6cd3c267e5c5db5335c042b6c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0cbafca6cd3c267e5c5db5335c042b6c">&#9670;&#160;</a></span>getAspectRatio()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float Eng::perspective_camera::getAspectRatio </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Returns the aspect ratio (same as <a class="el" href="#af6fbce3d6dcac4f746a02bf1072c11b5">getAspect()</a>) </p>
+<p>Gets the aspect ratio. </p><dl class="section return"><dt>Returns</dt><dd>aspect ratio (width / height) </dd></dl>
 
 </div>
 </div>
@@ -385,7 +307,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the distance of the far clipping plane </p>
+<p>Gets the distance of the far clipping plane. </p><dl class="section return"><dt>Returns</dt><dd>far plane distance </dd></dl>
 
 </div>
 </div>
@@ -403,7 +325,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the vertical field of view in degrees </p>
+<p>Gets the vertical field of view. </p><dl class="section return"><dt>Returns</dt><dd>field of view in degrees </dd></dl>
 
 </div>
 </div>
@@ -421,7 +343,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns the distance of the near clipping plane </p>
+<p>Gets the distance of the near clipping plane. </p><dl class="section return"><dt>Returns</dt><dd>near plane distance </dd></dl>
 
 </div>
 </div>
@@ -451,7 +373,14 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>A camera draws nothing </p>
+<p>A camera draws nothing. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">C</td><td>inverse of the camera matrix (view matrix) </td></tr>
+    <tr><td class="paramname">M</td><td>world matrix of the camera </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>always true </dd></dl>
 
 <p>Reimplemented from <a class="el" href="class_eng_1_1camera.html#aac3ff0c3f822364e9ad2455c8613efbd">Eng::camera</a>.</p>
 
@@ -471,7 +400,12 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Changes only the aspect ratio and rebuilds the projection matrix </p>
+<p>Changes only the aspect ratio and rebuilds the projection matrix. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">aspectRatio</td><td>new aspect ratio (width / height) </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -537,7 +471,12 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Uses the aspect ratio of the viewport, so the image is not stretched </p>
+<p>Uses the aspect ratio of the viewport, so the image is not stretched. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">aspectRatio</td><td>viewport width divided by viewport height </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Reimplemented from <a class="el" href="class_eng_1_1camera.html#a94d4b8e8206b91b0aa49a5c11c1aae96">Eng::camera</a>.</p>
 

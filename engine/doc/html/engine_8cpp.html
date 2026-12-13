@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>My Graphics Engine: engine.cpp File Reference</title>
+<title>Graphics Engine group 3: engine.cpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -22,7 +22,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">My Graphics Engine<span id="projectnumber">&#160;2026</span>
+   <div id="projectname">Graphics Engine group 3<span id="projectnumber">&#160;2026</span>
    </div>
    <div id="projectbrief">A graphics engine developed for the computer graphics course at SUPSI</div>
   </td>
@@ -108,6 +108,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <code>#include &lt;glm/gtc/packing.hpp&gt;</code><br />
 <code>#include &lt;GL/freeglut.h&gt;</code><br />
 <code>#include &lt;FreeImage.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="ovo_8h_source.html">ovo.h</a>&quot;</code><br />
 <code>#include &lt;filesystem&gt;</code><br />
 <code>#include &lt;cstdio&gt;</code><br />
 <code>#include &lt;cstring&gt;</code><br />
@@ -119,11 +120,11 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Eng_3A_3ABase_3A_3AReserved" id="r_Eng_3A_3ABase_3A_3AReserved"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_eng_1_1_base_1_1_reserved.html">Eng::Base::Reserved</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_eng_1_1_base.html" title="Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop,...">Base</a> class reserved structure (PIMPL): holds the FreeGLUT/OpenGL state and the loaded scene, so that <a class="el" href="engine_8h.html" title="Graphics engine main include file.">engine.h</a> does not need to include FreeGLUT, OpenGL or FreeImage.  <a href="struct_eng_1_1_base_1_1_reserved.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:af08ec37a8c99d747fb60fa15bc28678b" id="r_af08ec37a8c99d747fb60fa15bc28678b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af08ec37a8c99d747fb60fa15bc28678b">_CRT_SECURE_NO_WARNINGS</a></td></tr>
-<tr class="memitem:ab983ed7cc347908487beb1e7fdf3a5ec" id="r_ab983ed7cc347908487beb1e7fdf3a5ec"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab983ed7cc347908487beb1e7fdf3a5ec">FREEGLUT_STATIC</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Graphics engine main file. </p>
@@ -141,20 +142,6 @@ Matteo Dossi (C) SUPSI [<a href="mai'+'lto:+'mat'+'te'+'o.d'+'os'+'si@'+'su'+'ps
       <table class="memname">
         <tr>
           <td class="memname">#define _CRT_SECURE_NO_WARNINGS</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ab983ed7cc347908487beb1e7fdf3a5ec" name="ab983ed7cc347908487beb1e7fdf3a5ec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab983ed7cc347908487beb1e7fdf3a5ec">&#9670;&#160;</a></span>FREEGLUT_STATIC</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define FREEGLUT_STATIC</td>
         </tr>
       </table>
 </div><div class="memdoc">

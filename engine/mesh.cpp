@@ -15,6 +15,10 @@
 #include <iostream>
 #include <source_location>
 
+/**
+ * Creates an empty mesh without material.
+ * @param name name of the mesh
+ */
 ENG_API Eng::mesh::mesh(const std::string &name)
    : node(name), mat{ nullptr }
 {
@@ -23,6 +27,9 @@ ENG_API Eng::mesh::mesh(const std::string &name)
 #endif
 }
 
+/**
+ * Destructor (the material is not owned, so it is not deleted).
+ */
 ENG_API Eng::mesh::~mesh()
 {
 #ifdef _DEBUG
@@ -30,21 +37,81 @@ ENG_API Eng::mesh::~mesh()
 #endif
 }
 
+/**
+ * Sets the material of the mesh; the material is not owned.
+ * @param mat material to use, or nullptr for the default OpenGL material
+ */
 void ENG_API Eng::mesh::setMaterial(material *mat) { this->mat = mat; }
+
+/**
+ * Gets the material of the mesh.
+ * @return material, or nullptr if there is none
+ */
 Eng::material ENG_API *Eng::mesh::getMaterial() const { return mat; }
 
+/**
+ * Sets the vertex positions and updates the bounding box.
+ * @param vertices vertex positions (local coordinates)
+ */
 void ENG_API Eng::mesh::setVertices(const std::vector<glm::vec3> &vertices) { this->vertices = vertices; updateBoundingBox(); }
+
+/**
+ * Sets the triangles.
+ * @param faces three vertex indices for each triangle
+ */
 void ENG_API Eng::mesh::setFaces(const std::vector<unsigned int> &faces) { this->faces = faces; }
+
+/**
+ * Gets the vertex positions.
+ * @return vertex positions (local coordinates)
+ */
 const std::vector<glm::vec3> ENG_API &Eng::mesh::getVertices() const { return vertices; }
+
+/**
+ * Gets the triangle indices.
+ * @return three vertex indices for each triangle
+ */
 const std::vector<unsigned int> ENG_API &Eng::mesh::getFaces() const { return faces; }
+
+/**
+ * Sets the per-vertex normals.
+ * @param normals one normal for each vertex
+ */
 void ENG_API Eng::mesh::setNormals(const std::vector<glm::vec3> &normals) { this->normals = normals; }
+
+/**
+ * Sets the per-vertex texture coordinates.
+ * @param texCoords one (u, v) pair for each vertex
+ */
 void ENG_API Eng::mesh::setTexCoords(const std::vector<glm::vec2> &texCoords) { this->texCoords = texCoords; }
+
+/**
+ * Gets the per-vertex normals.
+ * @return one normal for each vertex
+ */
 const std::vector<glm::vec3> ENG_API &Eng::mesh::getNormals() const { return normals; }
+
+/**
+ * Gets the per-vertex texture coordinates.
+ * @return one (u, v) pair for each vertex
+ */
 const std::vector<glm::vec2> ENG_API &Eng::mesh::getTexCoords() const { return texCoords; }
 
+/**
+ * Gets the minimum corner of the axis-aligned bounding box of the vertices.
+ * @return minimum corner (local coordinates)
+ */
 const glm::vec3 ENG_API &Eng::mesh::getBoundingBoxMin() const { return bboxMin; }
+
+/**
+ * Gets the maximum corner of the axis-aligned bounding box of the vertices.
+ * @return maximum corner (local coordinates)
+ */
 const glm::vec3 ENG_API &Eng::mesh::getBoundingBoxMax() const { return bboxMax; }
 
+/**
+ * Computes smooth per-vertex normals, used when the mesh provides none.
+ */
 void ENG_API Eng::mesh::computeNormals()
 {
    normals.assign(vertices.size(), glm::vec3(0.0f));
@@ -73,51 +140,12 @@ void ENG_API Eng::mesh::computeNormals()
    }
 }
 
-void ENG_API Eng::mesh::makeCube(float size)
-{
-   float h = size * 0.5f;
-
-   vertices = {
-      { -h, -h,  h }, {  h, -h,  h }, {  h,  h,  h }, { -h,  h,  h },
-      { -h, -h, -h }, { -h,  h, -h }, {  h,  h, -h }, {  h, -h, -h },
-      { -h,  h, -h }, { -h,  h,  h }, {  h,  h,  h }, {  h,  h, -h },
-      { -h, -h, -h }, {  h, -h, -h }, {  h, -h,  h }, { -h, -h,  h },
-      {  h, -h, -h }, {  h,  h, -h }, {  h,  h,  h }, {  h, -h,  h },
-      { -h, -h, -h }, { -h, -h,  h }, { -h,  h,  h }, { -h,  h, -h }
-   };
-
-   faces = {
-      0, 1, 2,  0, 2, 3,
-      4, 5, 6,  4, 6, 7,
-      8, 9, 10,  8, 10, 11,
-      12, 13, 14, 12, 14, 15,
-      16, 17, 18, 16, 18, 19,
-      20, 21, 22, 20, 22, 23
-   };
-
-   // One normal per face (vertices are not shared between faces -> edges stay sharp)
-   normals.clear();
-   const glm::vec3 faceNormals[6] = {
-      { 0,  0,  1 },{ 0,  0, -1 },{ 0,  1,  0 },
-      { 0, -1,  0 },{ 1,  0,  0 },{ -1,  0,  0 }
-   };
-
-   for (const glm::vec3 &n : faceNormals)
-      normals.insert(normals.end(), 4, n);
-
-   // Each face maps the whole texture
-   texCoords = {
-      { 0, 0 },{ 1, 0 },{ 1, 1 },{ 0, 1 },
-      { 1, 0 },{ 1, 1 },{ 0, 1 },{ 0, 0 },
-      { 0, 0 },{ 0, 1 },{ 1, 1 },{ 1, 0 },
-      { 0, 0 },{ 1, 0 },{ 1, 1 },{ 0, 1 },
-      { 1, 0 },{ 1, 1 },{ 0, 1 },{ 0, 0 },
-      { 0, 0 },{ 1, 0 },{ 1, 1 },{ 0, 1 }
-   };
-
-   updateBoundingBox();
-}
-
+/**
+ * Replaces the geometry with a square grid on the XZ plane, centered at the origin and facing up (+Y).
+ * The grid is split into many small triangles, so that per-vertex lighting can show the light spots.
+ * @param size edge length of the grid
+ * @param tessellation number of cells on each side
+ */
 void ENG_API Eng::mesh::makeGrid(float size, int tessellation)
 {
    if (tessellation < 1)
@@ -160,6 +188,13 @@ void ENG_API Eng::mesh::makeGrid(float size, int tessellation)
    setFaces(gridFaces);
 }
 
+/**
+ * Draws the triangles with the material, the normals and the texture coordinates.
+ * Triangles with an out-of-range index are skipped.
+ * @param C inverse of the camera matrix (view matrix)
+ * @param M world matrix of the mesh
+ * @return always true
+ */
 bool ENG_API Eng::mesh::render(const glm::mat4 &C, const glm::mat4 &M)
 {
    if (vertices.empty() || faces.empty())
@@ -208,6 +243,10 @@ bool ENG_API Eng::mesh::render(const glm::mat4 &C, const glm::mat4 &M)
    return true;
 }
 
+/**
+ * Draws only the triangles of the mesh (no material, normals or texture coordinates).
+ * @param modelview modelview matrix to use
+ */
 void ENG_API Eng::mesh::renderGeometry(const glm::mat4 &modelview) const
 {
    if (vertices.empty() || faces.empty())
@@ -230,6 +269,9 @@ void ENG_API Eng::mesh::renderGeometry(const glm::mat4 &modelview) const
    glEnd();
 }
 
+/**
+ * Recomputes the axis-aligned bounding box of the vertices.
+ */
 void ENG_API Eng::mesh::updateBoundingBox()
 {
    if (vertices.empty())

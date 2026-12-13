@@ -11,6 +11,10 @@
 #include <source_location>
 #include "light.h"
 
+/**
+ * Creates an empty render list.
+ * @param name name of the list (only used in debug messages)
+ */
 ENG_API Eng::list::list(const std::string &name)
 {
 #ifdef _DEBUG
@@ -18,6 +22,13 @@ ENG_API Eng::list::list(const std::string &name)
 #endif
 }
 
+/**
+ * Recursively visits the scene graph and appends its nodes to the list.
+ * Lights are inserted at the head of the list and every other node at the tail,
+ * so that lights are always configured before the meshes are drawn (no sorting needed).
+ * @param root current node
+ * @param M world matrix of the parent node
+ */
 void ENG_API Eng::list::pass(node *root, const glm::mat4 &M)
 {
    if (!root)
@@ -42,22 +53,32 @@ void ENG_API Eng::list::pass(node *root, const glm::mat4 &M)
       pass(child, currentWorldMatrix);
 }
 
+/**
+ * Removes all the instances (the list is rebuilt every frame).
+ */
 void ENG_API Eng::list::clear()
 {
    instances.clear();
    numLights = 0;
 }
 
+/**
+ * Gets all the instances of the current frame.
+ * @return instances, lights first
+ */
 const std::vector<Eng::instance> ENG_API &Eng::list::getInstances() const
 {
    return instances;
 }
 
-size_t ENG_API Eng::list::size() const
-{
-   return instances.size();
-}
-
+/**
+ * Renders the list.
+ * All the OpenGL lights are turned off first, then each enabled light gets the next free
+ * slot (GL_LIGHT0..GL_LIGHT7) following the list order. Lights beyond the eighth are ignored
+ * (limit of the fixed-function pipeline). Meshes are rendered after the lights.
+ * @param C view matrix (inverse of the camera world matrix)
+ * @return true on success
+ */
 bool ENG_API Eng::list::render(const glm::mat4 &C)
 {
    light::disableAll();
