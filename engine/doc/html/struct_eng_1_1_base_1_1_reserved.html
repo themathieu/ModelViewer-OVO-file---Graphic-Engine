@@ -106,8 +106,10 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 
-<p><a class="el" href="class_eng_1_1_base.html" title="Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop,...">Base</a> class reserved structure (PIMPL): holds the FreeGLUT/OpenGL state and the loaded scene, so that <a class="el" href="engine_8h.html" title="Graphics engine main include file.">engine.h</a> does not need to include FreeGLUT, OpenGL or FreeImage.  
+<p><a class="el" href="class_eng_1_1_base.html" title="Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop,...">Base</a> class reserved structure (PIMPL): holds the FreeGLUT/OpenGL state and the loaded scene.  
  <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="reserved_8h_source.html">reserved.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -139,7 +141,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a6f6e89386d17a3d0c06c38ddd5154040" id="r_a6f6e89386d17a3d0c06c38ddd5154040"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6f6e89386d17a3d0c06c38ddd5154040">running</a></td></tr>
 <tr class="memdesc:a6f6e89386d17a3d0c06c38ddd5154040"><td class="mdescLeft">&#160;</td><td class="mdescRight">false once the window has been closed  <br /></td></tr>
 <tr class="memitem:ac604ca2615029f714339e55d7417895d" id="r_ac604ca2615029f714339e55d7417895d"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ac604ca2615029f714339e55d7417895d">windowId</a></td></tr>
-<tr class="memdesc:ac604ca2615029f714339e55d7417895d"><td class="mdescLeft">&#160;</td><td class="mdescRight">FreeGLUT window ID (0 if there is no window).  <br /></td></tr>
+<tr class="memdesc:ac604ca2615029f714339e55d7417895d"><td class="mdescLeft">&#160;</td><td class="mdescRight">FreeGLUT window ID.  <br /></td></tr>
 <tr class="memitem:ab5d5cbe00e88f65b01da60b323f9cb7e" id="r_ab5d5cbe00e88f65b01da60b323f9cb7e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab5d5cbe00e88f65b01da60b323f9cb7e">width</a></td></tr>
 <tr class="memdesc:ab5d5cbe00e88f65b01da60b323f9cb7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">window width in pixels  <br /></td></tr>
 <tr class="memitem:a8a5e99d455db8cc06498331d99766e15" id="r_a8a5e99d455db8cc06498331d99766e15"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8a5e99d455db8cc06498331d99766e15">height</a></td></tr>
@@ -159,13 +161,13 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ae0b5674eee1f70e85a242447105e67e9" id="r_ae0b5674eee1f70e85a242447105e67e9"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ae0b5674eee1f70e85a242447105e67e9">shadowOffset</a></td></tr>
 <tr class="memdesc:ae0b5674eee1f70e85a242447105e67e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">shadows are lifted above the plane by this amount to avoid z-fighting  <br /></td></tr>
 <tr class="memitem:a4ccd7eaa68a41d88813f2720bc9712ba" id="r_a4ccd7eaa68a41d88813f2720bc9712ba"><td class="memItemLeft"><a class="el" href="class_eng_1_1_base.html#a10c4ed3c7cc255543fab22f2134ad6e2">Eng::Base::KeyboardCallback</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4ccd7eaa68a41d88813f2720bc9712ba">keyboardFunc</a></td></tr>
-<tr class="memdesc:a4ccd7eaa68a41d88813f2720bc9712ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">client keyboard callback (may be nullptr)  <br /></td></tr>
+<tr class="memdesc:a4ccd7eaa68a41d88813f2720bc9712ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">client keyboard callback  <br /></td></tr>
 <tr class="memitem:a61792b49727a246b7c2553b74728ba5a" id="r_a61792b49727a246b7c2553b74728ba5a"><td class="memItemLeft"><a class="el" href="class_eng_1_1_base.html#ac44157ddcc39e477043331cdb19142e5">Eng::Base::SpecialCallback</a>&#160;</td><td class="memItemRight"><a class="el" href="#a61792b49727a246b7c2553b74728ba5a">specialFunc</a></td></tr>
-<tr class="memdesc:a61792b49727a246b7c2553b74728ba5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">client special keys callback (may be nullptr)  <br /></td></tr>
+<tr class="memdesc:a61792b49727a246b7c2553b74728ba5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">client special keys callback  <br /></td></tr>
 <tr class="memitem:a1bf6efc0764f6669f9e986c6d2643a9d" id="r_a1bf6efc0764f6669f9e986c6d2643a9d"><td class="memItemLeft"><a class="el" href="class_eng_1_1_base.html#a7d1eec9096428d2694db452ac825e985">Eng::Base::MouseCallback</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1bf6efc0764f6669f9e986c6d2643a9d">mouseFunc</a></td></tr>
-<tr class="memdesc:a1bf6efc0764f6669f9e986c6d2643a9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">client mouse buttons callback (may be nullptr)  <br /></td></tr>
+<tr class="memdesc:a1bf6efc0764f6669f9e986c6d2643a9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">client mouse buttons callback  <br /></td></tr>
 <tr class="memitem:a6aacb27f753dae14de3813de1a6e3c68" id="r_a6aacb27f753dae14de3813de1a6e3c68"><td class="memItemLeft"><a class="el" href="class_eng_1_1_base.html#a984070ccf0e99430100148882a230643">Eng::Base::MotionCallback</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6aacb27f753dae14de3813de1a6e3c68">motionFunc</a></td></tr>
-<tr class="memdesc:a6aacb27f753dae14de3813de1a6e3c68"><td class="mdescLeft">&#160;</td><td class="mdescRight">client mouse motion callback (may be nullptr)  <br /></td></tr>
+<tr class="memdesc:a6aacb27f753dae14de3813de1a6e3c68"><td class="mdescLeft">&#160;</td><td class="mdescRight">client mouse motion callback  <br /></td></tr>
 <tr class="memitem:a88587ca50079322a1c65e4cd2cb5e1cc" id="r_a88587ca50079322a1c65e4cd2cb5e1cc"><td class="memItemLeft">std::vector&lt; std::unique_ptr&lt; <a class="el" href="class_eng_1_1node.html">Eng::node</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a88587ca50079322a1c65e4cd2cb5e1cc">loadedNodes</a></td></tr>
 <tr class="memdesc:a88587ca50079322a1c65e4cd2cb5e1cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">nodes of the loaded scene  <br /></td></tr>
 <tr class="memitem:af5d544a45ed26bf337e94b17f228bc37" id="r_af5d544a45ed26bf337e94b17f228bc37"><td class="memItemLeft">std::vector&lt; std::unique_ptr&lt; <a class="el" href="class_eng_1_1material.html">Eng::material</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af5d544a45ed26bf337e94b17f228bc37">loadedMaterials</a></td></tr>
@@ -175,12 +177,12 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a49dafc418a09e21aea845573913e65a7" id="r_a49dafc418a09e21aea845573913e65a7"><td class="memItemLeft">std::vector&lt; std::unique_ptr&lt; <a class="el" href="class_eng_1_1texture.html">Eng::texture</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a49dafc418a09e21aea845573913e65a7">loadedTextures</a></td></tr>
 <tr class="memdesc:a49dafc418a09e21aea845573913e65a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">textures of the loaded scene  <br /></td></tr>
 <tr class="memitem:a51fa588f686cb35f5a925c14c1d50b84" id="r_a51fa588f686cb35f5a925c14c1d50b84"><td class="memItemLeft">std::map&lt; std::string, <a class="el" href="class_eng_1_1texture.html">Eng::texture</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a51fa588f686cb35f5a925c14c1d50b84">texturesByName</a></td></tr>
-<tr class="memdesc:a51fa588f686cb35f5a925c14c1d50b84"><td class="mdescLeft">&#160;</td><td class="mdescRight">textures indexed by file name, so each is loaded once  <br /></td></tr>
+<tr class="memdesc:a51fa588f686cb35f5a925c14c1d50b84"><td class="mdescLeft">&#160;</td><td class="mdescRight">textures indexed by file name  <br /></td></tr>
 <tr class="memitem:a8746136aa773e2c84e9c33ac627d22bc" id="r_a8746136aa773e2c84e9c33ac627d22bc"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a8746136aa773e2c84e9c33ac627d22bc">scenePath</a></td></tr>
 <tr class="memdesc:a8746136aa773e2c84e9c33ac627d22bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">folder of the OVO file, where the textures are searched  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p><a class="el" href="class_eng_1_1_base.html" title="Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop,...">Base</a> class reserved structure (PIMPL): holds the FreeGLUT/OpenGL state and the loaded scene, so that <a class="el" href="engine_8h.html" title="Graphics engine main include file.">engine.h</a> does not need to include FreeGLUT, OpenGL or FreeImage. </p>
+<div class="textblock"><p><a class="el" href="class_eng_1_1_base.html" title="Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop,...">Base</a> class reserved structure (PIMPL): holds the FreeGLUT/OpenGL state and the loaded scene. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a23a63ad2e2bb27c78351c21dd08e6ae1" name="a23a63ad2e2bb27c78351c21dd08e6ae1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a23a63ad2e2bb27c78351c21dd08e6ae1">&#9670;&#160;</a></span>Reserved()</h2>
@@ -294,7 +296,7 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Display callback: empty, the frame is drawn by the client loop (FreeGLUT requires one anyway). </p>
+<p>Display callback: empty, the frame is drawn by the client loop. </p>
 
 </div>
 </div>
@@ -388,7 +390,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Creates an engine node from a chunk of the scene graph. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">chunkId</td><td>type of the chunk (see <a class="el" href="class_ov_object.html#a43751fbd68ebd5f7f02cb452b11e01c4">OvObject::Type</a>) </td></tr>
+    <tr><td class="paramname">chunkId</td><td>type of the chunk </td></tr>
     <tr><td class="paramname">data</td><td>data of the chunk </td></tr>
     <tr><td class="paramname">children</td><td>number of children of the node (output) </td></tr>
   </table>
@@ -845,7 +847,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>client keyboard callback (may be nullptr) </p>
+<p>client keyboard callback </p>
 
 </div>
 </div>
@@ -925,7 +927,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>client mouse motion callback (may be nullptr) </p>
+<p>client mouse motion callback </p>
 
 </div>
 </div>
@@ -941,7 +943,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>client mouse buttons callback (may be nullptr) </p>
+<p>client mouse buttons callback </p>
 
 </div>
 </div>
@@ -1053,7 +1055,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>client special keys callback (may be nullptr) </p>
+<p>client special keys callback </p>
 
 </div>
 </div>
@@ -1069,7 +1071,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>textures indexed by file name, so each is loaded once </p>
+<p>textures indexed by file name </p>
 
 </div>
 </div>
@@ -1101,12 +1103,13 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>FreeGLUT window ID (0 if there is no window). </p>
+<p>FreeGLUT window ID. </p>
 
 </div>
 </div>
-<hr/>The documentation for this struct was generated from the following file:<ul>
-<li><a class="el" href="engine_8cpp.html">engine.cpp</a></li>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li><a class="el" href="reserved_8h_source.html">reserved.h</a></li>
+<li><a class="el" href="ovoloader_8cpp.html">ovoloader.cpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

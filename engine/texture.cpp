@@ -67,7 +67,7 @@ ENG_API Eng::texture::texture(const std::string &name)
 }
 
 /**
- * Destructor: releases the OpenGL texture (must be called while the OpenGL context is still alive).
+ * Destructor: releases the OpenGL texture.
  */
 ENG_API Eng::texture::~texture()
 {
@@ -136,7 +136,6 @@ const std::string ENG_API &Eng::texture::getFilename() const
 
 /**
  * Loads a 2D image from file and uploads it, with all its mipmap levels, as an OpenGL texture.
- * 24 and 32 bit images are used as they are (RGB and RGBA), other formats are converted to 32 bit;
  * DDS images are flipped vertically because they are stored upside down.
  * @param path path of the image file
  * @return true on success, false if the image cannot be read or uploaded

@@ -24,7 +24,7 @@ ENG_API Eng::node::node(const std::string &name)
 }
 
 /**
- * Destructor: detaches the node from its parent and from its children (the children are not deleted).
+ * Destructor: detaches the node from its parent and from its children.
  */
 ENG_API Eng::node::~node()
 {

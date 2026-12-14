@@ -249,7 +249,7 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Destructor: releases the OpenGL texture (must be called while the OpenGL context is still alive). </p>
+<p>Destructor: releases the OpenGL texture. </p>
 
 </div>
 </div>
@@ -422,7 +422,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Loads a 2D image from file and uploads it, with all its mipmap levels, as an OpenGL texture. 24 and 32 bit images are used as they are (RGB and RGBA), other formats are converted to 32 bit; DDS images are flipped vertically because they are stored upside down. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Loads a 2D image from file and uploads it, with all its mipmap levels, as an OpenGL texture. DDS images are flipped vertically because they are stored upside down. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">path</td><td>path of the image file </td></tr>
   </table>

@@ -126,7 +126,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a7cb2fd9ccc58b60e6630d3dea60d76cb" id="r_a7cb2fd9ccc58b60e6630d3dea60d76cb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7cb2fd9ccc58b60e6630d3dea60d76cb">moveFreeCamera</a> (float forward, float right, float up)</td></tr>
 <tr class="memitem:ab47553afac775133e02c674f4985eab3" id="r_ab47553afac775133e02c674f4985eab3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab47553afac775133e02c674f4985eab3">rotateCamera</a> (float yaw, float pitch)</td></tr>
 <tr class="memitem:a361f2728a7720cbcd3e519d0f616674c" id="r_a361f2728a7720cbcd3e519d0f616674c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a361f2728a7720cbcd3e519d0f616674c">zoomCamera</a> (float amount)</td></tr>
-<tr class="memitem:aeb7254950c6c0e71a654849278c229f1" id="r_aeb7254950c6c0e71a654849278c229f1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aeb7254950c6c0e71a654849278c229f1">renderGui</a> ()</td></tr>
+<tr class="memitem:a3ed91594e8a3e39092f058572096e593" id="r_a3ed91594e8a3e39092f058572096e593"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3ed91594e8a3e39092f058572096e593">renderGui</a> (const <a class="el" href="class_eng_1_1list.html">Eng::list</a> &amp;lst)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -305,8 +305,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="aeb7254950c6c0e71a654849278c229f1" name="aeb7254950c6c0e71a654849278c229f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeb7254950c6c0e71a654849278c229f1">&#9670;&#160;</a></span>renderGui()</h2>
+<a id="a3ed91594e8a3e39092f058572096e593" name="a3ed91594e8a3e39092f058572096e593"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ed91594e8a3e39092f058572096e593">&#9670;&#160;</a></span>renderGui()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -314,12 +314,17 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname">void anonymous_namespace{main.cpp}::renderGui </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="class_eng_1_1list.html">Eng::list</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>lst</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Writes the FPS and the key bindings on top of the scene. </p>
+<p>Writes the FPS, the active lights and the key bindings on top of the scene. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lst</td><td>list rendered in the current frame </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

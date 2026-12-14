@@ -66,6 +66,8 @@
 		<Unit filename="object.cpp" />
 		<Unit filename="object.h" />
 		<Unit filename="ovo.h" />
+		<Unit filename="ovoloader.cpp" />
+		<Unit filename="reserved.h" />
 		<Unit filename="texture.cpp" />
 		<Unit filename="texture.h" />
 		<Extensions />

@@ -94,6 +94,7 @@
     <ClCompile Include="material.cpp" />
     <ClCompile Include="mesh.cpp" />
     <ClCompile Include="list.cpp" />
+    <ClCompile Include="ovoloader.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="api.h" />
@@ -107,6 +108,7 @@
     <ClInclude Include="mesh.h" />
     <ClInclude Include="list.h" />
     <ClInclude Include="ovo.h" />
+    <ClInclude Include="reserved.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Makefile" />

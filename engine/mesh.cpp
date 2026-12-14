@@ -28,7 +28,7 @@ ENG_API Eng::mesh::mesh(const std::string &name)
 }
 
 /**
- * Destructor (the material is not owned, so it is not deleted).
+ * Destructor.
  */
 ENG_API Eng::mesh::~mesh()
 {
@@ -114,6 +114,7 @@ const glm::vec3 ENG_API &Eng::mesh::getBoundingBoxMax() const { return bboxMax; 
  */
 void ENG_API Eng::mesh::computeNormals()
 {
+   // Reset normals
    normals.assign(vertices.size(), glm::vec3(0.0f));
 
    // Each vertex accumulates the normals of the faces that share it
@@ -133,6 +134,7 @@ void ENG_API Eng::mesh::computeNormals()
       normals[i2] += n;
    }
 
+   // Normalize
    for (glm::vec3 &n : normals)
    {
       float len = glm::length(n);
@@ -141,7 +143,7 @@ void ENG_API Eng::mesh::computeNormals()
 }
 
 /**
- * Replaces the geometry with a square grid on the XZ plane, centered at the origin and facing up (+Y).
+ * Replaces the geometry with a square grid on the plane, centered at the origin and facing up (+Y).
  * The grid is split into many small triangles, so that per-vertex lighting can show the light spots.
  * @param size edge length of the grid
  * @param tessellation number of cells on each side
@@ -170,14 +172,14 @@ void ENG_API Eng::mesh::makeGrid(float size, int tessellation)
          gridTexCoords.push_back(glm::vec2((float)curX / tessellation, (float)curZ / tessellation));
       }
 
-   // Two counter-clockwise triangles for each cell (seen from above)
+   // Two counter-clockwise triangles for each cell
    for (int curZ = 0; curZ < tessellation; curZ++)
       for (int curX = 0; curX < tessellation; curX++)
       {
          unsigned int v0 = curZ * row + curX; // (x, z)
-         unsigned int v1 = v0 + 1;            // (x + step, z)
-         unsigned int v2 = v0 + row;          // (x, z - step)
-         unsigned int v3 = v2 + 1;            // (x + step, z - step)
+         unsigned int v1 = v0 + 1;            // (x + step, z) [vertex same line]
+         unsigned int v2 = v0 + row;          // (x, z - step) [vertex next line]
+         unsigned int v3 = v2 + 1;            // (x + step, z - step) [diagonal]
 
          gridFaces.insert(gridFaces.end(), { v0, v1, v2, v2, v1, v3 });
       }
@@ -190,7 +192,6 @@ void ENG_API Eng::mesh::makeGrid(float size, int tessellation)
 
 /**
  * Draws the triangles with the material, the normals and the texture coordinates.
- * Triangles with an out-of-range index are skipped.
  * @param C inverse of the camera matrix (view matrix)
  * @param M world matrix of the mesh
  * @return always true

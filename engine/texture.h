@@ -60,7 +60,7 @@ public:
    static void unbind();
 
 private:
-   unsigned int textureId; ///< OpenGL texture ID (0 if not loaded)
+   unsigned int textureId; ///< OpenGL texture ID
    std::string filename;   ///< path of the loaded image file
    Filter filter;          ///< current minification/magnification filter
    bool anisotropic;       ///< true if anisotropic filtering is enabled

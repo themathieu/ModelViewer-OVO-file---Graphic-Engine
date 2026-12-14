@@ -43,6 +43,7 @@ public:
 
    // Get:
    const std::vector<instance> &getInstances() const;
+   int getNumActiveLights() const; 
 
    // Rendering:
    bool render(const glm::mat4 &C = glm::mat4(1.0f));
@@ -50,6 +51,7 @@ public:
 private:
    std::vector<instance> instances; ///< instances of the current frame, lights first
    size_t numLights{ 0 };           ///< number of lights at the head of the list
+   int numActiveLights{ 0 };        ///< lights that got an OpenGL slot in the last render
 };
 
 } // end of namespace Eng::

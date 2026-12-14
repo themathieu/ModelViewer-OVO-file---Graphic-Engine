@@ -130,20 +130,23 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>   <span class="comment">// Get:</span></div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>   <span class="keyword">const</span> std::vector&lt;instance&gt; &amp;<a class="code hl_function" href="class_eng_1_1list.html#a83bf8727c569bf3b0224a22c95e9ced0">getInstances</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>   <span class="comment">// Rendering:</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>   <span class="keywordtype">bool</span> <a class="code hl_function" href="class_eng_1_1list.html#a004cea96770b77b0ba9046119f68448d">render</a>(<span class="keyword">const</span> glm::mat4 &amp;C = glm::mat4(1.0f));</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>   std::vector&lt;instance&gt; instances; </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>   <span class="keywordtype">size_t</span> numLights{ 0 };           </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>};</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>   <span class="keywordtype">int</span> <a class="code hl_function" href="class_eng_1_1list.html#a19b8fb138691ca1f475596ae34e41ca7">getNumActiveLights</a>() <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>   <span class="comment">// Rendering:</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>   <span class="keywordtype">bool</span> <a class="code hl_function" href="class_eng_1_1list.html#a004cea96770b77b0ba9046119f68448d">render</a>(<span class="keyword">const</span> glm::mat4 &amp;C = glm::mat4(1.0f));</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>   std::vector&lt;instance&gt; instances; </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>   <span class="keywordtype">size_t</span> numLights{ 0 };           </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>   <span class="keywordtype">int</span> numActiveLights{ 0 };        </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>};</div>
 </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>} <span class="comment">// end of namespace Eng::</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>} <span class="comment">// end of namespace Eng::</span></div>
 <div class="ttc" id="aapi_8h_html"><div class="ttname"><a href="api_8h.html">api.h</a></div><div class="ttdoc">Graphics engine API export/import macro definition.</div></div>
 <div class="ttc" id="aapi_8h_html_a2ef14742296b6d1fdaf5e70dfdd60996"><div class="ttname"><a href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a></div><div class="ttdeci">#define ENG_API</div><div class="ttdef"><b>Definition</b> api.h:21</div></div>
-<div class="ttc" id="aclass_eng_1_1list_html_a004cea96770b77b0ba9046119f68448d"><div class="ttname"><a href="class_eng_1_1list.html#a004cea96770b77b0ba9046119f68448d">Eng::list::render</a></div><div class="ttdeci">bool render(const glm::mat4 &amp;C=glm::mat4(1.0f))</div><div class="ttdef"><b>Definition</b> list.cpp:82</div></div>
+<div class="ttc" id="aclass_eng_1_1list_html_a004cea96770b77b0ba9046119f68448d"><div class="ttname"><a href="class_eng_1_1list.html#a004cea96770b77b0ba9046119f68448d">Eng::list::render</a></div><div class="ttdeci">bool render(const glm::mat4 &amp;C=glm::mat4(1.0f))</div><div class="ttdef"><b>Definition</b> list.cpp:88</div></div>
+<div class="ttc" id="aclass_eng_1_1list_html_a19b8fb138691ca1f475596ae34e41ca7"><div class="ttname"><a href="class_eng_1_1list.html#a19b8fb138691ca1f475596ae34e41ca7">Eng::list::getNumActiveLights</a></div><div class="ttdeci">int getNumActiveLights() const</div><div class="ttdef"><b>Definition</b> list.cpp:78</div></div>
 <div class="ttc" id="aclass_eng_1_1list_html_a1fc49a8d6687356525a7d8cfbc009a24"><div class="ttname"><a href="class_eng_1_1list.html#a1fc49a8d6687356525a7d8cfbc009a24">Eng::list::list</a></div><div class="ttdeci">list(const std::string &amp;name=&quot;Unnamed_List&quot;)</div><div class="ttdef"><b>Definition</b> list.cpp:18</div></div>
 <div class="ttc" id="aclass_eng_1_1list_html_a4488ea812b21a1e6534c65a28ef3d4c0"><div class="ttname"><a href="class_eng_1_1list.html#a4488ea812b21a1e6534c65a28ef3d4c0">Eng::list::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdef"><b>Definition</b> list.cpp:59</div></div>
 <div class="ttc" id="aclass_eng_1_1list_html_a83bf8727c569bf3b0224a22c95e9ced0"><div class="ttname"><a href="class_eng_1_1list.html#a83bf8727c569bf3b0224a22c95e9ced0">Eng::list::getInstances</a></div><div class="ttdeci">const std::vector&lt; instance &gt; &amp; getInstances() const</div><div class="ttdef"><b>Definition</b> list.cpp:69</div></div>

@@ -72,10 +72,16 @@ const std::vector<Eng::instance> ENG_API &Eng::list::getInstances() const
 }
 
 /**
+ * Gets the number of lights that got an OpenGL slot during the last render.
+ * @return number of active lights (0 to light::MAX_LIGHTS)
+ */
+int ENG_API Eng::list::getNumActiveLights() const { return numActiveLights; }
+
+/**
  * Renders the list.
  * All the OpenGL lights are turned off first, then each enabled light gets the next free
- * slot (GL_LIGHT0..GL_LIGHT7) following the list order. Lights beyond the eighth are ignored
- * (limit of the fixed-function pipeline). Meshes are rendered after the lights.
+ * slot (GL_LIGHT0..GL_LIGHT7) following the list order. Lights beyond the eighth are ignored. 
+ * Meshes are rendered after the lights.
  * @param C view matrix (inverse of the camera world matrix)
  * @return true on success
  */
@@ -101,6 +107,8 @@ bool ENG_API Eng::list::render(const glm::mat4 &C)
 
       inst.nodePtr->render(C, inst.nodeWorldMatrix);
    }
+
+   numActiveLights = nextSlot;
 
    return true;
 }

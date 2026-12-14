@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Reserved" id="r_Reserved"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_eng_1_1_base_1_1_reserved.html">Reserved</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_eng_1_1_base.html" title="Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop,...">Base</a> class reserved structure (PIMPL): holds the FreeGLUT/OpenGL state and the loaded scene, so that <a class="el" href="engine_8h.html" title="Graphics engine main include file.">engine.h</a> does not need to include FreeGLUT, OpenGL or FreeImage.  <a href="struct_eng_1_1_base_1_1_reserved.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_eng_1_1_base.html" title="Main class of the engine (singleton): creates the window and the OpenGL context, runs the event loop,...">Base</a> class reserved structure (PIMPL): holds the FreeGLUT/OpenGL state and the loaded scene.  <a href="struct_eng_1_1_base_1_1_reserved.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
@@ -375,7 +375,7 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Gets a reference to the (unique) singleton instance; it must be taken by reference, never copied. </p><dl class="section return"><dt>Returns</dt><dd>reference to the singleton instance </dd></dl>
+<p>Gets a reference to the singleton instance </p><dl class="section return"><dt>Returns</dt><dd>reference to the singleton instance </dd></dl>
 
 </div>
 </div>
@@ -822,7 +822,7 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Enables or disables wireframe rendering (polygons drawn as lines). </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Enables or disables wireframe renderin. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">enabled</td><td>true for wireframe, false for filled polygons </td></tr>
   </table>
@@ -852,6 +852,7 @@ Static Public Member Functions</h2></td></tr>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li><a class="el" href="engine_8h_source.html">engine.h</a></li>
 <li><a class="el" href="engine_8cpp.html">engine.cpp</a></li>
+<li><a class="el" href="ovoloader_8cpp.html">ovoloader.cpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

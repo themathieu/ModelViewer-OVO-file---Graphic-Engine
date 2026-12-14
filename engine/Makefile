@@ -33,7 +33,7 @@ OBJDIR_RELEASE = obj/Release
 DEP_RELEASE = 
 OUT_RELEASE = bin/Release/libengine.so
 
-SRCS = engine.cpp object.cpp node.cpp camera.cpp light.cpp texture.cpp material.cpp mesh.cpp list.cpp
+SRCS = engine.cpp object.cpp node.cpp camera.cpp light.cpp texture.cpp material.cpp mesh.cpp list.cpp ovoloader.cpp
 
 OBJ_DEBUG = $(patsubst %.cpp,$(OBJDIR_DEBUG)/%.o,$(SRCS))
 

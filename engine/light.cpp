@@ -255,7 +255,7 @@ void ENG_API Eng::omni_light::setupLight(const glm::mat4 &parentMatrix)
 }
 
 /**
- * Draws the marker sphere (if any) and sets up the light in its slot.
+ * Draws the marker sphere and sets up the light in its slot.
  * @param C inverse of the camera matrix (view matrix)
  * @param M world matrix of the light
  * @return always true

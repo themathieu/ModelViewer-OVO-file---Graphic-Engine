@@ -116,6 +116,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aa3a95eb30114d7dfe64cff575f8223e1" id="r_aa3a95eb30114d7dfe64cff575f8223e1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa3a95eb30114d7dfe64cff575f8223e1">pass</a> (<a class="el" href="class_eng_1_1node.html">node</a> *root, const glm::mat4 &amp;M=glm::mat4(1.0f))</td></tr>
 <tr class="memitem:a4488ea812b21a1e6534c65a28ef3d4c0" id="r_a4488ea812b21a1e6534c65a28ef3d4c0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4488ea812b21a1e6534c65a28ef3d4c0">clear</a> ()</td></tr>
 <tr class="memitem:a83bf8727c569bf3b0224a22c95e9ced0" id="r_a83bf8727c569bf3b0224a22c95e9ced0"><td class="memItemLeft">const std::vector&lt; <a class="el" href="struct_eng_1_1instance.html">instance</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a83bf8727c569bf3b0224a22c95e9ced0">getInstances</a> () const</td></tr>
+<tr class="memitem:a19b8fb138691ca1f475596ae34e41ca7" id="r_a19b8fb138691ca1f475596ae34e41ca7"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a19b8fb138691ca1f475596ae34e41ca7">getNumActiveLights</a> () const</td></tr>
 <tr class="memitem:a004cea96770b77b0ba9046119f68448d" id="r_a004cea96770b77b0ba9046119f68448d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a004cea96770b77b0ba9046119f68448d">render</a> (const glm::mat4 &amp;C=glm::mat4(1.0f))</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -206,6 +207,24 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a19b8fb138691ca1f475596ae34e41ca7" name="a19b8fb138691ca1f475596ae34e41ca7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19b8fb138691ca1f475596ae34e41ca7">&#9670;&#160;</a></span>getNumActiveLights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="api_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::list::getNumActiveLights </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Gets the number of lights that got an OpenGL slot during the last render. </p><dl class="section return"><dt>Returns</dt><dd>number of active lights (0 to <a class="el" href="class_eng_1_1light.html#a0901324c040848c1370243637b1ebd34" title="number of lights supported by the OpenGL fixed pipeline">light::MAX_LIGHTS</a>) </dd></dl>
+
+</div>
+</div>
 <a id="aa3a95eb30114d7dfe64cff575f8223e1" name="aa3a95eb30114d7dfe64cff575f8223e1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa3a95eb30114d7dfe64cff575f8223e1">&#9670;&#160;</a></span>pass()</h2>
 
@@ -248,7 +267,7 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Renders the list. All the OpenGL lights are turned off first, then each enabled light gets the next free slot (GL_LIGHT0..GL_LIGHT7) following the list order. Lights beyond the eighth are ignored (limit of the fixed-function pipeline). Meshes are rendered after the lights. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Renders the list. All the OpenGL lights are turned off first, then each enabled light gets the next free slot (GL_LIGHT0..GL_LIGHT7) following the list order. Lights beyond the eighth are ignored. Meshes are rendered after the lights. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">C</td><td>view matrix (inverse of the camera world matrix) </td></tr>
   </table>

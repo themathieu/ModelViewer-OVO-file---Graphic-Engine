@@ -96,8 +96,8 @@ public:
       unsigned int nrOfHulls;               ///< number of collision hulls that follow
       unsigned int _pad;                    ///< padding
 
-      void *physObj;                        ///< runtime pointer, unused in the file
-      void *hull;                           ///< runtime pointer, unused in the file
+      void *physObj;                        ///< runtime pointer
+      void *hull;                           ///< runtime pointer
    };
 };
 

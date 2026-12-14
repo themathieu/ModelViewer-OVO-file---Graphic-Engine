@@ -263,14 +263,16 @@ namespace {
    }
 
    /**
-    * Writes the FPS and the key bindings on top of the scene.
+    * Writes the FPS, the active lights and the key bindings on top of the scene.
+    * @param lst list rendered in the current frame
     */
-   void renderGui()
+   void renderGui(const Eng::list &lst)
    {
       Eng::Base &eng = Eng::Base::getInstance();
       std::vector<std::string> lines;
 
       lines.push_back("FPS: " + std::to_string(eng.getFps()));
+      lines.push_back("Lights: " + std::to_string(lst.getNumActiveLights()) + "/" + std::to_string(Eng::light::MAX_LIGHTS));
       lines.push_back(std::string("[c] camera: ") + modeNames[currentMode]);
 
       if (showHelp)
@@ -561,7 +563,7 @@ int main(int argc, char *argv[])
       renderList.pass(root, sceneCorrection);
       eng.render(*cameras[currentMode], renderList);
 
-      renderGui();
+      renderGui(renderList);
       eng.swapBuffers();
    }
 
