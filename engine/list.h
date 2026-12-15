@@ -38,7 +38,7 @@ public:
    virtual ~list() = default;
 
    // Building:
-   void pass(node *root, const glm::mat4 &M = glm::mat4(1.0f));
+   void pass(node *root, glm::mat4 M = glm::mat4(1.0f));
    void clear();
 
    // Get:

@@ -29,17 +29,17 @@ ENG_API Eng::list::list(const std::string &name)
  * @param root current node
  * @param M world matrix of the parent node
  */
-void ENG_API Eng::list::pass(node *root, const glm::mat4 &M)
+void ENG_API Eng::list::pass(node *root, glm::mat4 M)
 {
    if (!root)
       return;
 
-   // M_world = M_parent * M_local
-   glm::mat4 currentWorldMatrix = M * root->getMatrix();
+   // M_world = M_parent * M_local (M is a copy: the parent's matrix is not changed)
+   M = M * root->getMatrix();
 
    instance inst;
    inst.nodePtr = root;
-   inst.nodeWorldMatrix = currentWorldMatrix;
+   inst.nodeWorldMatrix = M;
 
    if (dynamic_cast<light *>(root))
    {
@@ -50,7 +50,7 @@ void ENG_API Eng::list::pass(node *root, const glm::mat4 &M)
       instances.push_back(inst);
 
    for (auto *child : root->getChildren())
-      pass(child, currentWorldMatrix);
+      pass(child, M);
 }
 
 /**
