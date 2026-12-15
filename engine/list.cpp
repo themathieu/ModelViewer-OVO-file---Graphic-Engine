@@ -34,7 +34,7 @@ void ENG_API Eng::list::pass(node *root, glm::mat4 M)
    if (!root)
       return;
 
-   // M_world = M_parent * M_local (M is a copy: the parent's matrix is not changed)
+   // M_world = M_parent * M_local 
    M = M * root->getMatrix();
 
    instance inst;
