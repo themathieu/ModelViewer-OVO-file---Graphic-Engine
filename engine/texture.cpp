@@ -35,7 +35,7 @@
 namespace {
 
    /** Maximum anisotropy level supported by the GPU (0 when unsupported) */
-   int maxAnisotropy = 0;
+   float maxAnisotropy = 0;
    /** True once the anisotropic filtering support has been queried */
    bool anisotropyChecked = false;
 
@@ -50,7 +50,7 @@ namespace {
 
       const char *extensions = (const char *)glGetString(GL_EXTENSIONS);
       if (extensions && strstr(extensions, "GL_EXT_texture_filter_anisotropic"))
-         glGetIntegerv(GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &maxAnisotropy);
+         glGetFloatv(GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &maxAnisotropy);
    }
 } // end of anonymous namespace
 
@@ -265,7 +265,7 @@ bool ENG_API Eng::texture::isAnisotropic() const
 bool ENG_API Eng::texture::isAnisotropicSupported()
 {
    checkAnisotropy();
-   return maxAnisotropy > 0;
+   return maxAnisotropy > 0.0f;
 }
 
 /**
@@ -301,8 +301,8 @@ void Eng::texture::applyFiltering()
       break;
    }
 
-   if (maxAnisotropy > 0)
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, anisotropic ? maxAnisotropy : 1);
+   if (maxAnisotropy > 0.0)
+      glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, anisotropic ? maxAnisotropy : 1.0f);
 }
 
 /**
